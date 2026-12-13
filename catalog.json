@@ -1,0 +1,14 @@
+{
+  "253": {
+    "name": "Watercolor Storybook Village",
+    "name_vi": "Ngôi làng cổ tích màu nước",
+    "description": "Làng đồi trên giấy kem, nét màu nước, nhân vật cử động theo nhịp và nốt nhạc dẫn từ toàn cảnh đến phiên chợ.",
+    "directory": "temps/watercolor-storybook-village",
+    "category": "multi-style",
+    "technique": [
+      "svg",
+      "dom",
+      "gsap"
+    ]
+  }
+}

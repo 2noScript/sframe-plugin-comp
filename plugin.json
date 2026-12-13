@@ -1,0 +1,17 @@
+{
+  "manifest_version": 1,
+  "id": "sframe.comp",
+  "name": "SFrame Comp Templates",
+  "description": "Reusable Comp guides and editable HTML, CSS, and JavaScript previews.",
+  "version": "1.0.0",
+  "kind": "comp_pack",
+  "api_version": 1,
+  "repository": "https://github.com/2noScript/sframe-plugin-comp",
+  "license": "LicenseRef-SFrame",
+  "author": {
+    "name": "2noScript",
+    "github": "2noScript",
+    "avatar_url": "https://github.com/2noScript.png"
+  },
+  "catalog": "catalog.json"
+}
