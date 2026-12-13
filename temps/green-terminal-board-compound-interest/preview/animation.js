@@ -1,0 +1,42 @@
+// The SVG owns the illustration, layers and timing. All values are source seconds.
+const motions = {
+};
+
+function ease(start, end, seconds) {
+  const p = Math.max(0, Math.min(1, (seconds - start) / (end - start)));
+  return p * p * (3 - 2 * p);
+}
+
+export function mount(root, { ticksPerSecond }) {
+  const layers = Array.from(root.querySelectorAll("[data-motion]"), (element) => {
+    const [kind, ...args] = element.getAttribute("data-motion").split(" ");
+    return { element, kind, args: args.map(Number) };
+  });
+  const reveals = Array.from(root.querySelectorAll("[data-reveal]"), (element) => {
+    const [start, end, width] = element.getAttribute("data-reveal").split(" ").map(Number);
+    return { element, start, end, width };
+  });
+  const strokes = Array.from(root.querySelectorAll("[data-draw]"), (element) => {
+    const [start, end, length] = element.getAttribute("data-draw").split(" ").map(Number);
+    return { element, start, end, length };
+  });
+
+  return {
+    renderFrame({ timeTicks }) {
+      const seconds = timeTicks / ticksPerSecond;
+      for (const { element, kind, args } of layers) {
+        if (kind === "fade") {
+          element.setAttribute("opacity", String(ease(args[0], args[1], seconds)));
+        } else {
+          element.setAttribute("transform", motions[kind](args, seconds, ease));
+        }
+      }
+      for (const { element, start, end, width } of reveals) {
+        element.setAttribute("width", String(width * ease(start, end, seconds)));
+      }
+      for (const { element, start, end, length } of strokes) {
+        element.setAttribute("stroke-dashoffset", String(length * (1 - ease(start, end, seconds))));
+      }
+    },
+  };
+}

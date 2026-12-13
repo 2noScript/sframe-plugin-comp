@@ -1,0 +1,41 @@
+.paper-stadium {
+  position: absolute;
+  inset: 0;
+  color: #f4e3bf;
+  background: #736e7a;
+  font-family: system-ui, sans-serif;
+}
+.paper-stadium canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.score, .match-caption {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+.score {
+  top: 8%;
+  left: 50%;
+  padding: .28em .85em;
+  border: 1px solid #d3b48b;
+  border-radius: 3px;
+  background: #372f42;
+  transform: translateX(-50%);
+  font: 700 max(14px, 2vw) monospace;
+}
+.match-caption {
+  left: 6%;
+  bottom: 9%;
+  padding: .55em .7em;
+  border-left: 3px solid #e0a17d;
+  background: #382f41;
+  font: 700 max(13px, 1.9vw) system-ui, sans-serif;
+}
+.match-caption span {
+  display: block;
+  margin-top: .24em;
+  color: #edbd93;
+  font: 600 .58em monospace;
+}
