@@ -1,32 +1,51 @@
-.comp-template-scene {
+.room-stage {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: block;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
+  background: #4b435e;
+  font-family: "Montserrat", "Inter", system-ui, -apple-system, sans-serif;
+  user-select: none;
 }
 
-.template-painted-layer,
-.template-shader-layer {
+.room-svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
+}
+
+.room-caption {
+  position: absolute;
+  left: 5.5%;
+  bottom: 6.5%;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 16px;
+  border-radius: 12px;
+  background: #fff3dc;
+  border: 3.5px solid #2d2130;
+  box-shadow: 0 6px 0 #2d2130;
   pointer-events: none;
 }
 
-.template-caption {
-  position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
-  pointer-events: none;
+.room-badge {
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #2d2130;
+  color: #fac969;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.room-title {
+  color: #2d2130;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }

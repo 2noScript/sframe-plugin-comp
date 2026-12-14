@@ -232,6 +232,31 @@ Check that bases meet the page and thick edges stay distinct. Scale back tiny su
 
 Capture each hinge during travel, the open arrangement, and a closer frame with printed detail. Check intersections, contact with the page, visible folds and deterministic backward seek.
 
+## AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: Architectural papercraft miniature combining flat standee cards, slotted cross-plane trees, and folded 3D box buildings on a shared stage base.
+- **Construction Treatment**: Clean matte card-stock materials (`MeshLambertMaterial` / `paperTextures`), visible slot joints on trees, and warm studio shadows anchoring every prop to the base.
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Base & Backdrop | `#EAE2D3`, `#D8CEBE` | Warm cream tabletop and stage plinth |
+| Foliage & Trees | `#6A996E`, `#4E7A53`, `#8C6239` | Slotted cross-plane trees and trunks |
+| Buildings | `#F7F1E5`, `#D96B52`, `#4B6E8C` | Folded box walls, pitched roofs, trim |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Shared plinth base, (2) Slotted cross-plane foliage props, (3) Folded box architectural structures, (4) Optional flat character/prop standees.
+- **9:16 & 16:9 Framing**: Three.js `PerspectiveCamera` at 3/4 isometric-like elevation showing both roof pitches and slotted tree intersections.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Staggered prop pop-ups and camera orbit derive deterministically from `timeTicks / ticksPerSecond`.
+- **Sequencing**: Plinth settles first, followed by sequential rise/unfold of slotted trees and folded box buildings.
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: Building count/proportions, roof/wall palette, foliage density, caption overlay.
+- **Invariants**: Combination of flat cards, slotted crosses, and folded box props sharing a single stage plinth with crisp shadows.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **148** dài 5 giây. Những tấm giấy lồng khớp lần lượt hiện thành cây và hai công trình trên cùng một đế. Ảnh Library lấy từ frame 114 tại 30 fps.

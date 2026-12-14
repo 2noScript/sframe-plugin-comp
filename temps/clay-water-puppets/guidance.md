@@ -108,8 +108,9 @@ Keep the pavilion, pond, afternoon sky and the main puppet throughout. Each 6–
 - Is the cream Baloo title thick with brown depth, the last phrase yellow, all letters intact?
 - Are the wooden signs y_1/y_2 and kenh_cta clearly readable and not covering the puppet's face?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **110 · Rối đất qua ao sen** dài 6 giây. Rối Tễu nhô lên khỏi mặt ao, đẩy vòng gợn và giọt. Canvas 2D vẽ vòng phản chiếu trong lớp nước.
-
-[HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Canvas 2D vẽ texture hoặc lớp chuyển động theo thời gian nguồn. Khung ảnh đại diện lấy tại 4,5 giây.
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Three.js `PerspectiveCamera(36, 960/540)` frames the clay water puppet (Chú Tễu) emerging from a jade-green lotus pond in front of a curved-roof Vietnamese water-pavilion backdrop, with Canvas2D animated water ripples and DOM title.
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`960x540`), clay puppet & pavilion meshes, and Canvas2D pond-ripple texture, returning `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` derives `seconds = timeTicks / ticksPerSecond` and deterministically animates puppet emergence, water ripples, and camera framing from `seconds`.
+  - `dispose()` traverses the scene to dispose geometries, materials, textures, and renderer. No `requestAnimationFrame` or unseeded randomness.

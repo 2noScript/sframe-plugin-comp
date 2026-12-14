@@ -116,6 +116,10 @@ Keep the frontage opening scene and the end scene; in the middle each dish is a 
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **041 · Lò nướng thu nhỏ** dài 6 giây. Đèn dây đi qua mặt tiền, bàn ghế và mái bạt đỏ trắng. Máy tiến về cửa lò đang cháy, vùng nét thu hẹp quanh chính giữa.
+Mẫu **041 · Mô hình tí hon tilt-shift** dài 6 giây (`960×540`, 16:9). Mô hình tiệm pizza tí hon ban đêm nhìn từ góc cao với dây đèn vàng, mái bạt sọc đỏ trắng, biển neon PIZZA, bàn ghế vỉa hè và hiệu ứng tilt-shift làm mờ hai dải trên dưới; máy quay lao liên tục không cắt cảnh vào thẳng cửa lò gạch đang rực lửa shader GLSL rồi hiện thẻ thông điệp.
 
-[HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Shader GLSL tạo một lớp hoặc vật liệu có thể thấy trong cảnh. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
+
+- **Tỷ lệ 9:16 (1080×1920)**: Khởi đầu từ góc cao toàn phố đêm, lao thẳng vào miệng lò ở giữa khung, rồi hiện card giá và tagline 2 dòng (dòng 2 vàng) ở đáy khung.
+- **Tỷ lệ 16:9 (960×540)**: Dải blur tilt-shift chiếm 22% trên và 22% dưới khung, giữ vùng nét sắc ở tâm lò nướng; mở rộng bàn ghế và đèn dây sang hai bên.
+- **Tính tất định (`timeTicks`)**: Quỹ đạo lao camera `dive`, nhấp nháy ánh lửa shader `uTime` và độ hiện thẻ kết tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.

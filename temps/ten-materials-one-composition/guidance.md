@@ -120,10 +120,10 @@ Add styles (hold each 0.7–1s) or run 2 loops. The composition, subject, name t
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **037 · Mười chất liệu** dài 6 giây. Cùng đường núi hiện trong mười ô, có tram, lưới, sọc, cọ và nền tia khác nhau.
+Mẫu **037 · Mười chất liệu một bố cục** dài 6 giây (`960×540`, 16:9). Cùng một bố cục khinh khí cầu bay trước dãy núi hoàng hôn được shader WebGL biến đổi liên tục qua 10 chất liệu (sơn dầu, ma trận LED, dither 1-bit, dao động ký, hạt nhựa Perler, bản đồ địa hình, dập nổi vàng, graffiti, khảm gỗ, tranh cát) bằng chuyển cảnh rèm ngang, kèm nhãn chất liệu và thanh tiến độ 10 đốt.
 
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
 
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ hạt sơn, vạch quét và lưới LED cho các ô chất liệu. Shader đặt dither và vạch quét với hướng khác nhau trên các ô mẫu vật liệu. DOM đặt nhãn hoặc tiêu đề cùng tỷ lệ với cảnh. [Mã lớp đồ họa](preview/graphics.js)
+- **Tỷ lệ 9:16 (1080×1920)**: Bố cục núi và khinh khí cầu giữ nguyên tọa độ qua mọi chất liệu; nhãn số thứ tự chất liệu đặt ở góc trên, thanh tiến độ 10 đốt ở đáy khung.
+- **Tỷ lệ 16:9 (960×540)**: Render toàn khung trên canvas WebGL 960×540 từ nguồn Canvas 2D offscreen `uScene`, giữ đồng bộ nhãn DOM và thanh tiến độ.
+- **Tính tất định (`timeTicks`)**: Vị trí khinh khí cầu, chỉ số chất liệu `floor(t / 0.6)` và ngưỡng chuyển cảnh rèm ngang tính hoàn toàn từ `seconds = timeTicks / ticksPerSecond`, có `dispose()` dọn WebGL buffer/texture/program.

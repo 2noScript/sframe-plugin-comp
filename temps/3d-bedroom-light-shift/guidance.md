@@ -114,6 +114,10 @@ Each line of the story is a 4–6s scene in the same room; the camera changes an
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **060 · Đom đóm trong phòng** dài 6 giây. Tia sáng rời hộp đồ chơi, lướt qua giường và tường. Quầng trên vách chuyển từ cam ấm sang xanh dịu.
+Mẫu **060 · Phòng ngủ 3D đổi ánh sáng** dài 6 giây (`960×540`, 16:9). Phòng ngủ trẻ em 3D ban đêm có cửa sổ trăng sáng, dây sao pastel, giường ngủ, hộp đồ chơi đỏ và bóng quái vật mắt sáng tinh nghịch trên tường; chú đom đóm phát sáng bay từ hộp đồ chơi lên lơ lửng dưới cửa sổ, xua tan bóng tối và chuyển sắc toàn phòng từ ấm tối sang xanh navy dịu mắt, kèm phụ đề serif kem hiện từng từ (từ cuối màu vàng).
 
-[HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Shader GLSL tạo một lớp hoặc vật liệu có thể thấy trong cảnh. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
+
+- **Tỷ lệ 9:16 (1080×1920)**: Nhãn kênh góc trên trái, cửa sổ trăng ở 20–45%, giường và hộp đồ chơi ở nửa dưới, phụ đề serif kem ở đáy khung.
+- **Tỷ lệ 16:9 (960×540)**: Bố trí giường bên trái, cửa sổ trăng + dây sao ở giữa, hộp đồ chơi bên phải và phụ đề từng từ ở đáy khung.
+- **Tính tất định (`timeTicks`)**: Quỹ đạo bay của đom đóm, cường độ `fireflyLight`, nội suy màu phòng `shift`, độ mờ bóng quái vật và số từ phụ đề tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.

@@ -206,6 +206,31 @@ Make the hinge visibly attached to the page and preserve the silhouette as the c
 
 Capture before the first fold, midway through each reveal, and at the hold. Check card thickness, layer separation, full framing, seek order and worker output.
 
+## AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: Pop-up storybook 3D WebGL diorama built from thick card-stock planes, visible hinge folds, and warm directional studio lighting.
+- **Paper & Fold Treatment**: `paperkit-3d` cards with tangible paper thickness, crisp creases, and `PCFSoftShadowMap` shadows cast across the folded stage base.
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Stage & Sky | `#DCE9F5`, `#F3EAD8` | Cool studio sky and warm cream paper base |
+| Folded Hills & Water | `#6C9A8B`, `#4B7B8C`, `#3B5F70` | Layered pop-up hills and water plane |
+| Hero Structure | `#E86F52`, `#FFF7EA`, `#2B2A29` | Lighthouse tower, beacon glow, ink accents |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Folded horizontal base plane (water/ground), (2) Pop-up hill cards unfolding along Z-hinges, (3) Hero folded 3D structure (lighthouse/building), (4) Studio directional + hemisphere lights.
+- **9:16 & 16:9 Framing**: Three.js `PerspectiveCamera` framed 3/4 above the pop-up crease so both the base fold and vertical hero silhouette read clearly.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. All hinge fold angles (`0° → 90°`) and camera moves derive deterministically from `timeTicks / ticksPerSecond` and dispose Three.js resources on `dispose()`.
+- **Sequencing**: Base hills unfold first (`0–1.2s`), followed by the hero tower unfolding from its crease (`1.0–2.4s`) with smooth ease-out damping.
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: Hero pop-up structure, hill/water colors, lighting mood, title/caption overlay.
+- **Invariants**: Visible paper thickness, hinged 3D folds unfolding from a flat base plane, soft studio shadows.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **147** dài 3 giây. Đồi giấy bật trước, rồi tháp hải đăng mở từ nếp gấp trên mặt nước. Ảnh Library lấy từ frame 68 tại 30 fps.

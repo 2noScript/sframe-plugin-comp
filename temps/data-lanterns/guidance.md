@@ -110,6 +110,33 @@ Each group of 3–6 columns is 1 scene (6–8s). Transition: the camera pans up 
 - Are the lanterns swaying out of phase at the 6.2s frame?
 - Does the 7.5s frame have the CTA band, the channel name, and the lanterns still swaying?
 
+## 13. AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: Atmospheric Mid-Autumn night skyline where golden-orange ribbed data columns rise behind dark rooftops, topped by glowing red festival lanterns.
+- **Lantern & Column Treatment**: Golden-orange cylindrical columns (`#C6402A → #FF9A3C → #FFE08A`) with horizontal coin-like ribbing; flattened red lanterns (`#E8452C` with `#FFB347` inner candle glow and `#A3171C` vertical ribs) swaying on cream strings.
+- **Lighting & Mood**: Deep twilight gradient (`#0E1A3A → #24366A → #5A4A7A → #B8676A`) with a soft cream full moon (`#FFF3CF`), twinkling stars, and coal-blue `#0F1530` village rooftops.
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Night Sky & Rooftops | `#0E1A3A`, `#24366A`, `#0F1530`, `#FFF3CF` | Sky gradient, coal-blue rooftops, full moon |
+| Data Columns | `#C6402A`, `#FF9A3C`, `#FFE08A`, `#FFC94A` | Golden-orange ribbed columns and top caps |
+| Red Lanterns | `#E8452C`, `#FFB347`, `#A3171C`, `#D9A31A` | Lantern sphere, inner glow, ribs, gold caps |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Mid-Autumn night sky + full moon + twinkling stars, (2) Coal-blue rooftops along bottom horizon, (3) 5 rising ribbed golden-orange columns, (4) Swaying red lanterns tied to column tops, (5) DOM Nunito/Pacifico title & standout label.
+- **9:16 Framing**: Moon `(80%, 9%)`, title `16–29%`, 5 columns `30–84%`, dark street rooftops `84–100%` (5% margin).
+- **16:9 Framing (960×540)**: Three.js `PerspectiveCamera(36, 16/9)` framing the 5 data columns, glowing moon, and rooftops; DOM title top-left.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Column growth, lantern sway (`0.18 * Math.sin(t * 3 + i * 0.65)`), and camera pan derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Easing**: Smoothstep `p*p*(3-2*p)` for staggered column growth (`0.20 + i * 0.35s`) and final highlight lantern float (`4.31–5.93s`).
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: `tieu_de`, `cot` (5 data columns + values), `nhan_noi_bat`, `kenh`, `cta`.
+- **Invariants**: Mid-Autumn night sky with full moon and dark rooftops, golden-orange ribbed data columns, glowing red swaying lanterns attached to column tops.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **144 · Năm lồng đèn** dài 6 giây. Năm cột có gân nổi đi lên sau mái. Lồng đèn đung đưa và chiếc cao nhất rời dây trước trăng.

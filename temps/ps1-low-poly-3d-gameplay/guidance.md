@@ -116,8 +116,9 @@ Repeat the gameplay segment for each product or each feature: a 2.5s stage with 
 - Does the board show both its printed face and its dark back as it spins?
 - Does the end frame have a blue dialog box with a white border, a yellow line + a white line and a ▶ arrow?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **094 · Vật phẩm mở khóa** dài 6 giây. Khối nhân vật thực hiện cú nhảy trên đường ray. Canvas 2D tạo vân pixel trên sàn và DOM cập nhật điểm.
-
-[HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Canvas 2D vẽ texture hoặc lớp chuyển động theo thời gian nguồn. Khung ảnh đại diện lấy tại 4,5 giây.
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Sunset gradient sky (`#6A2FB8` → `#E8508F` → `#FF9A3C`) behind a `960x540` low-poly Three.js stage (`antialias: false`, `NearestFilter` 32x32 dithered ground), terracotta buildings (`#C9623A`), gold grind rail (`#E8B21C`), boxy PS1 skater (`#E8405A`/`#5FD6A0`/`#4B4FA8`), octagonal unlock pedestal (`#FFD93A`), and pixel-styled DOM HUD (`SCORE`, `TIME`, `KICKFLIP!`/`+ GRIND RAIL`, `NEW DECK UNLOCKED!`).
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`alpha: true`, `antialias: false`), NearestFilter ground texture, and returns `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` computes `t = timeTicks / ticksPerSecond` and deterministically drives skater kickflip/rail grind (`0.1–4.2s`), unlock pedestal & spinning deck (`4.0–6.0s`), camera pan/zoom, discrete score jumps (`0 → 300 → 1200 → 2900`), trick banner, and dialog slide-up (`4.2–4.7s`).
+  - `dispose()` disposes scene geometries, materials, canvas texture, and renderer. No `requestAnimationFrame` or unseeded randomness.

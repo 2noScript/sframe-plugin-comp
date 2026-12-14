@@ -1,32 +1,59 @@
-.comp-template-scene {
+.shader-stage {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: block;
   overflow: hidden;
+  background: #0d1224;
 }
 
-.template-painted-layer,
-.template-shader-layer {
+.shader-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.leap-tag {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: rgba(13, 18, 36, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #f8fafc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+}
+
+.leap-slogan {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   pointer-events: none;
+  opacity: 0;
 }
 
-.template-caption {
-  position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
+.slogan-1,
+.slogan-2 {
   margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
-  pointer-events: none;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: 46px;
+  line-height: 1.08;
+  letter-spacing: 0.08em;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
+}
+
+.slogan-1 {
+  color: #ffffff;
+}
+
+.slogan-2 {
+  color: #fbbf24;
 }

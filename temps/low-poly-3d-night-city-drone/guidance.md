@@ -119,3 +119,28 @@ Keep the brand, corner label, and the night + orange palette throughout. The fly
 - Are there 2–4 glowing orange routes drawn out, each ending at a "≈ n min" label?
 - Does the listing card have an orange top bar, a serif name, an orange price and a white button with an arrow?
 - Apart from orange, has any other accent color slipped in?
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: Stylized low-poly 3D night city flyover (`Three.js` Lambert + ShaderMaterial) with crisp warm orange transit routes and a floating map-pin HUD.
+- **Lighting & Texture**: Deep navy night sky (`#172137`), warm key directional light (`#FFF0DD`) + cool hemisphere fill (`#EEF2FF`/`#6A546D`), glowing orange beacon pin, and lit building windows.
+- **Typography**: Clean geometric sans for HUD badges & transit times; high-contrast serif for the property listing card.
+
+### Color Palette
+- Night city & sky: `#172137` (sky), `#252B49` (diagram/card slate), `#3A456B` (low-poly facades)
+- Sole accent: `#F2B683` / `#ED9A72` (warm orange routes, pin, and price highlight)
+- Window lights: `#FFF0DD` / `#FFE4A6`
+
+### Layer & Composition Rules
+- **Background**: `Three.js` 3D low-poly cityscape (`800×450` / `960×540` 16:9; `1080×1920` 9:16).
+- **Midground**: Glowing orange routes & location pin anchored in 3D space.
+- **Foreground**: Top-left scene title + beat caption and bottom-right SVG 3-route diagram card.
+
+### Motion & Timing Grammar
+- **Drone fly-in**: Continuous `PerspectiveCamera` descent & forward glide (`view(x, y, z, tx, ty, tz)`) without mid-flight cuts.
+- **Route reveal**: Glowing orange transit lines trace outward to amenity pins.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }` freeing geometries, materials, and WebGLRenderer.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `ten_du_an`, `dia_chi`, amenity route labels (`≈ n min`), and listing card price/CTA.
+- **Invariants**: Keep night-city palette with orange as the sole accent, continuous drone camera descent, and 3D-pinned route lines.

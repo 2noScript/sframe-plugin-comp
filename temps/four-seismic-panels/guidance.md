@@ -111,6 +111,33 @@ Each "page" has 4 panels (about 7s). At the end of a page: the seismograph line 
 - Is the text complete and not overflowing the balloon/panel?
 - Does the 7.5s frame have the CTA strip, the channel name, and the red line ending in a dot?
 
+## 13. AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: Escalating 4-panel comic strip on a deep-teal dot-grid backdrop, linked by a continuous red seismograph needle line that shakes harder in each beat.
+- **Panel & Line Treatment**: Cream graph-paper panels (`#FBF3DF`) with `5px` `#111111` comic ink outlines, hard `#163B38` offset shadows `(8,8)`, yellow `#FFCF4A` corner tags, and a continuous `4px` `#D92A1F` seismograph wave.
+- **Lighting & Mood**: Playful escalating comic tension — character skin shifts from `#FFD9A8` (panels 1–3) to panicked `#FF8F7A` (panel 4) as magnitude jumps `M 1.2 → M 8.9`.
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Backdrop & Shadow | `#2F6F6A`, `#163B38` | Teal dot-grid backdrop and hard panel shadows |
+| Comic Panels | `#FBF3DF`, `#111111`, `#FFCF4A` | Cream graph-paper panels, ink outlines, beat tags |
+| Seismograph & Alert | `#D92A1F`, `#C8261D`, `#FF8F7A` | Red seismic line, magnitude labels, panicked face |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Teal dot-grid backdrop, (2) 4 slightly tilted comic panels with hard offset shadows, (3) Escalating character faces & white speech balloons, (4) Continuous red seismograph wave, (5) DOM Mali title & yellow escalation sub-label.
+- **9:16 Framing**: Title `13–22%`, 4 stacked panels across `23–92%` (5% margin).
+- **16:9 Framing (960×540)**: Title & sub-line at `4–10%`, 2×2 comic panel grid across `(56, 92)` to `(904, 476)`.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Panel entrances, sinusoidal seismograph waves, and panel-level shake amplitudes derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Escalation**: Wave amplitude & panel shake scale progressively across the 4 beats (`amp: 3 → 10 → 20 → 34`).
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: `tieu_de`, `dong_phu`, `khung` (4 panels), `mat` (4 expressions), `do_rung` (`M x.y` labels), `kenh`, `cta`.
+- **Invariants**: Teal dot-grid backdrop, 4 tilted cream comic panels with hard shadows, escalating red seismograph line linking all 4 beats.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **143 · Bốn ngày rung chuyển** dài 6 giây. Đường địa chấn đỏ nối cùng nhịp giữa bốn panel. Biên độ lắc tăng dần và nhãn dưới ghi thang độ.

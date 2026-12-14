@@ -1,38 +1,41 @@
-.comp-template-scene {
-  width: 100%;
-  height: 100%;
-  display: block;
-  overflow: hidden;
-}
-
-.template-painted-layer,
-.template-shader-layer {
+.ebru-stage {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  background: #3d2415;
+  font-family: "Georgia", "Times New Roman", serif;
+}
+
+.ebru-canvas {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
-  pointer-events: none;
 }
 
-.template-caption {
+.ebru-lockup {
   position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
+  left: 50%;
+  bottom: 8%;
+  transform: translate(-50%, 14px);
+  padding: 10px 26px;
+  background: rgba(250, 245, 232, 0.94);
+  border: 1.5px solid #c9b99c;
+  box-shadow: 0 8px 22px rgba(24, 14, 8, 0.3);
+  text-align: center;
   pointer-events: none;
+  opacity: 0;
 }
 
-.template-caption-note {
-  padding: .25em .6em;
-  border-left: .18em solid #d3a381;
-  background: rgb(66 47 64 / 77%);
+.ebru-name {
+  font-size: clamp(18px, 2.5vw, 26px);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #261812;
+}
+
+.ebru-sub {
+  font: 700 10px/1.2 system-ui, sans-serif;
+  letter-spacing: 0.22em;
+  color: #2e5fa8;
+  margin-top: 3px;
 }

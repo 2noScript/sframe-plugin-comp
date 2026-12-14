@@ -14,14 +14,16 @@ const random = (index) => {
 export function mount(root, { ticksPerSecond }) {
   const canvas = root.querySelector("[data-stage]");
   if (!canvas) throw new Error("Missing Three.js Comp canvas");
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: false, preserveDrawingBuffer: true });
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: true, preserveDrawingBuffer: true });
   renderer.setSize(canvas.width, canvas.height, false);
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color("#687f9a");
+  scene.background = new THREE.Color("#1f3a66");
   const camera = new THREE.PerspectiveCamera(36, canvas.width / canvas.height, .05, 160);
-  const key = new THREE.DirectionalLight("#fff0dd", 2.55);
+  const key = new THREE.DirectionalLight("#fff0dd", 2.8);
   key.position.set(-5, 9, 6);
-  scene.add(key, new THREE.HemisphereLight("#eef2ff", "#6a546d", 1.45));
+  const rim = new THREE.DirectionalLight("#7fb2ff", 0.9);
+  rim.position.set(6, 4, -5);
+  scene.add(key, rim, new THREE.HemisphereLight("#eef2ff", "#1a2845", 1.35));
 
   const materials = new Map();
   const shaderMaterials = new Set();
@@ -96,17 +98,79 @@ export function mount(root, { ticksPerSecond }) {
     box(.09,.02,.033,"#c48d72",-2.02+i*.18,.046,1.74);
   }
   for(const x of [-2.32,2.32])cylinder(.10,.10,.06,"#d3a275",x,.062,-1.20);
+  const patchCanvas = document.createElement("canvas");
+  patchCanvas.width = 512;
+  patchCanvas.height = 512;
+  const pctx = patchCanvas.getContext("2d");
+  const pg = pctx.createRadialGradient(256, 210, 30, 256, 256, 256);
+  pg.addColorStop(0, "#e0453a");
+  pg.addColorStop(1, "#a3201d");
+  pctx.fillStyle = pg;
+  pctx.fillRect(0, 0, 512, 512);
+  // Gold sun + rays
+  pctx.fillStyle = "#ffcf3a";
+  pctx.beginPath();
+  pctx.arc(256, 175, 48, 0, Math.PI * 2);
+  pctx.fill();
+  pctx.strokeStyle = "#ffd966";
+  pctx.lineWidth = 6;
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    pctx.beginPath();
+    pctx.moveTo(256 + Math.cos(a) * 58, 175 + Math.sin(a) * 58);
+    pctx.lineTo(256 + Math.cos(a) * 82, 175 + Math.sin(a) * 82);
+    pctx.stroke();
+  }
+  // Ivory mountain
+  pctx.fillStyle = "#f5efe0";
+  pctx.beginPath();
+  pctx.moveTo(96, 330);
+  pctx.lineTo(216, 196);
+  pctx.lineTo(296, 275);
+  pctx.lineTo(356, 224);
+  pctx.lineTo(426, 330);
+  pctx.closePath();
+  pctx.fill();
+  // Blue water & waves
+  pctx.fillStyle = "#1f3d6e";
+  pctx.fillRect(40, 330, 432, 160);
+  pctx.strokeStyle = "#7fb2ff";
+  pctx.lineWidth = 8;
+  for (const wy of [362, 398]) {
+    pctx.beginPath();
+    pctx.moveTo(80, wy);
+    pctx.quadraticCurveTo(170, wy - 16, 256, wy);
+    pctx.quadraticCurveTo(342, wy + 16, 432, wy);
+    pctx.stroke();
+  }
+  pctx.fillStyle = "#fff8e6";
+  pctx.font = "900 32px Georgia, serif";
+  pctx.textAlign = "center";
+  pctx.fillText("BADGE · 30 DAYS", 256, 108);
+  const patchTex = new THREE.CanvasTexture(patchCanvas);
+  patchTex.colorSpace = THREE.SRGBColorSpace;
+  const patchMat = new THREE.MeshLambertMaterial({ map: patchTex });
+
+  const shadowMat = new THREE.MeshBasicMaterial({ color: "#0b1529", transparent: true, opacity: 0.25 });
+  const patchShadow = mesh(new THREE.CircleGeometry(1.16, 44), shadowMat, 0.08, 0.01, 0.24);
+  patchShadow.rotation.x = -Math.PI / 2;
+
   const patch=group(0,.092,.19);
-  cylinder(1.05,1.05,.123,"#c6a17f",0,0,0,patch,44);
-  torus(1.01,.027,"#e6bc87",0,.078,0,patch).rotation.x=-Math.PI/2;
-  mesh(new THREE.ConeGeometry(.54,.68,3),matte("#78958e"),0,.102,0,patch).rotation.x=-Math.PI/2;
-  const needle=cylinder(.015,.027,.67,"#d2c5be",0,.54,0);
+  cylinder(1.05,1.05,.123,[matte("#a3201d"), patchMat, matte("#a3201d")],0,0,0,patch,44);
+  const borderTorus = torus(1.01,.036,"#e6bc87",0,.078,0,patch);
+  borderTorus.rotation.x=-Math.PI/2;
+  const needle=cylinder(.015,.027,.67,"#e4e7ec",0,.54,0);
   function pose(t){
-    const p=ease(t,.35,4.55),lift=ease(t,3.94,5.85);
+    const p=ease(t,.35,4.15),lift=ease(t,4.15,5.55);
     needle.position.set(Math.cos(p*Math.PI*2)*1.09,.28+.26*Math.abs(Math.sin(t*8.8)),.19+Math.sin(p*Math.PI*2)*1.09);
     needle.rotation.z=-.88;
-    patch.position.y=.09+lift*.52;
-    patch.rotation.x=lift*.22;
+    needle.visible = t < 4.75;
+    patch.position.y=.09+lift*.58;
+    patch.rotation.x=lift*.24;
+    patch.rotation.z = lift * Math.sin(t * 2.2) * 0.06;
+    patchShadow.position.set(0.08 + lift * 0.16, 0.01, 0.24 + lift * 0.2);
+    patchShadow.scale.setScalar(1 + lift * 0.14);
+    shadowMat.opacity = 0.22 + lift * 0.45;
     view(2.5-1.20*lift,6.18,6.9,0,.04,.23);
   }
 

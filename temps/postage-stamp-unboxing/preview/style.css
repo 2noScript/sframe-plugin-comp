@@ -1,38 +1,31 @@
-.comp-template-scene {
-  width: 100%;
-  height: 100%;
-  display: block;
+.kraft-stage {
+  position: relative;
+  width: 960px;
+  height: 540px;
   overflow: hidden;
+  background: #c79a62;
 }
 
-.template-painted-layer,
-.template-shader-layer {
-  position: absolute;
-  inset: 0;
+.kraft-svg {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
-  pointer-events: none;
 }
 
-.template-caption {
+.parcel-title {
   position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  padding: 6px 20px;
+  background: #f6eedb;
+  border: 2.5px solid #2b1a0d;
+  color: #2b1a0d;
+  font: 800 20px Georgia, serif;
+  opacity: 0;
   pointer-events: none;
 }
 
-.template-caption-note {
-  padding: .25em .6em;
-  border-left: .18em solid #d3a381;
-  background: rgb(66 47 64 / 77%);
+.parcel-title span {
+  color: #c4271f;
 }

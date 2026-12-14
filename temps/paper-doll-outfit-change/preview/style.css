@@ -1,32 +1,108 @@
-.comp-template-scene {
+.comp-scene {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: block;
   overflow: hidden;
+  background: #f0e3cf;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
 }
 
-.template-painted-layer,
-.template-shader-layer {
+.comp-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.comp-hud {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
   pointer-events: none;
 }
 
-.template-caption {
+.page-header {
   position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
+  left: 5%;
+  right: 5%;
+  top: 5%;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid #c9ab86;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: #2a1d13;
+}
+
+.ph-left {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+}
+
+.ph-right {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #8a6a4a;
+}
+
+.hero-title {
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  transform: translateX(-50%);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: #2a1d13;
   white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
-  pointer-events: none;
+}
+
+.hero-title em {
+  color: #b4472f;
+  font-style: italic;
+}
+
+.price-tag {
+  position: absolute;
+  left: 16%;
+  bottom: 14%;
+  padding: 6px 14px;
+  background: #b4472f;
+  color: #fffaf0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  border-radius: 4px;
+  transform: rotate(-6deg);
+  box-shadow: 0 5px 12px rgba(42, 29, 19, 0.2);
+}
+
+.beat-badge {
+  position: absolute;
+  right: 16%;
+  bottom: 11%;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: #2a1d13;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(42, 29, 19, 0.25);
+}
+
+.beat-badge span {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #e9b949;
+}
+
+.beat-badge strong {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 20px;
+  color: #fffaf0;
+  line-height: 1;
 }

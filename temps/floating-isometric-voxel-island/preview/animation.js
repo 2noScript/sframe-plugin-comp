@@ -1,124 +1,175 @@
 import * as THREE from "three";
 
-const clamp = (value) => THREE.MathUtils.clamp(value, 0, 1);
-const mix = THREE.MathUtils.lerp;
-const ease = (seconds, from, until) => {
-  const progress = clamp((seconds - from) / (until - from));
-  return progress * progress * (3 - 2 * progress);
-};
-const random = (index) => {
-  const value = Math.sin(index * 218.47 + 19.53) * 15731.743;
-  return value - Math.floor(value);
+const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+const easeInOut = (t) => t * t * (3 - 2 * t);
+
+const hash = (n) => {
+  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
 };
 
 export function mount(root, { ticksPerSecond }) {
   const canvas = root.querySelector("[data-stage]");
+  const beforeEl = root.querySelector("[data-before]");
+  const featuresEl = root.querySelector("[data-features]");
+  const ctaEl = root.querySelector("[data-cta]");
   if (!canvas) throw new Error("Missing Three.js Comp canvas");
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: false, preserveDrawingBuffer: true });
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    alpha: false,
+    antialias: true,
+    preserveDrawingBuffer: true,
+  });
   renderer.setSize(canvas.width, canvas.height, false);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color("#86a1a4");
-  const camera = new THREE.PerspectiveCamera(36, canvas.width / canvas.height, .05, 160);
-  const key = new THREE.DirectionalLight("#fff0dd", 2.55);
-  key.position.set(-5, 9, 6);
-  scene.add(key, new THREE.HemisphereLight("#eef2ff", "#6a546d", 1.45));
+  const bgColor = new THREE.Color("#2f3e46");
+  scene.background = bgColor;
 
-  const materials = new Map();
-  const shaderMaterials = new Set();
-  function matte(color) {
-    if (!materials.has(color)) materials.set(color, new THREE.MeshLambertMaterial({ color }));
-    return materials.get(color);
-  }
-  function mesh(geometry, material, x = 0, y = 0, z = 0, parent = scene) {
-    const item = new THREE.Mesh(geometry, typeof material === "string" ? matte(material) : material);
-    item.position.set(x, y, z);
-    parent.add(item);
-    return item;
-  }
-  const box = (w, h, d, material, x, y, z, parent) => mesh(new THREE.BoxGeometry(w, h, d), material, x, y, z, parent);
-  const ball = (r, material, x, y, z, parent) => mesh(new THREE.SphereGeometry(r, 32, 18), material, x, y, z, parent);
-  const cylinder = (r1, r2, h, material, x, y, z, parent, segments = 32) => mesh(new THREE.CylinderGeometry(r1, r2, h, segments), material, x, y, z, parent);
-  const torus = (r, width, material, x, y, z, parent, arc = Math.PI * 2) => mesh(new THREE.TorusGeometry(r, width, 10, 48, arc), material, x, y, z, parent);
-  function group(x, y, z, parent = scene) {
-    const result = new THREE.Group();
-    result.position.set(x, y, z);
-    parent.add(result);
-    return result;
-  }
-  function view(x, y, z, targetX = 0, targetY = 0, targetZ = 0) {
-    camera.position.set(x, y, z);
-    camera.lookAt(targetX, targetY, targetZ);
-  }
-  function shader(fragment, color, accent, { transparent = false } = {}) {
-    const material = new THREE.ShaderMaterial({
-      uniforms: {
-        tint: { value: new THREE.Color(color) },
-        accent: { value: new THREE.Color(accent) },
-        seconds: { value: 0 },
-      },
-      vertexShader: `
-        varying vec2 vSurface;
-        varying vec3 vDirection;
-        void main() {
-          vSurface = uv;
-          vDirection = normalize(normalMatrix * normal);
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `,
-      fragmentShader: `
-        uniform vec3 tint;
-        uniform vec3 accent;
-        uniform float seconds;
-        varying vec2 vSurface;
-        varying vec3 vDirection;
-        ${fragment}
-      `,
-      transparent,
-      side: THREE.DoubleSide,
-      depthWrite: !transparent,
+  // Isometric-style OrthographicCamera
+  const aspect = canvas.width / canvas.height;
+  const viewSize = 4.6;
+  const camera = new THREE.OrthographicCamera(
+    -viewSize * aspect,
+    viewSize * aspect,
+    viewSize,
+    -viewSize,
+    0.1,
+    60
+  );
+  camera.position.set(7.5, 6.8, 7.5);
+  camera.lookAt(0, 0.5, 0);
+
+  const keyLight = new THREE.DirectionalLight("#fff6e0", 2.2);
+  keyLight.position.set(6, 10, 4);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(1024, 1024);
+  scene.add(keyLight);
+  scene.add(new THREE.HemisphereLight("#bae6fd", "#334155", 1.1));
+
+  const island = new THREE.Group();
+  scene.add(island);
+
+  const cubeGeo = new THREE.BoxGeometry(0.48, 0.48, 0.48);
+  const voxels = [];
+
+  function addVoxel(x, y, z, colBefore, colAfter, explodeable = true) {
+    const mat = new THREE.MeshStandardMaterial({ color: colBefore, roughness: 0.78 });
+    const m = new THREE.Mesh(cubeGeo, mat);
+    m.position.set(x * 0.5, y * 0.5, z * 0.5);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    island.add(m);
+    const idx = voxels.length;
+    voxels.push({
+      mesh: m,
+      mat,
+      base: new THREE.Vector3(x * 0.5, y * 0.5, z * 0.5),
+      dir: new THREE.Vector3(
+        (hash(idx * 3.1) - 0.5) * 6,
+        1.5 + hash(idx * 7.3) * 4.5,
+        (hash(idx * 5.7) - 0.5) * 6
+      ),
+      colBefore: new THREE.Color(colBefore),
+      colAfter: new THREE.Color(colAfter),
+      explodeable,
     });
-    shaderMaterials.add(material);
-    return material;
   }
 
-  const tiles=[];
-  for(let row=0;row<10;row++){
-    for(let col=0;col<13;col++){
-      if(((row-4.55)/4.6)**2+((col-6.0)/6.2)**2>1.14)continue;
-      const i=row*13+col,x=(col-6)*.43,z=(row-4.5)*.45;
-      const y=.14+Math.floor(random(i)*4)*.20;
-      const height=.45+random(i+167)*.77, panel=group(x,0,z);
-      box(.405,height,.425,["#946d65","#836470","#9d7a68"][i%3],0,y-height/2,0,panel);
-      box(.405,.075,.425,["#80946c","#9aa878","#6f8b76"][i%3],0,y+.038,0,panel);
-      tiles.push({i,x,z,panel});
+  // Layered soil base (stationary floating core)
+  for (let x = -4; x <= 4; x++) {
+    for (let z = -4; z <= 4; z++) {
+      addVoxel(x, -1, z, "#5c4033", "#6b4c35", false);
+      if (Math.abs(x) <= 3 && Math.abs(z) <= 3) {
+        addVoxel(x, -2, z, "#422d24", "#4a3328", false);
+      }
+      if (Math.abs(x) <= 1 && Math.abs(z) <= 1) {
+        addVoxel(x, -3, z, "#2d1f18", "#35241c", false);
+      }
+      // Top surface: gloomy mud -> lush checkerboard grass + cedar deck
+      const isDeck = x >= 1 && z >= 0;
+      const grassAfter = (x + z) % 2 === 0 ? "#4ade80" : "#22c55e";
+      const topAfter = isDeck ? "#d97706" : grassAfter;
+      const topBefore = (x + z) % 2 === 0 ? "#526348" : "#3f4d38";
+      addVoxel(x, 0, z, topBefore, topAfter, true);
     }
   }
-  for(let i=0;i<22;i++){
-    ball(.35+random(i)*.59,"#c5d4c5",(random(i+12)-.5)*15,-1.26+(i%3)*.13,(random(i+61)-.5)*11).scale.y=.32;
+
+  // Voxel tree & white garden wall
+  for (let y = 1; y <= 3; y++) addVoxel(-3, y, -3, "#4a3b32", "#78350f", true);
+  for (let dx = -4; dx <= -2; dx++) {
+    for (let dz = -4; dz <= -2; dz++) {
+      addVoxel(dx, 4, dz, "#3f4d38", "#16a34a", true);
+    }
   }
-  function pose(t){
-    const explode=ease(t,.54,2.84)*(1-ease(t,3.18,5.58));
-    tiles.forEach(({i,x,z,panel})=>{
-      panel.position.set(x*(1+explode*.80),explode*(2.5*random(i+38)-.7),z*(1+explode*.68));
-      panel.rotation.set(explode*random(i+55),explode*random(i+87),0);
-    });
-    view(7.5-1.26*ease(t,0,5.8),5.5,10.9,0,.33,0);
+  for (let x = -2; x <= 3; x++) addVoxel(x, 1, -4, "#64748b", "#f8fafc", true);
+
+  // String lights (appear in night finale)
+  const lightGroup = new THREE.Group();
+  const bulbMat = new THREE.MeshBasicMaterial({ color: "#fde047" });
+  for (let i = -3; i <= 3; i++) {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.16, 0.16), bulbMat);
+    b.position.set(i * 0.5, 1.8 - Math.cos(i * 0.3) * 0.2, -1.6);
+    lightGroup.add(b);
   }
+  island.add(lightGroup);
+
+  const skyDay = new THREE.Color("#38bdf8");
+  const skyNight = new THREE.Color("#3b1d5e");
+  const skyBefore = new THREE.Color("#2f3e46");
 
   return {
     renderFrame({ timeTicks }) {
-      const seconds = timeTicks / ticksPerSecond;
-      for (const material of shaderMaterials) material.uniforms.seconds.value = seconds;
-      pose(seconds);
+      const t = timeTicks / ticksPerSecond;
+
+      // Buoyant floating island bob
+      island.position.y = Math.sin(t * 1.8) * 0.14;
+      island.rotation.y = Math.sin(t * 0.45) * 0.12;
+
+      // Explode at 1.4s -> peak at 2.2s -> reassemble by 3.2s
+      const expOut = easeInOut(clamp((t - 1.3) / 0.85));
+      const expIn = easeInOut(clamp((t - 2.2) / 0.95));
+      const expAmt = expOut * (1 - expIn);
+      const isAfter = t >= 2.2;
+
+      for (const v of voxels) {
+        v.mat.color.copy(isAfter ? v.colAfter : v.colBefore);
+        if (v.explodeable && expAmt > 0.001) {
+          v.mesh.position.copy(v.base).addScaledVector(v.dir, expAmt);
+          v.mesh.rotation.set(expAmt * 3, expAmt * 2, 0);
+        } else {
+          v.mesh.position.copy(v.base);
+          v.mesh.rotation.set(0, 0, 0);
+        }
+      }
+
+      // Sky transitions: gloomy -> clear blue -> purple night
+      if (t < 2.2) {
+        bgColor.copy(skyBefore);
+      } else if (t < 4.2) {
+        bgColor.copy(skyBefore).lerp(skyDay, easeInOut(clamp((t - 2.2) / 1.0)));
+      } else {
+        bgColor.copy(skyDay).lerp(skyNight, easeInOut(clamp((t - 4.2) / 1.2)));
+      }
+
+      lightGroup.visible = t >= 4.0;
+
+      if (beforeEl) beforeEl.style.opacity = t < 2.1 ? "1" : "0";
+      if (featuresEl) featuresEl.style.opacity = t >= 3.3 ? String(clamp((t - 3.3) / 0.4)) : "0";
+      if (ctaEl) ctaEl.style.opacity = t >= 4.4 ? String(clamp((t - 4.4) / 0.4)) : "0";
+
       renderer.render(scene, camera);
     },
     dispose() {
-      const usedMaterials = new Set();
-      scene.traverse(object => {
-        object.geometry?.dispose();
-        if (object.material) usedMaterials.add(object.material);
+      const used = new Set();
+      scene.traverse((obj) => {
+        obj.geometry?.dispose();
+        if (obj.material) used.add(obj.material);
       });
-      for (const material of usedMaterials) material.dispose();
+      for (const m of used) m.dispose?.();
       renderer.dispose();
     },
   };

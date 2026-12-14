@@ -113,6 +113,34 @@ Each process step is a station (add a column or slide the dashboard left to reve
 - Does the bottom panel have "a → b" and a correctly computed closing number?
 - Is the text complete and the yellow patch flush against title line 1?
 
+## 13. AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: High-energy industrial comic-infographic with classic 2D cartoon smear frames (*nét nhòe*) distorting a 3-column dashboard over an active conveyor belt.
+- **Line & Smear Treatment**: Bold `5–7px` `#15171C` ink outlines with round caps on cream grid paper (`#F3EFE6`); smear character stretches into a teardrop ribbon (`rgba(255,201,40,0) → #FFC928`) with 4+ trailing eyes and speed lines, bulging column borders via quadratic bezier curves and skewing numbers (`skewX(-14°)`).
+- **Lighting & Mood**: Flat graphic editorial lighting with punchy primary accents (`#FFC928`, `#2F6BFF`, `#FF5A36`, `#19C37D`).
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Paper & Grid | `#F3EFE6`, `#E2DCCF` | Cream backdrop and 40px grid lines |
+| Ink & Panels | `#15171C`, `#2A2D35`, `#3A3E48` | Outlines, column headers, conveyor belt stripes |
+| Primary Accents | `#FFC928`, `#2F6BFF` | Smear character, title highlight, second unit |
+| Status Chips | `#FF5A36`, `#19C37D` | Warning chip, OK checkmark, throughput bar |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Cream grid paper, (2) 3 white dashboard columns with black headers & status chips, (3) Moving striped conveyor belt with rollers, (4) Stretched multi-eyed smear character snapping back into square block, (5) DOM top HUD, Space Grotesk title, bottom throughput bar.
+- **9:16 Framing**: Top HUD at `6–8%`, title at `14–26%`, 3 columns at `29–65%`, conveyor belt at `71.5–78.5%`, bottom panel at `82–90%` (6% margin).
+- **16:9 Framing (960×540)**: Title at `9.5%`, 3 columns across `y: 126..280`, conveyor belt at `y: 394`, bottom throughput bar at `bottom: 4.5%`.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Conveyor stripe offset, column bezier bulge, smear stretch, and snap-back derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Easing**: `easeOut` for throughput progress bar; `easeOutBack` (`c = 1.70158`) when the stretched smear snaps back into a crisp rounded square on the belt at `t = 3.4s`.
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: `nhan_tren`, `tieu_de`, `cot` (3 metric columns), `bang_duoi`, `cta`.
+- **Invariants**: Cream 40px grid paper, 3-column dashboard with bulging edges, striped conveyor belt, multi-eyed smear frame snapping back into a crisp character.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **133 · Dây chuyền tăng tốc** dài 6 giây. Khối có mắt đi dọc băng chuyền dưới ba cột đo. Khi tăng tốc các mắt kéo dài thành một hình smear.

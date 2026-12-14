@@ -1,133 +1,197 @@
 import * as THREE from "three";
 
-const clamp = (value) => THREE.MathUtils.clamp(value, 0, 1);
-const mix = THREE.MathUtils.lerp;
-const ease = (seconds, from, until) => {
-  const progress = clamp((seconds - from) / (until - from));
-  return progress * progress * (3 - 2 * progress);
-};
-const random = (index) => {
-  const value = Math.sin(index * 218.47 + 19.53) * 15731.743;
-  return value - Math.floor(value);
-};
+const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+const easeInOut = (t) => t * t * (3 - 2 * t);
 
 export function mount(root, { ticksPerSecond }) {
   const canvas = root.querySelector("[data-stage]");
+  const captionEl = root.querySelector("[data-caption]");
   if (!canvas) throw new Error("Missing Three.js Comp canvas");
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: false, preserveDrawingBuffer: true });
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    alpha: false,
+    antialias: true,
+    preserveDrawingBuffer: true,
+  });
   renderer.setSize(canvas.width, canvas.height, false);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color("#413959");
-  const camera = new THREE.PerspectiveCamera(36, canvas.width / canvas.height, .05, 160);
-  const key = new THREE.DirectionalLight("#fff0dd", 2.55);
-  key.position.set(-5, 9, 6);
-  scene.add(key, new THREE.HemisphereLight("#eef2ff", "#6a546d", 1.45));
+  const bgCol = new THREE.Color("#140f1a");
+  scene.background = bgCol;
 
-  const materials = new Map();
-  const shaderMaterials = new Set();
-  function matte(color) {
-    if (!materials.has(color)) materials.set(color, new THREE.MeshLambertMaterial({ color }));
-    return materials.get(color);
-  }
-  function mesh(geometry, material, x = 0, y = 0, z = 0, parent = scene) {
-    const item = new THREE.Mesh(geometry, typeof material === "string" ? matte(material) : material);
-    item.position.set(x, y, z);
-    parent.add(item);
-    return item;
-  }
-  const box = (w, h, d, material, x, y, z, parent) => mesh(new THREE.BoxGeometry(w, h, d), material, x, y, z, parent);
-  const ball = (r, material, x, y, z, parent) => mesh(new THREE.SphereGeometry(r, 32, 18), material, x, y, z, parent);
-  const cylinder = (r1, r2, h, material, x, y, z, parent, segments = 32) => mesh(new THREE.CylinderGeometry(r1, r2, h, segments), material, x, y, z, parent);
-  const torus = (r, width, material, x, y, z, parent, arc = Math.PI * 2) => mesh(new THREE.TorusGeometry(r, width, 10, 48, arc), material, x, y, z, parent);
-  function group(x, y, z, parent = scene) {
-    const result = new THREE.Group();
-    result.position.set(x, y, z);
-    parent.add(result);
-    return result;
-  }
-  function view(x, y, z, targetX = 0, targetY = 0, targetZ = 0) {
-    camera.position.set(x, y, z);
-    camera.lookAt(targetX, targetY, targetZ);
-  }
-  function shader(fragment, color, accent, { transparent = false } = {}) {
-    const material = new THREE.ShaderMaterial({
-      uniforms: {
-        tint: { value: new THREE.Color(color) },
-        accent: { value: new THREE.Color(accent) },
-        seconds: { value: 0 },
-      },
-      vertexShader: `
-        varying vec2 vSurface;
-        varying vec3 vDirection;
-        void main() {
-          vSurface = uv;
-          vDirection = normalize(normalMatrix * normal);
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `,
-      fragmentShader: `
-        uniform vec3 tint;
-        uniform vec3 accent;
-        uniform float seconds;
-        varying vec2 vSurface;
-        varying vec3 vDirection;
-        ${fragment}
-      `,
-      transparent,
-      side: THREE.DoubleSide,
-      depthWrite: !transparent,
-    });
-    shaderMaterials.add(material);
-    return material;
+  const camera = new THREE.PerspectiveCamera(36, canvas.width / canvas.height, 0.1, 50);
+  camera.position.set(0, 1.8, 7.6);
+  camera.lookAt(0, 1.0, 0);
+
+  const hemi = new THREE.HemisphereLight("#3b2838", "#0e0a14", 0.7);
+  scene.add(hemi);
+
+  const fireflyLight = new THREE.PointLight("#fde047", 2.0, 12, 1.4);
+  fireflyLight.castShadow = true;
+  fireflyLight.shadow.mapSize.set(1024, 1024);
+  scene.add(fireflyLight);
+
+  const wallMat = new THREE.MeshStandardMaterial({ color: "#2d1e2b", roughness: 0.88 });
+  const floorMat = new THREE.MeshStandardMaterial({ color: "#211622", roughness: 0.82 });
+
+  // Bedroom walls & floor
+  const backWall = new THREE.Mesh(new THREE.PlaneGeometry(14, 8), wallMat);
+  backWall.position.set(0, 2.2, -2.2);
+  backWall.receiveShadow = true;
+  scene.add(backWall);
+
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 10), floorMat);
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  // Moonlit Window
+  const winBg = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.2, 2.2),
+    new THREE.MeshBasicMaterial({ color: "#1e3a8a" })
+  );
+  winBg.position.set(0, 2.4, -2.16);
+  scene.add(winBg);
+  const moon = new THREE.Mesh(
+    new THREE.CircleGeometry(0.35, 24),
+    new THREE.MeshBasicMaterial({ color: "#fef08a" })
+  );
+  moon.position.set(0.45, 2.75, -2.14);
+  scene.add(moon);
+
+  // Pastel Star String across wall
+  const starMat = new THREE.MeshBasicMaterial({ color: "#fde68a" });
+  for (let i = -3; i <= 3; i++) {
+    const st = new THREE.Mesh(new THREE.OctahedronGeometry(0.12, 0), starMat);
+    st.position.set(i * 0.75, 3.6 - Math.cos(i * 0.4) * 0.25, -2.0);
+    scene.add(st);
   }
 
-  const wall=shader(`void main(){
-    vec2 light=vec2(.31+.24*sin(seconds*.60),.27+.38*smoothstep(.6,4.2,seconds));
-    float halo=exp(-8.*length((vSurface-light)*vec2(1.2,.8)));
-    float rim=.22+.78*smoothstep(.0,.16,vSurface.y);
-    gl_FragColor=vec4(mix(tint*rim,accent,halo*.84),1.);
-    #include <colorspace_fragment>
-  }`,"#596187","#e9af7b");
-  box(12,.20,8,"#92768c",0,-.12,0);
-  box(12,4.9,.24,wall,0,2.45,-3.25);
-  box(.25,4.9,8,"#5e506c",-5.75,2.45,0);
-  box(3.5,.72,2,"#805668",-1.65,.36,-.47);
-  box(3.54,.32,2.02,"#dbc29f",-1.65,.80,-.47);
-  box(2.58,.16,2.08,"#786d9d",-1.11,1.00,-.47);
-  box(.58,.21,1.83,"#e1c9b4",-3.01,1.04,-.48);
-  box(2.05,1.35,.14,"#26334f",2.45,2.84,-3.12);
-  box(.09,1.39,.15,"#8f7088",2.45,2.84,-3.03);
-  box(2.12,.085,.15,"#8f7088",2.45,2.85,-3.03);
-  const moon=ball(.34,"#e4d7ae",2.94,3.1,-3.01);
-  moon.scale.z=.1;
-  box(1.26,.63,1.08,"#a65765",2.56,.31,1.17);
-  const lid=box(1.27,.12,1.08,"#ca7f7e",2.56,.66,.75);
-  const bug=ball(.125,new THREE.MeshBasicMaterial({color:"#ffe19c"}),2.59,.66,1.18);
-  const point=new THREE.PointLight("#ffd69b",8.6,6);
-  scene.add(point);
-  function pose(t){
-    const fly=ease(t,.70,4.95);
-    lid.rotation.x=-.61*ease(t,.39,1.2);
-    bug.position.set(2.55-3.3*fly,.72+2.65*fly+.22*Math.sin(t*4.4),1.21-2.55*fly);
-    point.position.copy(bug.position);
-    wall.uniforms.accent.value.set("#e2ad7b").lerp(new THREE.Color("#94c4dd"),ease(t,2.8,5.68));
-    view(5.6-1.7*fly,3.55,10.5,0,1.6,-.79);
+  // Cozy Kid's Bed (left)
+  const bedMat = new THREE.MeshStandardMaterial({ color: "#475569", roughness: 0.8 });
+  const bed = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.7, 1.8), bedMat);
+  bed.position.set(-2.1, 0.35, -0.8);
+  bed.castShadow = true;
+  bed.receiveShadow = true;
+  const blanket = new THREE.Mesh(
+    new THREE.BoxGeometry(1.9, 0.76, 1.84),
+    new THREE.MeshStandardMaterial({ color: "#64748b", roughness: 0.85 })
+  );
+  blanket.position.set(-2.4, 0.36, -0.8);
+  scene.add(bed, blanket);
+
+  // Red Toy Box (right)
+  const box = new THREE.Mesh(
+    new THREE.BoxGeometry(1.2, 0.85, 1.0),
+    new THREE.MeshStandardMaterial({ color: "#dc2626", roughness: 0.75 })
+  );
+  box.position.set(1.9, 0.42, -0.5);
+  box.castShadow = true;
+  box.receiveShadow = true;
+  scene.add(box);
+
+  // Playful Monster Shadows on wall (disappear when firefly lights up)
+  const monsterGroup = new THREE.Group();
+  const monsterMat = new THREE.MeshBasicMaterial({ color: "#0b0810", transparent: true, opacity: 0.85 });
+  const eyeMat = new THREE.MeshBasicMaterial({ color: "#fb923c" });
+  for (const [mx, my] of [
+    [-2.8, 1.9],
+    [2.7, 2.0],
+  ]) {
+    const mBody = new THREE.Mesh(new THREE.CircleGeometry(0.55, 20), monsterMat);
+    mBody.position.set(mx, my, -2.12);
+    const e1 = new THREE.Mesh(new THREE.CircleGeometry(0.06, 12), eyeMat);
+    e1.position.set(mx - 0.16, my + 0.1, -2.1);
+    const e2 = new THREE.Mesh(new THREE.CircleGeometry(0.06, 12), eyeMat);
+    e2.position.set(mx + 0.16, my + 0.1, -2.1);
+    monsterGroup.add(mBody, e1, e2);
   }
+  scene.add(monsterGroup);
+
+  // Cute Glowing Firefly + Halo
+  const firefly = new THREE.Group();
+  const ffBody = new THREE.Mesh(
+    new THREE.SphereGeometry(0.14, 16, 12),
+    new THREE.MeshBasicMaterial({ color: "#fef08a" })
+  );
+  const ffHalo = new THREE.Mesh(
+    new THREE.SphereGeometry(0.38, 16, 12),
+    new THREE.MeshBasicMaterial({
+      color: "#fde047",
+      transparent: true,
+      opacity: 0.35,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    })
+  );
+  firefly.add(ffBody, ffHalo);
+  scene.add(firefly);
+
+  const warmWall = new THREE.Color("#2d1e2b");
+  const coolWall = new THREE.Color("#1e325c");
+  const warmBg = new THREE.Color("#140f1a");
+  const coolBg = new THREE.Color("#0f1b38");
+  const skyCol = new THREE.Color("#3b2838");
+  const navyCol = new THREE.Color("#38bdf8");
+
+  const words1 = ["Shadows", "look", "scary", "in", "the", "dark..."];
+  const words2 = ["until", "one", "tiny", "light", "shines"];
 
   return {
     renderFrame({ timeTicks }) {
-      const seconds = timeTicks / ticksPerSecond;
-      for (const material of shaderMaterials) material.uniforms.seconds.value = seconds;
-      pose(seconds);
+      const t = timeTicks / ticksPerSecond;
+
+      // Light shift: 0-2.0s warm dark -> 2.0-3.8s soothing navy blue
+      const shift = easeInOut(clamp((t - 1.8) / 1.8));
+      wallMat.color.copy(warmWall).lerp(coolWall, shift);
+      bgCol.copy(warmBg).lerp(coolBg, shift);
+      hemi.color.copy(skyCol).lerp(navyCol, shift);
+
+      // Firefly lifts off from toy box (1.8, 0.95) -> hovers below moonlit window (0, 1.65)
+      const flyP = easeInOut(clamp((t - 1.4) / 2.4));
+      const fx = 1.9 - flyP * 1.9 + Math.sin(t * 3.5) * 0.14;
+      const fy = 0.95 + flyP * 0.72 + Math.cos(t * 4.2) * 0.08;
+      const fz = -0.3 - flyP * 0.4;
+      firefly.position.set(fx, fy, fz);
+      fireflyLight.position.set(fx, fy, fz + 0.3);
+      fireflyLight.intensity = 2.0 + shift * 14.0;
+      ffHalo.scale.setScalar(0.8 + shift * 0.9 + Math.sin(t * 6) * 0.12);
+
+      // Playful monster shadows fade away as firefly illuminates the room
+      const mOp = 0.85 * (1 - clamp((t - 2.0) / 1.2));
+      monsterMat.opacity = mOp;
+      eyeMat.color.setRGB(0.98 * (1 - shift), 0.57 * (1 - shift), 0.24 * (1 - shift));
+      monsterGroup.visible = mOp > 0.02;
+
+      // Word-by-word cream serif caption (last word gold)
+      if (captionEl) {
+        const list = t < 3.0 ? words1 : words2;
+        const localT = t < 3.0 ? t - 0.3 : t - 3.1;
+        const count = Math.min(list.length, Math.max(0, Math.floor(localT / 0.32) + 1));
+        const shown = list.slice(0, count);
+        captionEl.innerHTML = shown
+          .map((w, idx) =>
+            idx === list.length - 1 ? `<span class="gold">${w}</span>` : w
+          )
+          .join(" ");
+      }
+
+      // Gentle camera drift
+      camera.position.set(Math.sin(t * 0.5) * 0.25, 1.8 - shift * 0.15, 7.6 - shift * 0.6);
+      camera.lookAt(0, 1.1, -0.8);
+
       renderer.render(scene, camera);
     },
     dispose() {
-      const usedMaterials = new Set();
-      scene.traverse(object => {
-        object.geometry?.dispose();
-        if (object.material) usedMaterials.add(object.material);
+      const used = new Set();
+      scene.traverse((obj) => {
+        obj.geometry?.dispose();
+        if (obj.material) used.add(obj.material);
       });
-      for (const material of usedMaterials) material.dispose();
+      for (const m of used) m.dispose?.();
       renderer.dispose();
     },
   };

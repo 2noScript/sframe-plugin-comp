@@ -109,6 +109,33 @@ Keep the vertical title card, the caption card, the sea and the paper grain thro
 - Don't let the dragon appear from nowhere: it must transform from the wave.
 
 ## 12. Self-check
+- Run `sframe fingerprint preview` and `sframe validate-comp preview --json`.
+- Verify bokashi sky-to-sunset shift, curling woodblock wave, dragon emergence, pitching boat, vertical cartouche, and 2-sentence caption are deterministic from `timeTicks`.
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: Traditional Japanese *ukiyo-e* woodblock print — flat pigment fills bounded by even `#1C2438` (`2.5px–3px`) ink outlines, bokashi vertical sky/sea gradients, and claw-like white wave foam.
+- **Lighting & Texture**: Smooth bokashi pigment bleed from slate-indigo sky to warm peach-gold sunset with a flat crimson sun; zero 3D shading on characters or waves.
+- **Typography**: `Playfair Display` 700 serif inside a bordered cream paper cartouche and bottom caption card with `#B83227` vermilion emphasis.
+
+### Color Palette
+- Sky & sunset: `#3E4C68` → `#D9D6CA` → `#E9E4D6` (day) shifting to `#C87A6E` → `#F0C7B0` → `#F3D9A0` (sunset), `#C83E31` (sun)
+- Sea & dragon: `#2E3F66` / `#24345A` / `#2C3D68` (indigo), `#8EA0BC` (wave crest line), `#F4F1E8` (claw foam & mane), `#C9B38A` (dragon belly), `#E8A030` (antlers/eyes)
+- Ink & seal: `#1C2438` (woodblock outline), `#B83227` (chop seal & keyword red)
+
+### Layer & Composition Rules
+- **Background**: Canvas2D (`960×540` 16:9; `1080×1920` 9:16) rendering bokashi sky, rising sun, snow-capped indigo mountain, cloud bands, and 3 stacked sea wave bands.
+- **Midground**: SVG curling great wave, emerging serpentine sea dragon, pitching wooden boat with conical-hat fisherman, and top-right vertical `FAR SEA` cartouche.
+- **Foreground**: Bottom cream paper caption card (`The wind took the net…` → `…and a dragon brought it home.`).
+
+### Motion & Timing Grammar
+- **Wave-to-dragon morph (`0.1s → 3.4s`)**: Great wave swells (`0.1s–2.0s`), then fades as the sea dragon rises from the foam (`2.1s–3.1s`) and lifts the boat before diving (`4.7s–5.7s`).
+- **Sunset shift (`3.4s → 5.4s`)**: Sky warms into peach-gold as the crimson sun rises behind the mountain.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `tieu_de_dung`, `nhan_phu_dung`, `con_dau`, `nhan_vat`, `sinh_vat`, and `cau_1`/`cau_2`.
+- **Invariants**: Keep even `#1C2438` woodblock outlines, bokashi sky/sea bleed, claw-foam wave crest transforming into the creature, and 2-sentence serif caption.
 - Does the 0.0s frame have the vertical title card, the boat and the rising wave?
 - Does every object have a thin even outline and flat color areas?
 - At ~3s is the wave crest turning into a dragon's head with a white foam mane?

@@ -111,6 +111,10 @@ This is scene 1 of a story series: keep the setting of the shop, the character, 
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **035 · Một quán nhỏ trong mưa** dài 6 giây. Camera tiến về quán sáng đèn. Các vệt mưa Canvas và đèn phản quang trên nền đường tạo lớp tiền cảnh.
+Mẫu **035 · Quán nhỏ đêm mưa 3D** dài 6 giây (`960×540`, 16:9). Quán phở mái ngói đỏ rực đèn vàng ấm giữa phố đêm xanh tím: người cầm dù đỏ đi ngang, camera đẩy thẳng vào quầy nơi ông chủ đứng bên nồi nước dùng và chú mèo cam ngủ trên ghế đẩu, chữ N của biển neon OPEN nhấp nháy tắt, kèm mưa xiên và bóng phản chiếu mặt đường ướt trên Canvas 2D.
 
-[HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Canvas 2D vẽ texture hoặc lớp chuyển động theo thời gian nguồn. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
+
+- **Tỷ lệ 9:16 (1080×1920)**: Bầu trời và nhà xa ở 0–10%, mái ngói 10–22%, mặt tiền quán 26–50%, vỉa hè và mặt đường phản chiếu 50–100%; cận cảnh đẩy vào giữ ông chủ ở trung tâm.
+- **Tỷ lệ 16:9 (960×540)**: Bố cục phố đêm mở rộng hai bên với các tòa nhà sáng đèn cửa sổ xa; quán phở ở trục giữa với phản chiếu đối xứng dưới mặt đường bán trong suốt.
+- **Tính tất định (`timeTicks`)**: Vị trí người qua đường, tiến trình dolly-in của camera, chu kỳ nhấp nháy đèn neon, nhịp thở của mèo và hạt mưa xiên tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.

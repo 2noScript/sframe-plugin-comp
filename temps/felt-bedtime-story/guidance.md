@@ -114,6 +114,34 @@ Keep the stitched border frame, the felt material, the main character and the ca
 - Don't leave the character's face stuck on one expression for the whole video.
 
 ## 12. Self-check
+- Run `sframe fingerprint preview` and `sframe validate-comp preview --json`.
+- Verify stitched sunset-to-night felt sea, blinking lighthouse eyes, sweeping voile beam, sailing felt boat, and embroidered gold stars are deterministic from `timeTicks`.
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: Cozy hand-stitched felt craft world — layered pastel/navy felt shapes with cream dashed stitch lines (`stroke-dasharray`), soft cutout shadows, and warm lantern glow.
+- **Lighting & Texture**: Sunset felt bands crossfading into stitched navy night, translucent `#FFF4B8` voile light beam, and embroidered `#F2D27A` gold stars.
+- **Typography**: `Nunito` / `Baloo 2` 800 rounded sans in cream `#F2EAD8` with `#F2D27A` keyword highlight.
+
+### Color Palette
+- Night & sunset felt: `#1E2758` → `#26306E` (night), `#9C8CC8` / `#E89AB0` / `#F2B184` / `#F4D28E` (sunset bands)
+- Sea & island: `#3FA6A8` / `#2F70B0` / `#234E94` (wavy sea), `#8C88A8` (rock island)
+- Lighthouse & boat: `#F4EEE6` (cream felt), `#D8323C` (red stripes/roof), `#F2B184` (boat)
+- Light & stars: `#FFF4B8` (voile beam), `#F2D27A` (stars & key words), `#F2EAD8` (stitch thread & text)
+
+### Layer & Composition Rules
+- **Background**: Canvas2D (`960×540` 16:9; `1080×1920` 9:16) rendering stitched sunset-to-night sky, crescent moon, and 3 wavy stitched sea bands.
+- **Midground**: SVG felt rock island + striped lighthouse (`295, 315`), sweeping voile beam, and felt sailboat.
+- **Foreground**: Embroidered gold stars and bottom bedtime narration caption.
+
+### Motion & Timing Grammar
+- **Nightfall & courage (`0.4s → 2.85s`)**: Sunset rolls out (`0.4s–2.0s`), lighthouse shuts eyes (`1.4s–2.3s`), then switches on its sweeping beam (`2.35s–2.85s`).
+- **Rescue (`2.5s → 5.7s`)**: Sailboat glides toward the lighthouse while gold stars bloom (`2.9s–3.8s`).
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `nhan_vat_chinh`, `nhan_vat_phu`, `hanh_dong_giup`, and `cau_1..3`.
+- **Invariants**: Keep stitched felt layers with dashed thread borders, sunset-to-night transition, gentle pacing, and warm `#FFF4B8`/`#F2D27A` lantern glow.
 - Does the 0.0s frame have the lighthouse with a face and the sunset curtain lowering?
 - Does every object have felt grain and dashed stitch lines; does the whole frame have a rounded stitched border?
 - Does the lighthouse's face change through at least 4 expressions?

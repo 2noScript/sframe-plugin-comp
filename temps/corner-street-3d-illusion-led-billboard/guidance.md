@@ -115,8 +115,9 @@ Each ice cream flavor/product is a 4–5s "act" in the same LED box: the object 
 - Does the street have a wet reflective surface, streetlights and onlooker silhouettes?
 - Does the end frame have a dark pill card with the mascot logo, a white name and a yellow sub-line?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **105 · Biển LED góc phố** dài 6 giây. Hai phần màn LED ôm góc nhà. Ốc quế và viên kem nhô qua khung khi camera tiến sát theo hướng chéo.
-
-[HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Khung ảnh đại diện lấy tại 4,5 giây.
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Three.js `PerspectiveCamera(36, 960/540)` frames the night corner building, L-shaped anamorphic LED billboard box, protruding 3D ice-cream cone & scoop breaking past the frame edge, wet street reflection plane, and DOM corner title overlay.
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`960x540`), corner building + LED stage meshes, and returns `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` derives `seconds = timeTicks / ticksPerSecond`, animates the protruding 3D hero object and diagonal camera dolly/orbit deterministically from `seconds`.
+  - `dispose()` traverses the scene to dispose geometries, materials, and renderer. No `requestAnimationFrame` or unseeded randomness.

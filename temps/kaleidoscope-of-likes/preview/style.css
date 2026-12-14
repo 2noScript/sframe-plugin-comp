@@ -1,32 +1,67 @@
-.comp-template-scene {
-  width: 100%;
-  height: 100%;
-  display: block;
+.kaleido-stage {
+  position: relative;
+  width: 960px;
+  height: 540px;
   overflow: hidden;
+  background: #ffe6ee;
+  font-family: system-ui, sans-serif;
 }
 
-.template-painted-layer,
-.template-shader-layer {
+.kaleido-shader,
+.kaleido-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
+}
+
+.kaleido-shader {
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.kaleido-title {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #3a0d2a;
+  font-size: 24px;
+  font-weight: 900;
+  white-space: nowrap;
   pointer-events: none;
 }
 
-.template-caption {
+.kaleido-title span {
+  color: #ff2e74;
+}
+
+.kaleido-pill {
   position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 100px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 28px;
+  background: #ffffff;
+  border-radius: 999px;
+  border-bottom: 4px solid #ffd2e0;
+  box-shadow: 0 10px 26px rgba(200, 40, 100, 0.28);
   pointer-events: none;
+}
+
+.pill-heart {
+  color: #ff2e74;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.pill-num {
+  color: #3a0d2a;
+  font-size: 32px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
 }

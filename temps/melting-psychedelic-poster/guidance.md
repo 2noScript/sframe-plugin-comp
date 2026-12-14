@@ -115,12 +115,9 @@ Each flavor/item is a 3–4s screen: the ray ring blooms from the center with a 
 - Is the cream wavy paper edge visible around the frame?
 - Does the end frame have a purple name plate with a pink/lime border with a cream name and a lime sub-line?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **102 · Vệt màu xoáy** dài 6 giây. Mảng màu chói và chữ sóng xoay vào tâm, gợi lớp nền poster ảo giác.
-
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
-
-### Lớp đồ họa của preview
-
-Các dải paisley cong theo góc cực và cuộn dần theo trục poster. DOM hiển thị nhãn tên cảnh ở cạnh dưới. [Mã lớp đồ họa](preview/graphics.js)
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Cream poster border (`#E8D8B0`) frames a `960x540` WebGL2 shader morphing from a warped magenta-pink/lime checkerboard (`#E0208A` / `#A8E83A`) into a swirling navy-purple/orange vortex (`#3A1A6A` / `#F28A1A`). Centered SVG hero elements include the concentric-ring mango (`0–2.2s`), blooming ray disc + layered smoothie cup (`#F6C83A` / `#F28A1A` / `#E0208A`) with `"CF"` badge (`2.1–6.0s`), waving `"COOL FRESH"` masthead, and bottom-center neon-bordered name plate (`4.0–4.6s`).
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` initializes `.psych-shader` (`960x540` WebGL2) and returns `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, drives the shader `seconds` uniform, shrinks/swirls out the mango (`1.4–2.2s`), blooms the smoothie cup (`2.1–3.0s`), and slides up `.psych-plate` (`4.0–4.6s`).
+  - `dispose()` frees WebGL buffer and program. No `requestAnimationFrame` or unseeded randomness.

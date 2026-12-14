@@ -1,56 +1,44 @@
-import { mountCanvas, mountShader } from "./graphics.js";
+import { createCaveWall, mountTorchShader } from "./graphics.js";
 
-// The SVG owns the illustration, layers and timing. All values are source seconds.
-const motions = {
-  zoom: ([start, end, x, y, from, to], t, ease) => {
-    const scale = from + (to - from) * ease(start, end, t);
-    return `translate(${x} ${y}) scale(${scale}) translate(${-x} ${-y})`;
-  },
-  sway: ([x, y, degrees, period, phase], t) =>
-    `rotate(${Math.sin(t * Math.PI * 2 / period + phase) * degrees} ${x} ${y})`,
-  drift: ([x, y, period, phase], t) =>
-    `translate(${x * Math.sin(t * Math.PI * 2 / period + phase)} ${y * Math.sin(t * Math.PI * 2 / period + phase)})`,
+const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+const mix = (a, b, t) => a + (b - a) * t;
+const smooth = (start, end, t) => {
+  const p = clamp((t - start) / (end - start));
+  return p * p * (3 - 2 * p);
 };
 
-function ease(start, end, seconds) {
-  const p = Math.max(0, Math.min(1, (seconds - start) / (end - start)));
-  return p * p * (3 - 2 * p);
-}
+const LINES = [
+  { start: 0.0, end: 2.0, words: ["9,000", "years", "ago", "someone", "painted", "this", "herd"] },
+  { start: 2.0, end: 4.1, words: ["in", "the", "dark.", "As", "fire", "rises…", "they", "leap."] },
+  { start: 4.1, end: 6.1, words: ["The", "first", "movie", "ever", "made."] },
+];
 
-function mountIllustration(root, { ticksPerSecond }) {
-  const layers = Array.from(root.querySelectorAll("[data-motion]"), (element) => {
-    const [kind, ...args] = element.getAttribute("data-motion").split(" ");
-    return { element, kind, args: args.map(Number) };
-  });
+export function mount(root, { ticksPerSecond }) {
+  const wallCanvas = root.querySelector(".cave-wall");
+  const lightCanvas = root.querySelector(".cave-light");
+  const wall = createCaveWall(wallCanvas);
+  const torch = mountTorchShader(lightCanvas);
+  const subs = root.querySelector(".cave-subs");
 
   return {
     renderFrame({ timeTicks }) {
-      const seconds = timeTicks / ticksPerSecond;
-      for (const { element, kind, args } of layers) {
-        if (kind === "fade") {
-          element.setAttribute("opacity", String(ease(args[0], args[1], seconds)));
-        } else {
-          element.setAttribute("transform", motions[kind](args, seconds, ease));
-        }
-      }
-    },
-  };
-}
+      const s = timeTicks / ticksPerSecond;
+      const panX = mix(10, 260, smooth(0.2, 5.8, s));
+      wall.render(panX, s);
+      torch.render(s);
 
-export function mount(root, options) {
-  const illustration = mountIllustration(root, options);
-  const paint = mountCanvas(root.querySelector(".template-painted-layer"));
-  const shader = mountShader(root.querySelector(".template-shader-layer"));
-  return {
-    renderFrame(frame) {
-      const seconds = frame.timeTicks / options.ticksPerSecond;
-      paint.render(seconds);
-      shader.render(seconds);
-      return illustration.renderFrame(frame);
+      const line = LINES.find((l) => s >= l.start && s < l.end) || LINES[LINES.length - 1];
+      const prog = clamp((s - line.start) / (line.end - line.start));
+      subs.innerHTML = line.words
+        .map((w, i) => {
+          const alpha = smooth((i / line.words.length) * 0.65, (i / line.words.length) * 0.65 + 0.25, prog);
+          return `<span class="cave-word" style="opacity:${mix(0.2, 1, alpha).toFixed(2)}">${w}</span>`;
+        })
+        .join("");
     },
     dispose() {
-      illustration.dispose?.();
-      shader.dispose();
+      wall.dispose();
+      torch.dispose();
     },
   };
 }

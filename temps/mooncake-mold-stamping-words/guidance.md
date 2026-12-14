@@ -100,6 +100,36 @@ Each idea = one cake with a different word, lined up on the table; the camera sl
 - Is the title bold cream serif with a yellow italic phrase?
 - Does the end frame have the CTA and channel name, with no text spilling past the 7% margin?
 
+## 13. AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: Warm studio tabletop 3D featuring a carved wooden mooncake mold pressing and lifting off a golden baked 12-lobe mooncake.
+- **Material & Relief Treatment**: Planked dark timber table (`#3B2416` with vertical grain `#7A4A22`), matte carved wood mold (`#A8703C`) with recessed mirror-reversed text, and glossy baked pastry (`#FFD58E → #C97A2E`) with raised bead border and bevel-lit embossed characters (`#FFE2A8` highlight / `#4A1E05` shadow).
+- **Lighting & Mood**: Warm top-left directional key light (`#FFE8C2`) + amber rim light (`#FFB968`) against a dark `#1A0F08` upper vignette; ivory flour dust (`#F5EBDC`) drifts through the light beam.
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Background / Table | `#1A0F08`, `#3B2416` | Dark upper vignette and planked wooden tabletop |
+| Wooden Mold | `#A8703C`, `#7A4A22`, `#5A3214` | Mold body, grain lines, and recessed cavity |
+| Mooncake Pastry | `#FFD58E`, `#EAB060`, `#C97A2E`, `#6B300C` | Baked top radial gradient and darker side crust |
+| Flour & Highlights | `#F5EBDC`, `#FFE2A8`, `#4A1E05` | Drifting flour grains, raised text ridge, shadow |
+| Typography | `#FBE9C6`, `#F0B04A`, `#E7A94F` | Playfair Display title, yellow italic accent, label |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Planked wooden table plane, (2) Soft drop shadow under cake & mold, (3) 12-lobe mooncake with embossed top `CanvasTexture` + bead ring, (4) Lifting wooden mold with handle, (5) 75+ drifting flour particles + DOM title/caption.
+- **9:16 Framing**: Label & title at `15–30%`, lifted mold at `29–56%`, centered mooncake at `57–88%`, subtitle & CTA at `89–96%` (7% safe margin).
+- **16:9 Framing (960×540)**: Three.js `PerspectiveCamera(36, 16/9)` at 3/4 tabletop angle `(3.45, 4.64, 8.17)`, DOM title top-left (`left: 7%; top: 9%`).
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. All transforms and particle positions are pure functions of `t = timeTicks / ticksPerSecond`.
+- **Easing**: Heavy ease-in slam for mold press, sharp tap beats, smoothstep `p*p*(3-2*p)` for mold lift (`1.10–4.80s`).
+- **Particles**: Deterministic cyclic gravity `p = (t * 0.55 + random(i)) % 1` for ivory flour grains falling from the lifted mold.
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: `nhan` (label), `tieu_de` (2-line serif title with yellow italic phrase), `chu_banh` (1–2 lines, ≤ 5 chars/line on the cake), `hoa_van` (petal or bead border), `phu_de` & `ket` (subtitle + CTA).
+- **Invariants**: Dark wooden tabletop, mirror-reversed carved mold cavity vs forward-reading raised pastry text, 12-lobe baked mooncake with drifting flour dust.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **123 · Khuôn bánh mùa thu** dài 6 giây. Khuôn gỗ nhấc từ bánh vàng. Gân gỗ và họa tiết nổi lấy nét, hạt bột bay theo mốc nhấc.

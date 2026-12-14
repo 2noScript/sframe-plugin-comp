@@ -115,3 +115,26 @@ Extend the cutting phase (add slices, 0.9s each) but keep exactly 1 reveal of th
 Mẫu **030 · Lát cắt nhiều màu** dài 6 giây. Lưỡi dao hạ xuyên khối cát có mặt cạnh nhiều lớp. Hạt cát Canvas 2D bay trên lớp cắt và lát trước tách khỏi khối.
 
 [HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Canvas 2D vẽ texture hoặc lớp chuyển động theo thời gian nguồn. Khung ảnh đại diện lấy tại 4,5 giây.
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: Tactile ASMR-style 3D kinetic sand slicing (`Three.js` + `CanvasTexture` grainy sand layers) on a clean pastel studio table.
+- **Lighting & Texture**: Soft studio lighting, grainy multi-color wavy sand strata, and falling Canvas2D sand particles on each slice.
+- **Typography**: Bold rounded sans inside a soft purple pill box with a yellow `#FFE34D` punchline word.
+
+### Color Palette
+- Sand strata: Pastel pink `#F7A8C4`, mint `#8CE0C4`, butter `#FFE38C`, lavender `#C4A8F7`, coral `#FF8A7A`
+- Blade & studio: `#E2E8F0` (steel blade), `#2B2538` (studio table/backdrop), `#6A4BD8` (caption pill), `#FFE34D` (highlight)
+
+### Layer & Composition Rules
+- **Background**: Soft pastel/dark studio table (`Three.js`).
+- **Midground**: Multi-layered 3D sand block, descending steel blade, separating sand slices, and Canvas2D falling sand grains.
+- **Foreground**: Top/bottom purple pill caption with sparkle accents.
+
+### Motion & Timing Grammar
+- **Slice cadence**: Fast downward chop, slow upward lift (`3+` slices over `1s–4.5s`), revealing the inner rainbow core on the final cut (`~5s`) with slow camera orbit.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: Sand layer palette, blade shape, and pill caption text.
+- **Invariants**: Keep grainy sand texture (never smooth plastic), fast-down/slow-up chop rhythm, falling grains, and final core reveal.

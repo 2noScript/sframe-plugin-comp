@@ -4,23 +4,31 @@ function reveal(seconds, start, duration) {
 }
 
 export function mount(root, { ticksPerSecond }) {
+  const glow = root.querySelector(".motion-title__glow");
+  const eyebrow = root.querySelector(".motion-title__eyebrow");
   const rule = root.querySelector(".motion-title__rule");
   const title = root.querySelector(".motion-title__title");
   const subtitle = root.querySelector(".motion-title__subtitle");
-  if (!rule || !title || !subtitle) throw new Error("Missing Motion Title elements");
+  if (!rule || !title || !subtitle || !eyebrow || !glow) throw new Error("Missing Motion Title elements");
 
   return {
     renderFrame({ timeTicks }) {
       const seconds = timeTicks / ticksPerSecond;
-      const ruleProgress = reveal(seconds, 0, 0.45);
-      const titleProgress = reveal(seconds, 0, 0.65);
-      const subtitleProgress = reveal(seconds, 0.3, 0.6);
+      const eyeProgress = reveal(seconds, 0, 0.4);
+      const ruleProgress = reveal(seconds, 0.05, 0.5);
+      const titleProgress = reveal(seconds, 0.12, 0.65);
+      const subtitleProgress = reveal(seconds, 0.35, 0.6);
+      const drift = seconds * 4;
 
+      glow.style.transform = `translate(${drift}px, ${drift * 0.5}px)`;
+      eyebrow.style.opacity = String(eyeProgress);
+      eyebrow.style.transform = `translateY(${(1 - eyeProgress) * 10}px)`;
       rule.style.transform = `scaleX(${ruleProgress})`;
-      title.style.opacity = String(0.45 + 0.55 * titleProgress);
-      title.style.transform = `translateY(${(1 - titleProgress) * 0.28}em)`;
+      title.style.opacity = String(0.35 + 0.65 * titleProgress);
+      title.style.transform = `translateY(${(1 - titleProgress) * 18}px)`;
       subtitle.style.opacity = String(subtitleProgress);
-      subtitle.style.transform = `translateY(${(1 - subtitleProgress) * 0.6}em)`;
+      subtitle.style.transform = `translateY(${(1 - subtitleProgress) * 16}px)`;
     },
+    dispose() {},
   };
 }

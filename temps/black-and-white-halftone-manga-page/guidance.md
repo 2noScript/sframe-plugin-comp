@@ -118,10 +118,10 @@ Keep the monochrome + halftone + sound-effect words throughout; each "chapter" i
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **045 · Một trang truyện động** dài 6 giây. Nhân vật phá khung đen trắng có tram chấm, chữ hiệu ứng xuất hiện trước dải đỏ cuối.
+Mẫu **045 · Trang manga tram chấm đen trắng** dài 6 giây (`960×540`, 16:9). Trên nền giấy ngà phủ lưới tram chấm halftone Canvas 2D, câu chuyện cắt nhanh qua 3 khung manga: cận cảnh mắt manga với chữ dọc "GASP!", cú đấm phá rãnh khung với vụ nổ gai nhọn và chữ "BAM!!", rồi khép lại bằng tia xoay sunburst, nắm đấm giơ cao, đám đông bóng đen và băng rôn đỏ nghiêng duy nhất ở cuối cảnh.
 
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
 
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ chấm tram bản manga. DOM hiển thị nhãn tên cảnh ở cạnh dưới. [Mã lớp đồ họa](preview/graphics.js)
+- **Tỷ lệ 9:16 (1080×1920)**: Khung trang manga xếp dọc với rãnh trắng giữa các panel, chữ tượng thanh nghiêng viền đen dày và băng rôn đỏ ở dải cuối.
+- **Tỷ lệ 16:9 (960×540)**: Bố cục panel ngang 960×540 (panel đơn toàn khung hoặc chia đôi 440+440px), giữ tram chấm halftone và rãnh khung đen 8px.
+- **Tính tất định (`timeTicks`)**: Chuyển cảnh 3 panel (0–1,6s / 1,6–3,8s / 3,8–6,0s), rung va chạm và góc xoay tia sunburst tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.

@@ -104,6 +104,34 @@ Each idea is a new mosaic with a different icon; keep the lapis title band and t
 - Is the mosaic title fully accented (tone marks not lost because tiles are too big)?
 - Does the 7.5s frame have the closing line/`cta` on the brown band?
 
+## 13. AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: Rich Byzantine gold glass mosaic (*tesserae*) with a lapis-blue title band and a playful emoji assembled from colored glass tiles.
+- **Tesserae Treatment**: Slightly jittered square glass tiles separated by `#24180C` grout gaps (`1.5–3px`), each shaded with a diagonal glass sheen (`rgba(255,255,255,0.28)` top-left → `rgba(0,0,0,0.18)` bottom-right).
+- **Lighting & Mood**: Warm cathedral gold shimmer (`7%` bright sparkle tiles + 4-point star glints); when center tiles fall away, a radiant cream-gold light (`rgba(255,236,190,0.95)`) shines through the breach.
+
+### Color Palette
+| Role | Hex / HSL | Usage |
+|---|---|---|
+| Grout & Base | `#24180C` | Mortar gaps and dark background behind tiles |
+| Gold Tesserae | `hsl(36..44, 65..80%, 36..60%)` | Background mosaic and bright `hsl(46,90%,80%)` glints |
+| Lapis Title Band | `#1B2F6B`, `#142252`, `#A82222` | Header band, red bottom tile row, `#FFE37A` title |
+| Emoji & Pill | `hsl(50..55, 96%, 54..68%)`, `#9E1828` | Lemon-yellow emoji face, red mouth & counting pill |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Grout base + radiant breach light, (2) Full-frame gold tesserae grid, (3) Falling/reassembling center emoji tesserae + cream border ring, (4) Twinkling 4-point sparkles, (5) DOM lapis title band, counting pill, and closing band.
+- **9:16 Framing**: Lapis title band at `13–31%`, emoji centered at `(50%, 52%)` (`r ~30%` width), counting pill at `74.5–80.5%`, closing band at `83–87%`.
+- **16:9 Framing (960×540)**: Lapis band across `top: 5.5%`, centered mosaic emoji at `(480, 286)`, counting pill at `bottom: 13.5%`, closing band at `bottom: 4%`.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Every tile's fall/return offset, rotation, and scale derives deterministically from `t = timeTicks / ticksPerSecond`.
+- **Easing**: `easeOut` (`1 - (1 - t)^3`) for tiles tumbling outward to reveal the breach light; `easeOutBack` (`c = 1.70158`) for tiles snapping back into the emoji face and counting pill pop.
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: `tieu_de`, `emoji`, `so_dem`, `cau_chot`, `cta`.
+- **Invariants**: Jittered glass tesserae with `#24180C` grout and diagonal sheen, lapis-blue title band, central breach revealing radiant light before tiles reassemble into the emoji.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **131 · Khảm khối vàng** dài 6 giây. Các miếng tessera phủ nền vàng. Mặt trái tim mọc từ nền khảm, các tia sáng lộ quanh đường viền.

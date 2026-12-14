@@ -121,10 +121,10 @@ Keep the desktop, bezel and cursor throughout. Add scenes by opening additional 
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **056 · Cài đặt chương trình** dài 6 giây. Con trỏ mở cửa sổ trên desktop pixel, thanh tiến trình chạy đến khi nhãn xong xuất hiện.
+Mẫu **056 · Màn hình máy tính 90s pixel** dài 6 giây (`960×540`, 16:9). Màn hình CRT viền dày phủ scanline và hình nền hoàng hôn dither pixel: con trỏ mũi tên pixel di chuyển nhấp mở cửa sổ cài đặt viền nổi 90s với thanh tiêu đề gradient xanh-tím, hộp thoại cảnh báo vui ("TOO MUCH CHARM DETECTED!"), rồi mở cửa sổ cửa hàng với tiêu đề cam pixel và nút `[ ORDER NOW ]`.
 
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
 
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ hạt pixel trên màn cài đặt. DOM hiển thị nhãn tên cảnh ở cạnh dưới. [Mã lớp đồ họa](preview/graphics.js)
+- **Tỷ lệ 9:16 (1080×1920)**: Khung CRT bao quanh desktop dọc, icon xếp cột trái, các cửa sổ pop-up xếp tầng ở giữa và nút CTA cam `[ ]` ở đáy cửa sổ kết.
+- **Tỷ lệ 16:9 (960×540)**: Desktop ngang 960×540 với cột icon bên trái và các cửa sổ 90s xếp tầng lệch tâm, giữ scanline và vignette tĩnh.
+- **Tính tất định (`timeTicks`)**: Số ký tự gõ dần, % thanh tiến độ, trạng thái đóng/mở 3 cửa sổ và tọa độ con trỏ pixel tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.

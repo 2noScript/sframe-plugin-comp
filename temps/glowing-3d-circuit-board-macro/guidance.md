@@ -109,8 +109,9 @@ Each service (battery swap, screen swap, board repair) is a 2–3s macro scene g
 - Are the cover closing → phone flip → green screen with checkmark all present?
 - Does the end card have a hexagon icon, a 2-color white/orange name and an orange numeric phrase in the sub-line?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **099 · Mạch lên điện** dài 6 giây. Luồng cam chạy theo đường đồng trên bo xanh. Các chip lần lượt bắt sáng rồi nắp màn hình đáp vào.
-
-[HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Shader GLSL tạo một lớp hoặc vật liệu có thể thấy trong cảnh. Khung ảnh đại diện lấy tại 4,5 giây.
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Three.js `PerspectiveCamera(36, 960/540)` frames the moss-green PCB (`#466E65`) on a dark cutting mat (`#4B4050`), 14 glowing copper trace lanes (`#AB795F` → `#FFD08A` pulse shader), 5 IC chips with pins, an electric arc torus, and the closing device screen (`3.42–5.06s`) with status indicator.
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`960x540`), copper pulse `ShaderMaterial`, and returns `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` derives `seconds = timeTicks / ticksPerSecond`, updates shader `seconds` uniform, pulses electric arc (`0–3.7s`), lands device screen (`3.42–5.06s`), and dollies camera back smoothly.
+  - `dispose()` disposes all scene geometries, materials, and renderer. No `requestAnimationFrame` or unseeded randomness.

@@ -1,48 +1,124 @@
 <!doctype html>
-<template data-clip-kind="comp" data-clip-name="Từ đêm đến sáng" data-clip-duration-ms="6000" data-clip-fingerprint="sha256:aa493ce51bcb9537c53542c0334d1d87dd058d9b205a315adb32db21596c706a">
+<template data-clip-kind="comp" data-clip-name="Bold-outline flat animation, time slipping by" data-clip-duration-ms="6000" data-clip-fingerprint="sha256:e8fb943b47ea5a804460cf5615fffde1d066b42632fd7e74cfa701d7118eb864">
   <link rel="stylesheet" href="./style.css">
-  <svg class="comp-template-scene" viewBox="0 0 480 270" role="img" aria-label="Từ đêm đến sáng">
-    <rect x="0" y="0" width="480" height="270" fill="#b77d87"/>
-    <rect x="0" y="199" width="480" height="71" fill="#c89278"/>
-    <rect x="254" y="37" width="162" height="138" fill="#273354" stroke="#2d2130" stroke-width="4"/>
-    <circle cx="116" cy="189" r="1.55" fill="#fff2bd"/>
-    <circle cx="64" cy="98" r="0.4" fill="#fff2bd"/>
-    <circle cx="43" cy="70" r="0.55" fill="#fff2bd"/>
-    <circle cx="415" cy="259" r="0.55" fill="#fff2bd"/>
-    <circle cx="205" cy="15" r="1.55" fill="#fff2bd"/>
-    <circle cx="249" cy="232" r="1.55" fill="#fff2bd"/>
-    <circle cx="253" cy="98" r="1.55" fill="#fff2bd"/>
-    <circle cx="45" cy="248" r="0.55" fill="#fff2bd"/>
-    <circle cx="388" cy="10" r="0.85" fill="#fff2bd"/>
-    <circle cx="266" cy="208" r="1.55" fill="#fff2bd"/>
-    <circle cx="461" cy="194" r="0.4" fill="#fff2bd"/>
-    <circle cx="339" cy="132" r="0.4" fill="#fff2bd"/>
-    <circle cx="416" cy="32" r="1.55" fill="#fff2bd"/>
-    <rect x="254" y="37" width="162" height="138" fill="none" stroke="#2d2130" stroke-width="4"/>
-    <g data-motion="fade 1 5">
-    <rect x="256" y="39" width="158" height="134" fill="#fac969"/>
-    <circle cx="336" cy="115" r="38" fill="#fff2ab"/>
-    <polygon points="254,170 303,105 347,168 385,115 417,151 417,175" fill="#e18d7a" stroke-linejoin="round"/>
-    </g>
-    <path d="M335 38L335 174" fill="none" stroke="#2d2130" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M256 105L415 105" fill="none" stroke="#2d2130" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    <g opacity="0.42">
-    <g data-motion="fade 2 5">
-    <polygon points="256,175 416,175 463,269 162,269" fill="#ffdf96" stroke-linejoin="round"/>
-    </g>
-    </g>
-    <rect x="89" y="125" width="107" height="74" fill="#6a7592" stroke="#2d2130" stroke-width="4" rx="7"/>
-    <rect x="110" y="190" width="68" height="13" fill="#4b4159" stroke="#2d2130" stroke-width="3"/>
-    <rect x="116" y="197" width="57" height="31" fill="#a86268" stroke="#2d2130" stroke-width="3"/>
-    <circle cx="133" cy="71" r="29" fill="#f6dab3" stroke="#2d2130" stroke-width="4"/>
-    <g data-motion="turn 133 71 85">
-    <path d="M133 71L133 49" fill="none" stroke="#2d2130" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M133 71L146 75" fill="none" stroke="#2d2130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-    <path d="M34 212l15-61 18 61m-38 0h48" fill="none" stroke="#2d2130" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="32" y="150" width="34" height="17" fill="#fabf73" stroke="#2d2130" stroke-width="3" rx="3"/>
+  <div class="room-stage" data-preview="true">
+    <svg class="room-svg" viewBox="0 0 960 540" role="img" aria-label="Room shifting from night to morning">
+      <defs>
+        <clipPath id="win-clip">
+          <rect x="520" y="66" width="320" height="248" rx="6"/>
+        </clipPath>
+        <linearGradient id="dawn-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#f29b7e"/>
+          <stop offset="55%" stop-color="#fac969"/>
+          <stop offset="100%" stop-color="#fff2ab"/>
+        </linearGradient>
+        <linearGradient id="night-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#141a33"/>
+          <stop offset="100%" stop-color="#2b3861"/>
+        </linearGradient>
+        <linearGradient id="sun-beam" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffe7a3" stop-opacity="0.52"/>
+          <stop offset="100%" stop-color="#ffe7a3" stop-opacity="0.06"/>
+        </linearGradient>
+      </defs>
 
-  </svg>
-  <p class="template-caption" style="--caption-x:5.208%;--caption-y:91.481%;--caption-color:#432534;--caption-family:serif;--caption-size:3.958vw;--caption-weight:700;--caption-style:normal;--caption-offset:0%">Từ đêm đến sáng</p>
+      <!-- Room wall & floor -->
+      <rect class="room-wall" x="0" y="0" width="960" height="398" fill="#5b5470"/>
+      <rect class="room-wall-warm" x="0" y="0" width="960" height="398" fill="#c48787" opacity="0"/>
+      <!-- Subtle wall wainscoting -->
+      <rect x="0" y="346" width="960" height="52" fill="#2d2130" opacity="0.16"/>
+      <line x1="0" y1="398" x2="960" y2="398" stroke="#2d2130" stroke-width="5"/>
+      <rect class="room-floor" x="0" y="398" width="960" height="142" fill="#6b5059"/>
+      <rect class="room-floor-warm" x="0" y="398" width="960" height="142" fill="#c89278" opacity="0"/>
+
+      <!-- Wall clock -->
+      <g transform="translate(260 132)">
+        <circle cx="4" cy="6" r="56" fill="#2d2130" opacity="0.22"/>
+        <circle cx="0" cy="0" r="56" fill="#f6dab3" stroke="#2d2130" stroke-width="5"/>
+        <circle cx="0" cy="0" r="46" fill="#fff3dc" stroke="#2d2130" stroke-width="2.5" opacity="0.7"/>
+        <g stroke="#2d2130" stroke-width="3.5" stroke-linecap="round">
+          <line x1="0" y1="-40" x2="0" y2="-33"/>
+          <line x1="40" y1="0" x2="33" y2="0"/>
+          <line x1="0" y1="40" x2="0" y2="33"/>
+          <line x1="-40" y1="0" x2="-33" y2="0"/>
+        </g>
+        <line class="clock-hour" x1="0" y1="4" x2="0" y2="-24" stroke="#2d2130" stroke-width="5" stroke-linecap="round"/>
+        <line class="clock-min" x1="0" y1="5" x2="0" y2="-35" stroke="#d95b5b" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="0" cy="0" r="5" fill="#2d2130"/>
+      </g>
+
+      <!-- Window (clipped sky) -->
+      <g>
+        <rect x="514" y="60" width="332" height="260" rx="10" fill="#2d2130" opacity="0.24"/>
+        <g clip-path="url(#win-clip)">
+          <rect x="520" y="66" width="320" height="248" fill="url(#night-sky)"/>
+          <g class="win-stars" fill="#fff2bd">
+            <circle cx="566" cy="108" r="2.2"/>
+            <circle cx="628" cy="92" r="1.6"/>
+            <circle cx="712" cy="126" r="2.4"/>
+            <circle cx="788" cy="98" r="1.8"/>
+            <circle cx="812" cy="154" r="1.4"/>
+            <circle cx="592" cy="158" r="1.5"/>
+          </g>
+          <path class="win-moon" d="M768 106 A22 22 0 1 0 792 132 A17 17 0 1 1 768 106 Z" fill="#fff2bd"/>
+          <g class="win-dawn" opacity="0">
+            <rect x="520" y="66" width="320" height="248" fill="url(#dawn-sky)"/>
+            <circle class="win-sun" cx="680" cy="240" r="56" fill="#fff5b8"/>
+          </g>
+          <!-- Distant mountain range -->
+          <polygon points="520,314 585,222 650,278 725,204 795,274 840,240 840,314" fill="#413b5c" opacity="0.85"/>
+          <polygon class="win-mtn-warm" points="520,314 585,222 650,278 725,204 795,274 840,240 840,314" fill="#d97c6c" opacity="0"/>
+        </g>
+        <!-- Window frame & mullions -->
+        <rect x="520" y="66" width="320" height="248" rx="6" fill="none" stroke="#2d2130" stroke-width="6"/>
+        <line x1="680" y1="66" x2="680" y2="314" stroke="#2d2130" stroke-width="5"/>
+        <line x1="520" y1="190" x2="840" y2="190" stroke="#2d2130" stroke-width="5"/>
+        <rect x="506" y="310" width="348" height="16" rx="5" fill="#e6c4a8" stroke="#2d2130" stroke-width="5"/>
+      </g>
+
+      <!-- Volumetric morning sunbeam -->
+      <polygon class="room-beam" points="520,326 840,326 940,540 280,540" fill="url(#sun-beam)" opacity="0"/>
+
+      <!-- Desk & chair -->
+      <g transform="translate(150 242)">
+        <!-- Desk legs -->
+        <rect x="28" y="130" width="16" height="118" fill="#6b4b4e" stroke="#2d2130" stroke-width="4.5"/>
+        <rect x="276" y="130" width="16" height="118" fill="#6b4b4e" stroke="#2d2130" stroke-width="4.5"/>
+        <!-- Desk top -->
+        <rect x="10" y="114" width="300" height="22" rx="6" fill="#d89b78" stroke="#2d2130" stroke-width="4.5"/>
+        <!-- Monitor -->
+        <rect x="118" y="88" width="68" height="26" fill="#4b4159" stroke="#2d2130" stroke-width="4"/>
+        <rect x="56" y="-12" width="192" height="106" rx="10" fill="#323854" stroke="#2d2130" stroke-width="5"/>
+        <rect x="68" y="0" width="168" height="82" rx="5" fill="#1e243b" stroke="#2d2130" stroke-width="3"/>
+        <g class="screen-glow" stroke-linecap="round">
+          <line x1="82" y1="18" x2="146" y2="18" stroke="#7fe3e8" stroke-width="4.5"/>
+          <line x1="82" y1="33" x2="188" y2="33" stroke="#fac969" stroke-width="4.5"/>
+          <line x1="82" y1="48" x2="162" y2="48" stroke="#e18d7a" stroke-width="4.5"/>
+          <line x1="82" y1="63" x2="128" y2="63" stroke="#9fc7d2" stroke-width="4.5"/>
+        </g>
+        <!-- Mug & steam -->
+        <rect x="260" y="86" width="26" height="28" rx="4" fill="#f3ede4" stroke="#2d2130" stroke-width="4"/>
+        <path d="M286 92 C295 92 295 106 286 106" fill="none" stroke="#2d2130" stroke-width="4"/>
+        <path class="mug-steam" d="M270 78 Q265 68 273 58" fill="none" stroke="#fff2bd" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+        <!-- Desk lamp -->
+        <path d="M12 114 L24 52 L54 22" fill="none" stroke="#2d2130" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="44,10 76,26 62,44 36,28" fill="#fabf73" stroke="#2d2130" stroke-width="4" stroke-linejoin="round"/>
+        <ellipse class="lamp-cone" cx="76" cy="70" rx="48" ry="44" fill="#ffe08a" opacity="0.22"/>
+      </g>
+
+      <!-- Potted plant -->
+      <g transform="translate(86 332)">
+        <path d="M-12 20 Q-28 -18 -42 -26 Q-14 -16 0 18" fill="#5da678" stroke="#2d2130" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M0 18 Q0 -34 12 -46 Q18 -14 10 20" fill="#76bf88" stroke="#2d2130" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M10 20 Q34 -12 46 -18 Q26 8 14 22" fill="#5da678" stroke="#2d2130" stroke-width="4" stroke-linejoin="round"/>
+        <polygon points="-18,18 22,18 16,66 -12,66" fill="#c96f5b" stroke="#2d2130" stroke-width="4.5" stroke-linejoin="round"/>
+        <rect x="-22" y="12" width="48" height="11" rx="3" fill="#de826c" stroke="#2d2130" stroke-width="4"/>
+      </g>
+    </svg>
+    <div class="room-caption">
+      <span class="room-badge">06:00 AM</span>
+      <span class="room-title">Time slips from night to dawn</span>
+    </div>
+  </div>
   <script type="module" src="./animation.js"></script>
 </template>

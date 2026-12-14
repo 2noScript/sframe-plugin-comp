@@ -1,50 +1,50 @@
 import { mountCanvas } from "./graphics.js";
 
-// The SVG owns the illustration, layers and timing. All values are source seconds.
-const motions = {
-  zoom: ([start, end, x, y, from, to], t, ease) => {
-    const scale = from + (to - from) * ease(start, end, t);
-    return `translate(${x} ${y}) scale(${scale}) translate(${-x} ${-y})`;
-  },
-  turn: ([x, y, degrees], t) => `rotate(${degrees * t} ${x} ${y})`,
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const smooth = (a, b, t) => {
+  const p = clamp01((t - a) / (b - a));
+  return p * p * (3 - 2 * p);
 };
 
-function ease(start, end, seconds) {
-  const p = Math.max(0, Math.min(1, (seconds - start) / (end - start)));
-  return p * p * (3 - 2 * p);
-}
+export function mount(root, { ticksPerSecond }) {
+  const paper = mountCanvas(root.querySelector(".paper-canvas"));
+  const halo = root.querySelector(".halo-ring");
+  const iris = root.querySelector(".iris-bloom");
+  const leaves = [1, 2, 3].map((n) => root.querySelector(`.leaf-${n}`));
+  const plate = root.querySelector(".name-plate");
+  const ribbon = root.querySelector(".gold-ribbon");
 
-function mountIllustration(root, { ticksPerSecond }) {
-  const layers = Array.from(root.querySelectorAll("[data-motion]"), (element) => {
-    const [kind, ...args] = element.getAttribute("data-motion").split(" ");
-    return { element, kind, args: args.map(Number) };
-  });
+  paper.render();
 
   return {
     renderFrame({ timeTicks }) {
-      const seconds = timeTicks / ticksPerSecond;
-      for (const { element, kind, args } of layers) {
-        if (kind === "fade") {
-          element.setAttribute("opacity", String(ease(args[0], args[1], seconds)));
-        } else {
-          element.setAttribute("transform", motions[kind](args, seconds, ease));
-        }
-      }
-    },
-  };
-}
+      const t = timeTicks / ticksPerSecond;
 
-export function mount(root, options) {
-  const illustration = mountIllustration(root, options);
-  const paint = mountCanvas(root.querySelector(".template-painted-layer"));
-  return {
-    renderFrame(frame) {
-      const seconds = frame.timeTicks / options.ticksPerSecond;
-      paint.render(seconds);
-      return illustration.renderFrame(frame);
+      halo.setAttribute("transform", `translate(480 205) rotate(${t * 8})`);
+
+      // Giant iris blooms forward (0.5-1.8s) then settles into bouquet (2.0-3.3s)
+      const bloom = smooth(0.4, 1.5, t) * (1 - smooth(2.0, 3.2, t));
+      const scale = 0.72 + bloom * 0.95;
+      iris.setAttribute("transform", `translate(480 ${315 - bloom * 45}) scale(${scale})`);
+
+      // Falling maple leaves
+      leaves.forEach((leaf, idx) => {
+        const y = ((t * 55 + idx * 140) % 440) + 40;
+        const x = 320 + idx * 130 + Math.sin(t * 2.2 + idx) * 24;
+        leaf.setAttribute("transform", `translate(${x} ${y}) rotate(${t * 60 + idx * 45})`);
+      });
+
+      // Name plate & gold ribbon
+      const plateP = smooth(3.4, 4.1, t);
+      plate.setAttribute("opacity", String(plateP));
+      plate.setAttribute("transform", `translate(480 ${452 - plateP * 16})`);
+
+      const ribP = smooth(4.0, 4.65, t);
+      ribbon.setAttribute("opacity", ribP > 0.02 ? "1" : "0");
+      ribbon.setAttribute("transform", `translate(480 486) scale(${ribP} 1)`);
     },
     dispose() {
-      illustration.dispose?.();
+      paper.dispose();
     },
   };
 }

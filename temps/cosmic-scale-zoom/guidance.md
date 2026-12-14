@@ -94,6 +94,34 @@ Keep the channel label, scale counter and YOU pin throughout. Add levels and sen
 - Don't drop the closing joke; the zoom is only the path to the punchline.
 
 ## 12. Self-check
+- Run `sframe fingerprint preview` and `sframe validate-comp preview --json`.
+- Verify continuous scale exponent (`0 → 24 → 0`), `YOU` pin tracking, and `SCALE ×10ⁿ m` counter are deterministic from `timeTicks`.
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: Playful kawaii flat-vector cosmos (no black outlines, soft single-tone gradients) set against a deep indigo starfield.
+- **Lighting & Texture**: Smooth atmospheric and solar radial glows (`#7FE3E8`, `#FFD45C`, `#8F84F0`), twinkling stars, and zero paper/grunge grain.
+- **Typography**: `Baloo 2` / `Nunito` 800 chubby rounded sans for comedic subtitles; `JetBrains Mono` 700 `tabular-nums` for the `SCALE ×10ⁿ m` exponent readout.
+
+### Color Palette
+- Night sky: `#1C1B45` (center) → `#121233` (edge)
+- Hill & character: `#7ED957` → `#3E9B4F` (grass), `#2EC4A6` (jade shirt), `#E5484D` (red knit cap), `#F5C542` (pompom), `#FFD9B8` (skin)
+- Cosmic layers: `#2BB3C0` / `#6FD469` (Earth), `#FFD45C` (Sun), `#8F84F0` (galaxy/cosmic web)
+- Pin & accents: `#E03A3E` (`YOU` pin), `#FFC94D` (key highlight), `#FF5A6E` (closing joke highlight)
+
+### Layer & Composition Rules
+- **Background**: Full-bleed Canvas2D (`960×540` 16:9; `1080×1920` 9:16) with radial deep-space gradient and twinkling starfield.
+- **Midground**: Logarithmic scale layers (cosmic web → spiral galaxy → Solar System → Earth → grassy hill with houses & chibi boy) centered around `(50%, 52%)`.
+- **Foreground**: Red `YOU` pin anchored to center; top `COSMIC SCALE` pill and `SCALE ×10ⁿ m` counter; bottom chubby rounded subtitles.
+
+### Motion & Timing Grammar
+- **Powers-of-10 pull-back (`0.2s → 4.7s`)**: `exp = smoothstep(0.2, 4.7, s) * 24` drives `scale = 10^(-exp * 0.42)` continuously.
+- **Comedic whip-zoom (`4.85s → 5.25s`)**: `exp` snaps back to `0` (`mix(zoomOut, 0, smoothstep(4.85, 5.25, s))`) for the closing punchline.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `nhan_kenh`, `cac_tang` (scale milestones), `nhan_vat`, `ghim`, `cau_theo_tang`, and `cau_dua_ket`.
+- **Invariants**: Keep continuous exponential zoom (no hard cuts between scales), persistent `YOU` pin, live `×10ⁿ` counter, and fast whip-zoom return for the final joke.
 - Does the 0s frame have the character with a clear face + the first subtitle word?
 - Does the exponent on the scale counter rise evenly over time and match the picture?
 - Is the YOU pin present in every frame from 1s to 5s?

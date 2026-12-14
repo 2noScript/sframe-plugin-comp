@@ -1,30 +1,73 @@
-.three-stage {
-  position: absolute;
-  inset: 0;
+.popup-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
+  background: #6b442a;
 }
-.three-stage canvas {
+
+.popup-stage canvas {
   display: block;
   width: 100%;
   height: 100%;
 }
-.scene-title {
+
+.popup-labels {
   position: absolute;
-  left: 7%;
-  top: 9%;
-  display: grid;
-  gap: .35em;
-  max-width: 65%;
-  margin: 0;
-  color: #fff0da;
-  text-shadow: 0 1px 4px #201829;
-  font: 700 max(13px, 2.5vw) Georgia, serif;
+  top: 24px;
+  left: 34px;
   pointer-events: none;
 }
 
-.scene-title span:last-child {
-  color: #fbd7ad;
-  font: 600 .48em system-ui, sans-serif;
-  letter-spacing: .16em;
-  text-transform: uppercase;
+.label-before,
+.label-after {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 28px;
+  transform: rotate(-3deg);
+  text-shadow: 0 2px 6px rgba(32, 18, 10, 0.55);
+}
+
+.label-before {
+  color: #f6e6cc;
+}
+
+.label-after {
+  color: #fde047;
+  opacity: 0;
+  border-bottom: 3px solid #fde047;
+  padding-bottom: 3px;
+}
+
+.offer-card {
+  position: absolute;
+  right: 28px;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  border-radius: 10px;
+  background: #fdf6e9;
+  border: 3px solid #74c69d;
+  color: #2d4739;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  box-shadow: 0 6px 16px rgba(28, 16, 8, 0.35);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.offer-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #d97746;
 }

@@ -1,59 +1,37 @@
 import { mountCanvas } from "./graphics.js";
 
-// The SVG owns the illustration, layers and timing. All values are source seconds.
-const motions = {
-  move: ([start, end, x, y, dx, dy], t, ease) =>
-    `translate(${x + dx * ease(start, end, t)} ${y + dy * ease(start, end, t)})`,
-  drop: ([start, end, x, y, dx, dy], t, ease) => {
-    const p = ease(start, end, t);
-    const bounce = Math.sin(Math.PI * p) * 12;
-    return `translate(${x + dx * p} ${y + dy * p - bounce})`;
-  },
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const smooth = (a, b, t) => {
+  const p = clamp01((t - a) / (b - a));
+  return p * p * (3 - 2 * p);
 };
 
-function ease(start, end, seconds) {
-  const p = Math.max(0, Math.min(1, (seconds - start) / (end - start)));
-  return p * p * (3 - 2 * p);
-}
+export function mount(root, { ticksPerSecond }) {
+  const grid = mountCanvas(root.querySelector(".grid-canvas"));
+  const parcels = [1, 2, 3].map((n) => root.querySelector(`.parcel-${n}`));
+  const layerBlack = root.querySelector(".layer-black");
+  const layerBlue = root.querySelector(".layer-blue");
+  const layerRed = root.querySelector(".layer-red");
 
-function mountIllustration(root, { ticksPerSecond }) {
-  const layers = Array.from(root.querySelectorAll("[data-motion]"), (element) => {
-    const [kind, ...args] = element.getAttribute("data-motion").split(" ");
-    return { element, kind, args: args.map(Number) };
-  });
-  const strokes = Array.from(root.querySelectorAll("[data-draw]"), (element) => {
-    const [start, end, length] = element.getAttribute("data-draw").split(" ").map(Number);
-    return { element, start, end, length };
-  });
+  grid.render();
 
   return {
     renderFrame({ timeTicks }) {
-      const seconds = timeTicks / ticksPerSecond;
-      for (const { element, kind, args } of layers) {
-        if (kind === "fade") {
-          element.setAttribute("opacity", String(ease(args[0], args[1], seconds)));
-        } else {
-          element.setAttribute("transform", motions[kind](args, seconds, ease));
-        }
-      }
-      for (const { element, start, end, length } of strokes) {
-        element.setAttribute("stroke-dashoffset", String(length * (1 - ease(start, end, seconds))));
-      }
-    },
-  };
-}
+      const t = timeTicks / ticksPerSecond;
 
-export function mount(root, options) {
-  const illustration = mountIllustration(root, options);
-  const paint = mountCanvas(root.querySelector(".template-painted-layer"));
-  return {
-    renderFrame(frame) {
-      const seconds = frame.timeTicks / options.ticksPerSecond;
-      paint.render(seconds);
-      return illustration.renderFrame(frame);
+      // Yellow parcels scroll upward continuously
+      parcels.forEach((p, idx) => {
+        const y = (((420 - idx * 160 - t * 65) % 480) + 480) % 480 + 30;
+        p.setAttribute("transform", `translate(175 ${y})`);
+      });
+
+      // 3 ink stamp layers slam onto the map sequentially
+      layerBlack.setAttribute("opacity", String(smooth(0.8, 1.35, t)));
+      layerBlue.setAttribute("opacity", String(smooth(1.9, 2.45, t)));
+      layerRed.setAttribute("opacity", String(smooth(3.0, 3.6, t)));
     },
     dispose() {
-      illustration.dispose?.();
+      grid.dispose();
     },
   };
 }

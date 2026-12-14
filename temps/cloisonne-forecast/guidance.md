@@ -104,6 +104,36 @@ Each scene = 1 set of 3 cards (day, week, month); transition with a gold-wire li
 - Is there a dashed anchor line from each card down to an enamel cell?
 - Does the end frame have the CTA and channel name, all letters intact, nothing spilling past the 5% margin?
 
+## 13. AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: Vietnamese royal cloisonné enamel (*pháp lam*) blended with floating 3D AR forecast cards.
+- **Wire & Cell Treatment**: Free-form symmetric Voronoi-like polygons and a bottom concentric rosette separated by ~10px (at 1080px) raised gold cloisons (`#6B4A10` dark rim → `#C89632` gold body → `#F6DC8C` center ridge). Each enamel cell has a bright central glass glow darkening toward the wire rim, plus a slow diagonal glass-gloss band and 4-point star sparkles at wire intersections.
+- **Lighting & Mood**: Deep night-blue vignette (`rgba(3,10,30,0.55)`) with warm gold reflections; unfired cards start matte gray (`#C9C9C9 → #3A3A3A`) before a diagonal fire streak ignites them into glowing radial enamel.
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Background / Night | `#06173A`, `#0E2660` | Vignette, title box base, upper sky cells |
+| Primary Enamel | `#26B2A8`, `#1A4AAA` | Jade & cobalt enamel cells and main card face |
+| Secondary / Accent | `#F5BE28`, `#D63A22`, `#409648`, `#ECE8D6` | Yellow, vermilion, green, ivory rosette & side cards |
+| Gold Wire & Ridge | `#C89632`, `#F6DC8C`, `#6B4A10` | Cloisonné wire, card borders, text shadows |
+| Typography / Highlight | `#F8DC8A`, `#FF9A6B`, `#5FD3C6`, `#FFF7DE` | Title serif, italic accent, label, card numbers |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Enamel cells + rosette (Canvas2D/WebGL shader), (2) Gold wire network + traveling light stream, (3) Diagonal gloss band + night vignette, (4) Dashed gold anchor lines + 3 AR cards (center main card largest & un-tilted; side cards tilted ±24°), (5) DOM title box & bottom caption/end pill.
+- **9:16 Framing**: Title box at 14–32% height, 3 cards across 37–66%, rosette centered at `(50%, 81%)`, end card at 86–94% (5% safe margin).
+- **16:9 Framing (960×540)**: Title box centered at top (`6.5%`), 3 cards arranged horizontally (`x: 205, 480, 755`), rosette anchored at `(480, 443)`, bottom caption pill at `4.5%` from bottom.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Compute `t = timeTicks / ticksPerSecond` deterministically with zero `requestAnimationFrame` or mutable frame accumulation.
+- **Easing**: `easeOut` (`1 - (1 - t)^3`) for title & enamel spread, `easeOutBack` (`c = 1.70158`) for card pop-ins, `easeInOut` (`t*t*(3-2*t)`) for the wire light stream and diagonal firing sweep.
+- **Oscillation**: Cards float continuously with `Math.sin(t * 2.0 + phase) * 5..6` px; sparkles twinkle via `Math.pow(0.5 + 0.5 * Math.sin(t * 4.5 + i * 1.9), 8)`.
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: `nhan` (header label), `tieu_de` (2-line title with 1 orange italic word), `the_trai` / `the_phai` / `the_chinh` (card labels, weather/finance icons, numbers, sub-labels), `ket` (closing CTA).
+- **Invariants**: Symmetric enamel cells + bottom rosette, ≥6px gold wire with bright ridge, main card starting gray and firing to glowing enamel on the signature beat, Playfair Display + Be Vietnam Pro typography.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **121 · Nung men thời tiết** dài 6 giây. Tế bào men ngăn bởi dây kim và điểm sáng di chuyển theo mạch. Các thẻ dự báo nổi lên trước họa tiết.

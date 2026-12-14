@@ -97,6 +97,34 @@ Keep the map, the time-marker wax seal, the title box and the label style throug
 - Don't put the title where it covers both characters.
 
 ## 12. Self-check
+- Run `sframe fingerprint preview` and `sframe validate-comp preview --json`.
+- Verify wax seal slam, territory fills, march path dash-offset, chibi clash, and CTA ribbon are deterministic from `timeTicks`.
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: Tactile historical storybook diorama — aged parchment cartography with woodcut ink coastlines, embossed vermilion wax seal, and glossy vinyl-toy chibi leaders.
+- **Lighting & Texture**: Warm radial parchment vignette (`#D9B98A` → `#7A5A35`), tea-stain blotches, crisp `2.5px` `#2B1D14` chibi outlines with drop shadows, and translucent territory hatching.
+- **Typography**: `Playfair Display` 700 for serif title/ribbon; `Patrick Hand` (cursive) for handwritten map tags and subtitle; `Montserrat` 700 uppercase for series pill & seal.
+
+### Color Palette
+- Parchment & ink: `#D9B98A` (center), `#B58B57` (stains), `#7A5A35` (burnt edge), `#4A3520` (ink strokes), `#5E8C99` (sea)
+- Territories & march: `#9AA34A` (Side A moss), `#D98B4B` (Side B orange), `#B3262E` (dashed march & accents)
+- Wax seal & ribbon: `#A51E2A` (vermilion), `#F2C46B` (gold trim), `#F3ECDD` / `#F4EEDF` (ivory cards)
+- Chibi accents: `#D4A23C` (bronze/gold), `#5B2A86` (royal purple), `#2B1D14` (outlines)
+
+### Layer & Composition Rules
+- **Background**: Canvas2D (`960×540` 16:9; `1080×1920` 9:16) rendering parchment, sea, woodcut mountains, compass rose, and territory fills.
+- **Midground**: SVG vector layer with dashed march route, rotated place-name tags, glossy chibi General (left) and King (right), crossed swords emblem, and top-left wax seal.
+- **Foreground**: Top-center ivory title box (`QUICK HISTORY`) and bottom-center vermilion CTA ribbon (`Who wins? Part 2 →`).
+
+### Motion & Timing Grammar
+- **Wax seal (`0.25s → 0.65s`)**: Slams down (`scale 1.75 → 1.0`) as Side A/B territories illuminate.
+- **March & clash (`1.6s → 4.35s`)**: Dashed red route draws across, chibis hop-advance toward `(480, 250)`, and crossed swords pop (`scale 0 → 1.22 → 1.0`).
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `moc_thoi_gian`, `vung_ban_do`, `phe_a`/`phe_b` chibi outfits, `nhan_series`, `tieu_de_1`/`2`, and `cta_ruy_bang`.
+- **Invariants**: Keep aged parchment vignette, glossy chibi toy proportions (head ≈ 50% height), vermilion wax seal slam, and two-line serif+handwritten title box.
 - Does the 0s frame have the wax seal slamming down and 1 character on the map?
 - Does the background have a brown vignette, stains, ink strokes for mountains/rivers?
 - Does the title box have a series label, a serif line with a red number, a handwritten line with a red underline?

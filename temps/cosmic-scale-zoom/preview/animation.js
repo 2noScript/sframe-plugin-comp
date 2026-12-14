@@ -1,50 +1,42 @@
-import { mountCanvas } from "./graphics.js";
+import { createCosmicRenderer } from "./graphics.js";
 
-// The SVG owns the illustration, layers and timing. All values are source seconds.
-const motions = {
-  zoom: ([start, end, x, y, from, to], t, ease) => {
-    const scale = from + (to - from) * ease(start, end, t);
-    return `translate(${x} ${y}) scale(${scale}) translate(${-x} ${-y})`;
-  },
-  turn: ([x, y, degrees], t) => `rotate(${degrees * t} ${x} ${y})`,
+const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+const mix = (a, b, t) => a + (b - a) * t;
+const smooth = (start, end, t) => {
+  const p = clamp((t - start) / (end - start));
+  return p * p * (3 - 2 * p);
 };
 
-function ease(start, end, seconds) {
-  const p = Math.max(0, Math.min(1, (seconds - start) / (end - start)));
-  return p * p * (3 - 2 * p);
-}
+const BEATS = [
+  { start: 0.0, end: 1.5, html: `You are <span class="cosmic-key">here</span>.` },
+  { start: 1.5, end: 3.1, html: `A <span class="cosmic-key">blue</span> dot in space.` },
+  { start: 3.1, end: 4.8, html: `A speck of <span class="cosmic-key">stardust</span>.` },
+  { start: 4.8, end: 6.1, html: `…and you're still <span class="cosmic-joke">stressed</span> about deadlines?` },
+];
 
-function mountIllustration(root, { ticksPerSecond }) {
-  const layers = Array.from(root.querySelectorAll("[data-motion]"), (element) => {
-    const [kind, ...args] = element.getAttribute("data-motion").split(" ");
-    return { element, kind, args: args.map(Number) };
-  });
+export function mount(root, { ticksPerSecond }) {
+  const canvas = root.querySelector(".cosmic-canvas");
+  const renderer = createCosmicRenderer(canvas);
+  const expEl = root.querySelector(".cosmic-exp");
+  const subs = root.querySelector(".cosmic-subs");
 
   return {
     renderFrame({ timeTicks }) {
-      const seconds = timeTicks / ticksPerSecond;
-      for (const { element, kind, args } of layers) {
-        if (kind === "fade") {
-          element.setAttribute("opacity", String(ease(args[0], args[1], seconds)));
-        } else {
-          element.setAttribute("transform", motions[kind](args, seconds, ease));
-        }
-      }
-    },
-  };
-}
+      const s = timeTicks / ticksPerSecond;
 
-export function mount(root, options) {
-  const illustration = mountIllustration(root, options);
-  const paint = mountCanvas(root.querySelector(".template-painted-layer"));
-  return {
-    renderFrame(frame) {
-      const seconds = frame.timeTicks / options.ticksPerSecond;
-      paint.render(seconds);
-      return illustration.renderFrame(frame);
+      // Zoom out exp 0 -> 24 from 0.2s to 4.7s, then snap back to 0 at 4.85s..5.25s
+      const zoomOut = smooth(0.2, 4.7, s) * 24;
+      const snapBack = smooth(4.85, 5.25, s);
+      const exp = mix(zoomOut, 0, snapBack);
+
+      renderer.render(exp, s);
+      expEl.textContent = String(Math.round(exp));
+
+      const beat = BEATS.find((b) => s >= b.start && s < b.end) || BEATS[BEATS.length - 1];
+      subs.innerHTML = beat.html;
     },
     dispose() {
-      illustration.dispose?.();
+      renderer.dispose();
     },
   };
 }

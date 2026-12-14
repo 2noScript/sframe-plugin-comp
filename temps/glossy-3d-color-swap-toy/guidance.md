@@ -127,3 +127,27 @@ Keep the logo row, title, countdown and podium throughout. Each product is one 6
 Mẫu **016 · Bộ ba màu** dài 6 giây. Một đồ chơi bóng mềm nảy trên bục, đổi hồng, lam và vàng theo cùng màu nền. Dòng chữ theo nhịp cuối.
 
 [HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Khung ảnh đại diện lấy tại 4,5 giây.
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: Playful glossy 3D vinyl/toy product showcase (`Three.js` `MeshPhysicalMaterial`/`MeshPhongMaterial` specular sheen) on a circular podium with synchronized pastel-pop colorways.
+- **Lighting & Texture**: Bright studio key + rim lights creating crisp glossy highlights; soft podium shadow; confetti burst on price reveal.
+- **Typography**: Heavy rounded sans (`Montserrat`/`Baloo 2` 800–900) with offset pink-red drop shadow for prices.
+
+### Color Palette
+- Three synchronized colorways: Coral Pink (`#FF6B8B`), Sky Blue (`#4FB8FF`), Sunny Yellow (`#FFD23F`) — background, podium stripe, and toy color switch together.
+- UI & accents: `#1E1B2E` (dark CTA pill), `#FFFFFF` (text), `#E0345A` (price shadow & % badge)
+
+### Layer & Composition Rules
+- **Background**: Solid/gradient studio backdrop tinted to the active colorway (`960×540` 16:9; `1080×1920` 9:16).
+- **Midground**: Rotating glossy 3D toy centered on a circular podium with 3 color-selector dots.
+- **Foreground**: Top brand/title + countdown, struck old price, bold new price slam, % badge, confetti, and dark CTA button.
+
+### Motion & Timing Grammar
+- **Drop & color-swap**: Product drops onto podium with bounce (`0s–0.9s`), rotates continuously, and snaps across 3 colorways (`~1.8s`, `~3.0s`, `~4.2s`).
+- **Price slam**: New price slams in after the 3rd colorway with confetti burst.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `thuong_hieu`, `tieu_de`, 3D toy mesh, 3 colorway hexes, old/new prices, and CTA.
+- **Invariants**: Synchronize background, podium stripe, active dot, and toy color; keep glossy 3D shading and heavy-shadowed price slam.

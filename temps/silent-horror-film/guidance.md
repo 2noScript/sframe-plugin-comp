@@ -106,6 +106,33 @@ Keep one warped setting per "act"; each act of 6–8s = 1–2 caption cards + on
 - Don't leave the frame clean: without film grain you lose the silent-film feel.
 
 ## 12. Self-check
+- Run `sframe fingerprint preview` and `sframe validate-comp preview --json`.
+- Verify Caligari warped staircase, detaching clawed shadow, flickering candle halo, 1920s film scratches/grain, and Art Deco intertitle cut are deterministic from `timeTicks`.
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: 1920s German Expressionist silent horror (*Caligari* / *Nosferatu*) — warped blue-gray geometry, stark black cast shadows, a single warm candle halo, and Art Deco gold-framed intertitles.
+- **Lighting & Texture**: Flat angular color planes with diagonal light shards, Canvas2D vertical scratches/dust specks/vignette, and flickering radial `#FFE7B0`/`#F2A54A` candle glow.
+- **Typography**: `Playfair Display` 700–900 uppercase serif (`letter-spacing: 0.1em`) for double-bordered caption cards and full-screen intertitles.
+
+### Color Palette
+- Expressionist monochrome: `#8FA3C4` (lit wall), `#4A5878` (mid wall), `#1A2130` (dark wall/steps), `#0B0E14` (shadow), `#050505` (intertitle black)
+- Sole warm light: `#FFE7B0` (candle flame), `#F2A54A` (candle halo)
+- Art Deco intertitle: `#B89B6A` (gold double border), `#D9C39A` (aged-paper title text), `#C9D4E6` (caption text)
+
+### Layer & Composition Rules
+- **Background**: SVG warped walls, diagonal light shard, `4°` tilted gothic window, and alternating-step staircase (`960×540` 16:9; `1080×1920` 9:16).
+- **Midground**: Girl with flickering candle climbing stairs (`425, 425 → 488, 345`) + autonomous clawed shadow detaching ahead of her (`→ 505, 260`).
+- **Foreground**: Canvas2D scratches/grain/vignette, bottom double-bordered caption card, and full-screen Art Deco intertitle cut (`>= 4.2s`).
+
+### Motion & Timing Grammar
+- **Ascent & detachment (`0s → 4.0s`)**: Girl climbs slowly while her shadow separates (`1.6s–3.8s`) and looms at the top door.
+- **Intertitle cut (`4.2s → 6.0s`)**: Hard cut to `SOME SHADOWS WALK ALONE.` with `THE END?` question mark revealing at `5.1s`.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `the_chu_1`, `the_chu_2`, `cau_chot`, `chu_ket`, `dau_lat`, `nhan_vat`, and `boi_canh`.
+- **Invariants**: Keep cold blue-gray Expressionist palette with candle as sole warm light, autonomous detaching shadow, 1920s film scratches, and Art Deco intertitle cut.
 - Does the 0.0s frame already have the big black shadow on the left and the bright candle?
 - Apart from the candle and the final yellow text, do all colors belong to the blue-gray/black range?
 - Does the caption card have a double border + pointed hook corners, and uppercase serif text?

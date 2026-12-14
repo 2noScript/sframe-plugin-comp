@@ -106,6 +106,32 @@ Keep the flowing marble and the top brand throughout the video (do not cut the s
 - Don't place 2 large text blocks at once (the invitation line must go out before the package name comes in).
 
 ## 12. Self-check
+- Run `sframe fingerprint preview` and `sframe validate-comp preview --json`.
+- Verify domain-warped liquid marble, gold boundary veins, water-drop ripple, and invitation-to-offer crossfade are deterministic from `timeTicks` and `dispose()` frees WebGL2.
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: Luxury spa editorial featuring a real-time WebGL2 liquid marble surface with metallic gold veins, wet-glaze ripple refraction, and restrained chocolate-brown serif typography.
+- **Lighting & Texture**: Domain-warped FBM marble swirls, specular ripple crest highlight, and subtle 8% corner vignette.
+- **Typography**: `Playfair Display` 400 (sentence case) for invitation & package name; `Montserrat` 400–600 wide-tracked uppercase (`0.38em–0.42em`) for brand & metadata.
+
+### Color Palette
+- Liquid marble: `#F3EFEA` (ivory ~45%), `#E8B8B8` (blush pink), `#D49A9C` (earth rose)
+- Metallic veins & rules: `#D9B45A` (gold) → `#F4DE8E` (highlight), `#C99E3F` (rule/border)
+- Typography: `#3E2C2A` (chocolate brown)
+
+### Layer & Composition Rules
+- **Background**: Full-bleed WebGL2 liquid marble canvas (`960×540` 16:9; `1080×1920` 9:16).
+- **Foreground**: Top centered brand header with flanking gold rules; center invitation line (`52%` height) crossfading into package title, `60 MIN • $65` metadata, and pill CTA.
+
+### Motion & Timing Grammar
+- **Marble & ripple**: Continuous slow FBM drift (`seconds * 0.05`); water-drop concentric ripple expands from center starting at `1.8s`.
+- **Typography beats**: `Slow down.` (`0.05s → 2.7s`) crossfades into `Deep hydration` + `Book now` (`2.8s → 3.5s`).
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `ten_thuong_hieu`, `dong_phu_thuong_hieu`, `cau_moi`, `ten_goi`, `thong_so`, and `cta`.
+- **Invariants**: Keep blush-ivory-gold liquid marble shader, chocolate-brown `#3E2C2A` typography, wide-tracked brand header, and slow unhurried crossfade.
 - Is the background already flowing and is there a water drop at the 0.0s frame?
 - Do the gold veins sit on the border between pink and white, thin and glossy?
 - At 1.0s are there round ripples distorting the background around the impact point?

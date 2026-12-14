@@ -1,28 +1,32 @@
+const seeded = (i) => {
+  const v = Math.sin(i * 199.31 + 17.53) * 43758.5453;
+  return v - Math.floor(v);
+};
+
 export function mountCanvas(canvas) {
   const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("Canvas 2D is required for this Comp's painted layer");
+  if (!ctx) throw new Error("Canvas 2D is required");
 
-  const random = index => {
-    const wave = Math.sin(index * 259.831 + 19.35) * 56168.31;
-    return wave - Math.floor(wave);
-  };
+  const off = document.createElement("canvas");
+  off.width = canvas.width;
+  off.height = canvas.height;
+  const octx = off.getContext("2d");
+
+  octx.fillStyle = "#e8dfc6";
+  octx.fillRect(0, 0, off.width, off.height);
+  for (let i = 0; i < 2000; i++) {
+    octx.fillStyle = i % 2 === 0 ? "rgba(42, 32, 24, 0.045)" : "rgba(255, 252, 240, 0.08)";
+    octx.fillRect(seeded(i) * off.width, seeded(i + 4000) * off.height, 2, 2);
+  }
 
   return {
-    render(seconds) {
+    render() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.strokeStyle = "#996b65";
-      ctx.fillStyle = "#996b65";
-      ctx.lineWidth = 0.78;
-      ctx.globalAlpha = 1;
-      for (let index=0;index<510;index++) {
-        const x=random(index+1)*480,y=random(index+601)*270;
-        ctx.globalAlpha=.045+random(index+1700)*.165;
-        ctx.beginPath();
-        ctx.moveTo(x,y);
-        ctx.quadraticCurveTo(x+3,y-1.4,x+1+random(index+302)*6,y+1.2);
-        ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
+      ctx.drawImage(off, 0, 0);
+    },
+    dispose() {
+      off.width = 0;
+      off.height = 0;
     },
   };
 }

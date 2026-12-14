@@ -1,42 +1,64 @@
-// The SVG owns the illustration, layers and timing. All values are source seconds.
-const motions = {
+const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+const smooth = (start, end, t) => {
+  const p = clamp((t - start) / (end - start));
+  return p * p * (3 - 2 * p);
 };
 
-function ease(start, end, seconds) {
-  const p = Math.max(0, Math.min(1, (seconds - start) / (end - start)));
-  return p * p * (3 - 2 * p);
+// Monthly compound interest: $100/mo at 8%/yr over 25 years -> ~$95,102
+function compoundValue(years) {
+  const r = 0.08 / 12;
+  const n = years * 12;
+  if (n <= 0) return 0;
+  return 100 * ((Math.pow(1 + r, n) - 1) / r);
 }
 
 export function mount(root, { ticksPerSecond }) {
-  const layers = Array.from(root.querySelectorAll("[data-motion]"), (element) => {
-    const [kind, ...args] = element.getAttribute("data-motion").split(" ");
-    return { element, kind, args: args.map(Number) };
-  });
-  const reveals = Array.from(root.querySelectorAll("[data-reveal]"), (element) => {
-    const [start, end, width] = element.getAttribute("data-reveal").split(" ").map(Number);
-    return { element, start, end, width };
-  });
-  const strokes = Array.from(root.querySelectorAll("[data-draw]"), (element) => {
-    const [start, end, length] = element.getAttribute("data-draw").split(" ").map(Number);
-    return { element, start, end, length };
-  });
+  const cursor = root.querySelector(".term-cursor");
+  const yearEl = root.querySelector(".term-year");
+  const kpiVal = root.querySelector(".term-kpi-val");
+  const curve = root.querySelector(".term-curve");
+  const area = root.querySelector(".term-area");
+  const dot = root.querySelector(".term-dot");
+  const split = root.querySelector(".term-split");
 
   return {
     renderFrame({ timeTicks }) {
-      const seconds = timeTicks / ticksPerSecond;
-      for (const { element, kind, args } of layers) {
-        if (kind === "fade") {
-          element.setAttribute("opacity", String(ease(args[0], args[1], seconds)));
-        } else {
-          element.setAttribute("transform", motions[kind](args, seconds, ease));
-        }
+      const s = timeTicks / ticksPerSecond;
+      cursor.style.opacity = Math.floor(s * 3.5) % 2 === 0 ? "1" : "0.15";
+
+      const prog = smooth(0.3, 4.9, s);
+      const currentYear = prog * 25;
+      const val = Math.round(compoundValue(currentYear));
+
+      yearEl.textContent = `YEAR ${Math.round(currentYear)}`;
+      kpiVal.textContent = `$${val.toLocaleString("en-US")}`;
+
+      // Build curve & area up to currentYear
+      const steps = 40;
+      const maxSteps = Math.max(1, Math.round(prog * steps));
+      const pts = [];
+      let lastX = 48;
+      let lastY = 244;
+      for (let i = 0; i <= maxSteps; i++) {
+        const t = i / steps;
+        const yr = t * 25;
+        const v = compoundValue(yr);
+        const x = 48 + t * (416 - 48);
+        const y = 244 - (v / 95102) * (244 - 36);
+        pts.push(`${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`);
+        lastX = x;
+        lastY = y;
       }
-      for (const { element, start, end, width } of reveals) {
-        element.setAttribute("width", String(width * ease(start, end, seconds)));
-      }
-      for (const { element, start, end, length } of strokes) {
-        element.setAttribute("stroke-dashoffset", String(length * (1 - ease(start, end, seconds))));
-      }
+      const d = pts.join(" ");
+      curve.setAttribute("d", d);
+      area.setAttribute("d", `${d} L${lastX.toFixed(1)} 244 L48 244 Z`);
+      dot.setAttribute("cx", lastX.toFixed(1));
+      dot.setAttribute("cy", lastY.toFixed(1));
+
+      // Comparison bar reveal
+      const splitP = smooth(4.5, 5.2, s);
+      split.style.opacity = (0.25 + 0.75 * splitP).toFixed(3);
     },
+    dispose() {},
   };
 }

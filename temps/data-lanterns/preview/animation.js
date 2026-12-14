@@ -14,7 +14,7 @@ const random = (index) => {
 export function mount(root, { ticksPerSecond }) {
   const canvas = root.querySelector("[data-stage]");
   if (!canvas) throw new Error("Missing Three.js Comp canvas");
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: false, preserveDrawingBuffer: true });
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: true, preserveDrawingBuffer: true });
   renderer.setSize(canvas.width, canvas.height, false);
   const scene = new THREE.Scene();
   scene.background = new THREE.Color("#655580");

@@ -12,11 +12,19 @@
     }
   </script>
 </head>
-<template data-clip-kind="comp" data-clip-name="Lò nướng thu nhỏ" data-clip-duration-ms="6000" data-clip-fingerprint="sha256:da30436b9b2584d35b89a69311a10e2e5a8a2bc1fbb172df1b338577e4a3560a">
+<template data-clip-fingerprint="sha256:ff2030f49eb6c6d07fbb877a350e97dab450f8b074f88ec05b4235f2f58ee5fd" data-clip-kind="comp" data-clip-name="Mô hình tí hon tilt-shift" data-clip-duration-ms="6000">
   <link rel="stylesheet" href="./style.css">
-  <div class="three-stage">
-    <canvas width="800" height="450" data-stage aria-label="Lò nướng thu nhỏ"></canvas>
-    <p class="scene-title"><span>Lò nướng thu nhỏ</span><span data-beat>Góc phố đèn vàng</span></p>
+  <div class="tilt-stage">
+    <canvas width="960" height="540" data-stage aria-label="Mô hình tí hon tilt-shift"></canvas>
+    <div class="tilt-blur top"></div>
+    <div class="tilt-blur bottom"></div>
+    <div class="mini-hud">
+      <span class="mini-pill" data-pill>WOOD-FIRED · 450°C</span>
+      <div class="mini-card" data-card>
+        <p class="tag-1">BAKED IN 90 SECONDS</p>
+        <p class="tag-2">FORNO NAPOLI</p>
+      </div>
+    </div>
   </div>
   <script type="module" src="./animation.js"></script>
 </template>

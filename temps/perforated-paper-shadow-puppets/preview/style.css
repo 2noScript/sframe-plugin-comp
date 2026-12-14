@@ -1,32 +1,48 @@
-.comp-template-scene {
+.shadow-stage {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: block;
   overflow: hidden;
+  background: #2b1520;
 }
 
-.template-painted-layer,
-.template-shader-layer {
+.comp-template-scene,
+.template-painted-layer {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
+}
+
+.template-painted-layer {
   pointer-events: none;
 }
 
-.template-caption {
+.caption-bar {
   position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
+  left: 96px;
+  top: 64px;
   pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kicker {
+  color: #4f232e;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.template-caption {
+  margin: 0;
+  color: #3d1824;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.05;
+  text-shadow: 0 1px 0 rgba(255, 228, 151, 0.55);
 }

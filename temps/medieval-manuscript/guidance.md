@@ -115,6 +115,33 @@ Keep the manuscript page, the channel label, the scroll banner and the marginal 
 - Don't put the narration sentences outside the scroll banner or write them in lowercase; each sentence is uppercase with a red first word.
 
 ## 12. Self-check
+- Run `sframe fingerprint preview` and `sframe validate-comp preview --json`.
+- Verify illuminated gold-leaf initial, marginalia rabbit-snail joust, walking cat leaving ink paw prints, parchment aging, and magnifying zoom are deterministic from `timeTicks`.
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: Illuminated medieval vellum manuscript (`Liber Ignotus`) with gothic two-column Latin text, gold-leaf drop cap on ultramarine, playful marginalia, and an ink-paw historical twist.
+- **Lighting & Texture**: Warm vellum `#EFE3C4` aging into stained antique `#C9AE80`/`#8C6D42` after "600 years later", with crisp ink paw prints `#1E1B18`.
+- **Typography**: `Playfair Display` 700–900 serif for illuminated header, faux Latin columns, and scroll banner (first word in `#A82424` crimson).
+
+### Color Palette
+- Vellum & aging: `#EFE3C4` (fresh vellum), `#C9AE80` / `#8C6D42` (aged stain & vignette)
+- Illumination & ink: `#244282` (ultramarine box), `#D4A23C` / `#F7DF88` (gold leaf), `#A82424` (rubric crimson), `#3A2E22` / `#1E1B18` (iron-gall ink)
+- Cat: `#D88B44`
+
+### Layer & Composition Rules
+- **Background**: Vellum page with double border (`#C8B48A` / `#A82424`), `fol. xiv` header, gold-leaf `M`, two-column script, and rabbit-snail marginalia (`960×540` 16:9; `1080×1920` 9:16).
+- **Midground**: Walking tabby cat leaving 4 sequential ink paw prints, plus magnifying glass over the prints.
+- **Foreground**: Top-left `MEDIEVAL ARCHIVE` pill and bottom scroll caption banner.
+
+### Motion & Timing Grammar
+- **Mischief (`0.4s → 2.9s`)**: Cat pads diagonally across the page, stamping 4 ink paw prints (`0.85s`..`2.35s`).
+- **Time jump (`3.1s → 5.2s`)**: Vellum yellows (`age: 0 → 0.72`), camera zooms (`1.0 → 1.32`) onto the paw prints, and magnifying glass scales in.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `ten_kenh`, `tieu_de_trang`, `chu_cai_dau`, `nhan_vat`, `dau_vet`, `hinh_le`, and `cau_1..5`.
+- **Invariants**: Keep illuminated gold-on-blue drop cap, crimson-first-word scroll banner, animal-trace mischief, and fresh-to-aged vellum zoom reveal.
 - Does the 0.0s frame have the gothic text page, the hand holding a quill and the scroll banner?
 - Is there a blue square initial with a gold border and margin floral vines?
 - At 3.0s is the cat walking and are there already at least 3 ink paw prints?

@@ -106,8 +106,9 @@ Keep the cream background, bamboo cylinder, film strip and scan beam throughout.
 - Does the 12-cell black film strip have 1 green-lit cell matching the stopped pose?
 - Does the black serif title have the red phrase, all letters intact, nothing overflowing?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **114 · Một vòng ống tre** dài 6 giây. Nan tre thật quay quanh dải hình. Canvas 2D in các tư thế lên mặt trong của ống và vạch xanh đi lên.
-
-[HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Canvas 2D vẽ texture hoặc lớp chuyển động theo thời gian nguồn. Khung ảnh đại diện lấy tại 4,5 giây.
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Three.js `PerspectiveCamera(36, 960/540)` frames a spinning slotted bamboo zoetrope drum with Canvas2D sequential running-pose frames printed inside, a glowing green scanner beam rising across the slits, and a DOM title overlay.
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`960x540`), bamboo slat ring + inner Canvas2D strip texture, returning `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` derives `seconds = timeTicks / ticksPerSecond` and deterministically rotates the zoetrope, sweeps the green scan beam, and positions the camera from `seconds`.
+  - `dispose()` traverses the scene to dispose geometries, materials, textures, and renderer. No `requestAnimationFrame` or unseeded randomness.

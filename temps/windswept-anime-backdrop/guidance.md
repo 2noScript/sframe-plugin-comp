@@ -116,10 +116,10 @@ Each line of dialogue is a 4–6s scene in the same world: grassy hill → harbo
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **059 · Đồi cỏ lộng gió** dài 6 giây. Cỏ nghiêng lớp trước mây lớn, diều đi chéo từ chân đồi lên gần mặt trời.
+Mẫu **059 · Phông nền anime gió lộng** dài 6 giây (`960×540`, 16:9). Phông nền anime vẽ tay trên Canvas 2D: đồi cỏ xanh nghiêng theo cùng một chiều gió với dải ruy-băng đỏ của cô gái đang thả máy bay giấy; máy quay ngước dần lên bầu trời mây tích 3 tông (kem, oải hương nhạt, oải hương đậm) đuổi theo máy bay giấy bay về phía mặt trời rực sáng, kèm dải mờ tím ở đáy khung với dòng serif kem có từ cuối màu vàng.
 
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
 
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ dải gió và ngọn cỏ tiền cảnh. Quầng nắng và dải sáng xuyên mây chuyển khi máy ngước lên. DOM đặt nhãn hoặc tiêu đề cùng tỷ lệ với cảnh. [Mã lớp đồ họa](preview/graphics.js)
+- **Tỷ lệ 9:16 (1080×1920)**: Đồi cỏ ở đáy, khối mây lớn chiếm 40–75% chiều cao, máy quay tilt lên theo máy bay giấy về phía mặt trời, 1 dòng serif mỏng ở dải đáy tím.
+- **Tỷ lệ 16:9 (960×540)**: Mở rộng đồi cỏ lộng gió và cụm mây tích 3 tông sang hai bên khung ngang, giữ dải gradient tím và phụ đề ở đáy.
+- **Tính tất định (`timeTicks`)**: Góc ngước camera `panY`, độ nghiêng ngọn cỏ, phấp phới ruy-băng và quỹ đạo máy bay giấy tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.

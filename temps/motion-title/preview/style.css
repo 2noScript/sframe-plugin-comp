@@ -3,35 +3,61 @@
   inset: 0;
   display: flex;
   align-items: center;
-  padding: 8%;
+  padding: 8% 9%;
   box-sizing: border-box;
   overflow: hidden;
-  background: #18203a;
+  background: radial-gradient(circle at 22% 35%, #283562, #18203a 62%, #0f1528);
   color: #fff4e2;
-  font-family: system-ui, sans-serif;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+}
+
+.motion-title__glow {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  left: -80px;
+  top: -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 173, 120, 0.16), rgba(255, 173, 120, 0) 70%);
+  pointer-events: none;
 }
 
 .motion-title__copy {
+  position: relative;
   width: 100%;
+}
+
+.motion-title__eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  color: #ffad78;
+  margin-bottom: 14px;
 }
 
 .motion-title__rule {
   display: block;
-  width: 18%;
+  width: 120px;
   height: 4px;
-  background: #ffad78;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #ffad78, #ffd6b8);
   transform-origin: left center;
 }
 
 .motion-title__title {
-  margin: 0.28em 0 0.12em;
-  font-size: 124px;
+  margin: 20px 0 10px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 68px;
+  font-weight: 800;
   line-height: 1.04;
+  letter-spacing: -0.01em;
+  text-shadow: 0 8px 24px rgba(10, 14, 30, 0.55);
 }
 
 .motion-title__subtitle {
   margin: 0;
   color: #dce0ee;
-  font-size: 54px;
-  line-height: 1.3;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.35;
 }

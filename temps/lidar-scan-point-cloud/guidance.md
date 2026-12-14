@@ -111,8 +111,9 @@ Each discovery is a 4–6s act: fly to a new area → scan line → structure re
 - Does the yellow closing number count up and is it larger than the 2 white lines?
 - Does the camera drift in every frame after 2s?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **100 · Quét điểm công trình** dài 6 giây. Dải scan đi qua đám mây điểm. Điểm xanh lá tan dần và trả về mặt bằng cùng hình khối vàng bên dưới.
-
-[HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Shader GLSL tạo một lớp hoặc vật liệu có thể thấy trong cảnh. Khung ảnh đại diện lấy tại 4,5 giây.
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Three.js `PerspectiveCamera(36, 960/540)` looks down over a 6,200-point LiDAR point cloud (`#74B7A0` forest canopy + `#DFB675` terraced ruin) swept from `z = -4.1` to `+4.1` by a glowing `#9CDFC1` scan bar (`0.14–5.15s`), revealing the ground survey below while updating the DOM beat label.
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`960x540`), custom `Points` `ShaderMaterial` (`groundPoint` attribute), and returns `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` derives `seconds = timeTicks / ticksPerSecond`, updates `pointMaterial.uniforms.scan`, moves the scan bar, drifts the camera, and switches the beat caption at `p > 0.82`.
+  - `dispose()` disposes all scene geometries, materials, and renderer. No `requestAnimationFrame` or unseeded randomness.

@@ -108,12 +108,9 @@ Each 6–8s scene is a new manga page with a different panel division (3–5 pan
 - Is green the only color besides black and white?
 - Do the speech bubble and the panel 3 label have no text overflowing the panel?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **109 · Biểu đồ trong trang manga** dài 6 giây. Các thanh số hiện cạnh panel hành động. Nét viền và dấu đỏ làm rõ mốc đạt được.
-
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
-
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ tram tạo chiều sâu panel số. DOM đặt nhãn hoặc tiêu đề cùng tỷ lệ với cảnh. [Mã lớp đồ họa](preview/graphics.js)
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Ivory manga page (`#F6F2E8`) with Canvas2D 45° screentone dots & radial burst speed lines (`960x540`), 4 black-bordered (`6px #111111`) angled panels: top-left title (`"MONEY SAVED SKYROCKETS / 2X!"`), bottom-left `"HOLD ×12"`, main right panel with 6 B&W candlesticks and a giant green candlestick (`#19C46A`) punching through the top border with white shards & `"BOOM!"` star, and bottom-right speech bubble (`"Again next month?"`).
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` initializes `.screentone-canvas` (`960x540`) and returns `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, reveals B&W candles (`0.2–2.2s`), launches the green rocket candle (`2.4–2.95s`), triggers shards + `"BOOM!"` + speed lines (`2.75–3.15s`), and reveals the speech bubble (`3.8–4.4s`).
+  - `dispose()` releases offscreen screentone canvas. No `requestAnimationFrame` or unseeded randomness.

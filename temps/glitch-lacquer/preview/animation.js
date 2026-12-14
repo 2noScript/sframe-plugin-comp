@@ -1,52 +1,34 @@
 import { mountCanvas, mountShader } from "./graphics.js";
 
-// The SVG owns the illustration, layers and timing. All values are source seconds.
-const motions = {
-  move: ([start, end, x, y, dx, dy], t, ease) =>
-    `translate(${x + dx * ease(start, end, t)} ${y + dy * ease(start, end, t)})`,
-  drift: ([x, y, period, phase], t) =>
-    `translate(${x * Math.sin(t * Math.PI * 2 / period + phase)} ${y * Math.sin(t * Math.PI * 2 / period + phase)})`,
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const smooth = (a, b, t) => {
+  const p = clamp01((t - a) / (b - a));
+  return p * p * (3 - 2 * p);
 };
 
-function ease(start, end, seconds) {
-  const p = Math.max(0, Math.min(1, (seconds - start) / (end - start)));
-  return p * p * (3 - 2 * p);
-}
-
-function mountIllustration(root, { ticksPerSecond }) {
-  const layers = Array.from(root.querySelectorAll("[data-motion]"), (element) => {
-    const [kind, ...args] = element.getAttribute("data-motion").split(" ");
-    return { element, kind, args: args.map(Number) };
-  });
+export function mount(root, { ticksPerSecond }) {
+  const srcCanvas = root.querySelector(".lacquer-canvas");
+  const paint = mountCanvas(srcCanvas);
+  const shader = mountShader(root.querySelector(".lacquer-shader"), srcCanvas);
+  const hudL = root.querySelector("[data-hud-l]");
+  const hudR = root.querySelector("[data-hud-r]");
 
   return {
     renderFrame({ timeTicks }) {
-      const seconds = timeTicks / ticksPerSecond;
-      for (const { element, kind, args } of layers) {
-        if (kind === "fade") {
-          element.setAttribute("opacity", String(ease(args[0], args[1], seconds)));
-        } else {
-          element.setAttribute("transform", motions[kind](args, seconds, ease));
-        }
-      }
-    },
-  };
-}
+      const t = timeTicks / ticksPerSecond;
 
-export function mount(root, options) {
-  const illustration = mountIllustration(root, options);
-  const paint = mountCanvas(root.querySelector(".template-painted-layer"));
-  const shader = mountShader(root.querySelector(".template-shader-layer"));
-  return {
-    renderFrame(frame) {
-      const seconds = frame.timeTicks / options.ticksPerSecond;
-      paint.render(seconds);
-      shader.render(seconds);
-      return illustration.renderFrame(frame);
+      // Glitch RGB split peaks at 1.0-3.8s, then locks sharply at 4.0s
+      const split = smooth(0.8, 1.5, t) * (1 - smooth(3.6, 4.1, t)) * (0.65 + 0.35 * Math.abs(Math.sin(t * 9)));
+      shader.render(t, split);
+
+      const px = Math.round(split * 14);
+      hudL.innerHTML = `R +${px}<br>G ±0<br>B −${px}`;
+      const beat = t < 1.5 ? 1 : t < 2.8 ? 2 : t < 4.0 ? 3 : 4;
+      hudR.textContent = `BEAT LOCK 0${beat}/04`;
     },
     dispose() {
-      illustration.dispose?.();
       shader.dispose();
+      paint.dispose();
     },
   };
 }

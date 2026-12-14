@@ -110,10 +110,10 @@ Keep the arch frame, the subtitle band and the audience throughout. Each story s
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **032 · Rối giấy xuyên sáng** dài 6 giây. Rối đục lỗ băng qua màn hổ phách, cánh lắc theo khớp khi khán giả vẫn nằm ở lớp bóng phía trước.
+Mẫu **032 · Rối bóng giấy đục lỗ** dài 6 giây (`960×540`, 16:9). Rối đục lỗ xuyên sáng hổ phách có khớp tay và que điều khiển di chuyển trước khung sân khấu gỗ, rèm nhung hai bên, hạt bụi bay trong luồng đèn dầu và hàng khán giả bóng đen phía dưới.
 
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
 
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ hạt bụi qua màn rối. DOM đặt nhãn hoặc tiêu đề cùng tỷ lệ với cảnh. [Mã lớp đồ họa](preview/graphics.js)
+- **Tỷ lệ 9:16 (1080×1920)**: Khung màn hổ phách chiếm 8–78% chiều cao, rèm đỏ tía hai bên, phụ đề serif nghiêng ở 68–82%, hàng khán giả bóng đen ở 86–100%.
+- **Tỷ lệ 16:9 (960×540)**: Sân khấu rộng 832×406 với mái đình xa mờ, hai nhân vật rối đục lỗ chuyển động chéo sân khấu, hạt bụi và nhiễu phim 12fps vẽ trên Canvas 2D phủ lên màn rối.
+- **Tính tất định (`timeTicks`)**: Mọi vị trí rối, góc xoay khớp tay, dao động nhấp nháy đèn dầu, hàng khán giả và hạt bụi đều tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`; không dùng `requestAnimationFrame` hay timer, có `dispose()` dọn canvas.

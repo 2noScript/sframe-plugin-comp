@@ -122,10 +122,10 @@ Add styles, holding 0.5–0.8s each; the number of strips in the end frame equal
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **038 · Tám lần bật nhảy** dài 6 giây. Một động tác được giữ giữa tám bề mặt, từ tram in đến dòng quét và tia phẳng.
+Mẫu **038 · Tám chất liệu một cú nhảy** dài 6 giây (`960×540`, 16:9). Chú cáo cam nhảy vòng cung qua mặt trăng sáng trên đồi thông, xuyên suốt 8 chất liệu shader WebGL (kính màu, thêu chữ thập, ASCII, khảm mosaic, low-poly, chấm điểm, than chì, camera nhiệt) với vạch quét phát sáng và khép lại bằng khung 8 dải dọc cùng khẩu hiệu serif 2 dòng.
 
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
 
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ ô hạt động và quét chuyển động. Các ô chất liệu thay hạt, vệt quét và mật độ sáng theo vận động của mẫu. DOM đặt nhãn hoặc tiêu đề cùng tỷ lệ với cảnh. [Mã lớp đồ họa](preview/graphics.js)
+- **Tỷ lệ 9:16 (1080×1920)**: Mặt trăng ở vùng trên, đồi thông ở đáy, cáo nhảy qua trục giữa; 8 dải kết chia đều theo chiều ngang với khẩu hiệu serif ở giữa.
+- **Tỷ lệ 16:9 (960×540)**: Mở rộng đồi thông và quỹ đạo nhảy của cáo trên canvas WebGL 960×540, giữ đồng bộ nhãn chất liệu góc trái trên.
+- **Tính tất định (`timeTicks`)**: Quỹ đạo nhảy parabol của cáo, chỉ số chất liệu, vạch quét và chế độ 8 dải cuối tính hoàn toàn từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.

@@ -1,29 +1,83 @@
-.three-stage {
-  position: absolute;
-  inset: 0;
+.tilt-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
+  background: #14172b;
 }
-.three-stage canvas {
+
+.tilt-stage canvas {
   display: block;
   width: 100%;
   height: 100%;
 }
-.scene-title {
+
+.tilt-blur {
   position: absolute;
-  left: 7%;
-  top: 9%;
-  display: grid;
-  gap: .35em;
-  max-width: 65%;
-  margin: 0;
-  color: #fff0da;
-  text-shadow: 0 1px 4px #201829;
-  font: 700 max(13px, 2.5vw) Georgia, serif;
+  left: 0;
+  right: 0;
+  height: 22%;
   pointer-events: none;
+  backdrop-filter: blur(4.5px);
+  -webkit-backdrop-filter: blur(4.5px);
 }
-.scene-title span:last-child {
-  color: #fbd7ad;
-  font: 600 .48em system-ui, sans-serif;
-  letter-spacing: .16em;
-  text-transform: uppercase;
+
+.tilt-blur.top {
+  top: 0;
+  mask-image: linear-gradient(to bottom, black 25%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 25%, transparent 100%);
+}
+
+.tilt-blur.bottom {
+  bottom: 0;
+  mask-image: linear-gradient(to top, black 25%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, black 25%, transparent 100%);
+}
+
+.mini-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 28px 24px;
+}
+
+.mini-pill {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(20, 23, 43, 0.78);
+  border: 1px solid rgba(255, 200, 118, 0.5);
+  color: #ffe2a8;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.mini-card {
+  text-align: center;
+  opacity: 0;
+}
+
+.tag-1 {
+  margin: 0;
+  color: #ffffff;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: 0.08em;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.85);
+}
+
+.tag-2 {
+  margin: 4px 0 0;
+  color: #facc15;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: 0.2em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
 }

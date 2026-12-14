@@ -9,107 +9,44 @@ duration_s: 8
 narration: true
 ---
 
-[Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
+# 069 · Mother-of-Pearl Desert with Serif Captions
 
-## 1. One line
-A one-sentence sci-fi story in 8 seconds: an alien desert glowing in pink-purple-blue mother-of-pearl, a luminous flying saucer drifts quietly by, the camera tilts up, the saucer projects a beam of light and a crystal tree grows up; serif captions appear word by word telling the story with a gentle twist in the last sentence. Viewers stop because of the unusual candy mother-of-pearl colors and the mysterious opening line.
+## 1. Visual Style & Art Direction
+- **Aesthetic**: Dreamlike iridescent sci-fi micro-fiction — pearlescent dunes shimmering with rose, lavender, and aqua nacre reflections under a twilight pastel sky.
+- **Lighting & Mood**: Soft ethereal iridescence via Fresnel + normal-angle color shift (`ShaderMaterial`), paired with a glowing cyan-pearl tractor beam and faceted crystal flora. Mysterious yet gentle.
+- **Typography**: Literary editorial serif (`Georgia`, `Times New Roman`, serif) in luminous pearl-white `#FFF8FD` with subtle dark plum halo, revealed word-by-word.
 
-## 2. Fits which content
-- Very short 2–3 sentence stories with a light twist in the last sentence (feared expectation → gentle reality).
-- Sleep-story channels, short poems, philosophical quotes with cosmic/nature imagery.
-- Introducing a magical "event": something arrives, transforms, is born.
-- Not a fit: content with figures, lists, prices.
-- Not a fit: fast comedy, driving cut rhythm.
-
-## 3. Content slots
-Examples only show the slot format; do not copy the examples into the video.
-
-| Slot | Required | Limit | Example (neutral) |
-|---|---|---|---|
-| ten_kenh | yes | ≤ 20 chars, with a small round icon | <channel name> |
-| cau_1 | yes | ≤ 32 chars, 2 lines, sets the scene | A light streaks over the hills. |
-| cau_2 | yes | ≤ 28 chars, 2 lines, hints at fear/expectation | Everyone feared disaster. |
-| cau_3 | yes | ≤ 22 chars, 2 lines, the twist | It was only rain. |
-| vat_den | yes | 1 flying/glowing object | a round flying saucer with a rainbow rim |
-| vat_sinh_ra | yes | 1 thing that grows/forms under the beam | a crystal tree with pointed leaves |
-| canh_nen | no | terrain + a cluster of upright objects | mother-of-pearl dunes + a cluster of crystals |
-
-## 4. Visual style
-- Sky: a vertical gradient from indigo `#2A1FB8` (top) → purple `#7A3FD8` → pink-purple `#C46BE0` at the horizon; faint horizontal cloud bands in pink-purple `#B060D0` at alpha 0.4; tiny white stars.
-- Ground: soft sand dunes, a mother-of-pearl surface shifting between ice blue `#A8D8F8`, pink `#F0A8D8`, purple-white `#E8DDF8`; with a fine rippled pattern.
-- Crystals: tall thin pointed prism columns, each face in a different pastel tone: yellow `#F4E28A`, turquoise `#7FE3E0`, pink `#F3A6D6`, purple `#C8A8F0`; bright white edges.
-- Moons/orbs: 2 pearl-white `#F2F0FF` spheres with a round halo twice their size.
-- Flying saucer: flat, the outer rim rainbow mother-of-pearl with small light dots, a glowing pink-white round core `#FCE9F6`, faint concentric circles at the center.
-- Light beam: a trapezoid from the saucer's underside downward, purple-white `#E9DCFF` alpha 0.6 → 0 at the bottom.
-- Crystal tree: a translucent cylindrical trunk, splitting branches, leaves are clusters of thorns/pointed stars with pastel rainbow sheen; small glowing specks fly around.
-- Caption text: high-contrast serif, medium-bold (`'Playfair Display'` 600 or 700); white `#FFFFFF` with a soft dark drop shadow; the word just read is tinted cream-yellow `#F5D98A`.
-- Channel label: a pill on dark indigo `#1E1650` at alpha 0.7, small bold white sans text (`'Manrope'` 600), a round icon on the left.
-- The whole frame has a light haze layer (wide bloom), darkening over the bottom 25% (a dark indigo `#2A1E5C` bottom vignette at alpha 0.6) so the text can be read.
-
-## 5. Layout
-| Zone (from top) | Span | Content |
+## 2. Color Palette
+| Role | Hex | Usage |
 |---|---|---|
-| 8–10% | channel label | pill at 5% left margin, ~33% wide |
-| 10–55% | sky | orbs, saucer; from 3.5s the saucer sits at center (50%, 22–25%), diameter ~37% of the frame |
-| 30–80% | main object | the beam and then the crystal tree in the middle, ~70% wide when fully grown |
-| 55–100% | ground/crystals | dunes (opening scene); after tilting up only blurry crystal tips remain at the 2 bottom corners |
-| 82–90% | captions | at most 2 lines centered, text ~3.5% of the frame tall |
-Left and right margin 10% for captions.
+| Twilight Sky | `#3B2854` | Upper cosmic gradient & fog |
+| Pearl Rose | `#F2B8E0` | Dune crest iridescence |
+| Pearl Lavender | `#B89CF5` | Mid-slope nacre reflection |
+| Pearl Aqua | `#8CE8E8` | Tractor beam & crystal tree facets |
+| Saucer Chrome | `#E8F2FF` | Luminous hovering UFO hull |
+| Caption Cream | `#FFF8FD` | Word-by-word serif storytelling |
 
-## 6. Timeline
-| Second | What happens | Motion |
-|---|---|---|
-| 0.0–0.5 | Wide view of the mother-of-pearl desert, 2 orbs, a small tilted saucer drifting across the sky; no text yet | saucer slides right slowly, camera pushes in very slightly |
-| 0.5–1.5 | `cau_1` appears in chunks of 2–3 words | each new word fades in + nudges up 6px, 200ms, tinted cream-yellow; the previous words turn white |
-| 1.5–2.5 | The camera tilts up to the sky: the dunes slide down out of the frame, leaving only crystal tips at the 2 bottom corners; the saucer gradually rotates to face front and grows larger | tilt up ~25°, ease-in-out 1s |
-| 2.0–2.4 | Sentence 1 goes out | fades out 300ms |
-| 2.5–3.5 | The saucer turns fully to face the lens, rises to the upper center; the beam shoots down from the saucer's underside | beam extends from the top down, 500ms |
-| 3.5–4.5 | Inside the beam, the crystal tree trunk grows up, branches split | grows vertically, ease-out, ~1s |
-| 4.5–5.5 | Crystal thorn-leaves burst out on the branches; `cau_2` appears in chunks of 2–3 words | leaves scale 0→1, offset by 60ms |
-| 5.5–6.0 | Sentence 2 holds, then goes out | fades out 300ms |
-| 6.0–7.0 | Sentence 3 (the twist) appears word by word; the tree is fully leafed, glowing specks float up | specks drift up slowly |
-| 7.0–8.0 | End frame: saucer, tree, sentence 3 all white | tree sways gently, the saucer's rim lights blink |
+## 3. Layer & Composition Rules
+- **Layer Stack (back to front)**:
+  1. **Iridescent Twilight Sky & Twin Moons**: Deep violet-rose horizon with two soft pastel moons.
+  2. **3D Mother-of-Pearl Dunes**: Undulating sine-displaced terrain mesh with custom nacre Fresnel shader.
+  3. **Hovering Saucer & Tractor Beam**: Sleek metallic UFO gliding in from upper-left, projecting a translucent cyan-pearl light cone.
+  4. **Growing Crystal Tree**: Faceted octahedron/prism branches sprouting inside the light beam.
+  5. **DOM Word-by-Word Serif Caption**: Centered lower-third literary micro-story (`"They came from beyond the rings — only to plant a single tree."`).
+- **Framing**:
+  - **9:16 (1080×1920)**: Dunes occupy bottom `45%`; saucer hovers at `25–35%` Y; crystal tree grows at `48–68%` Y; serif captions at `76–88%` Y.
+  - **16:9 (960×540)**: Wide rolling pearl dunes across full width; saucer glides from `x=-2.5` to `x=0.6`, projecting beam onto center-right crystal tree while serif caption spans cleanly at bottom-center (`y=82%`).
 
-## 7. Motion rules
-- Slow, smooth, not a single jerk; every easing is a long ease-in-out (≥ 500ms).
-- Only 1 sentence on screen at a time; words appear at the narration rhythm ~0.25s/word; the newest word is tinted cream-yellow.
-- Clouds drift sideways, stars twinkle, the saucer's rim lights chase around the whole video.
-- Camera: a very slow push-in 0–1.5s, one tilt up at 1.5–2.5s, then nearly still (drifting up ~1%/s). No scene cuts.
+## 4. Motion & Timing Grammar
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. All saucer drift, beam opacity, crystal branch growth, shader shimmer, and word reveals derive strictly from `seconds = timeTicks / ticksPerSecond`.
+- **Beat Pacing (6s Preview / 8s Full)**:
+  - `0.0–1.8s`: Saucer drifts quietly across the pearlescent dunes; camera tilts gently upward.
+  - `1.8–3.0s`: Translucent cyan-pearl tractor beam illuminates from beneath the saucer.
+  - `3.0–4.6s`: Faceted crystal tree sprouts and unfolds inside the beam.
+  - `3.2–6.0s`: Word-by-word serif captions reveal the gentle sci-fi twist.
 
-## 8. How to build in code
-- Three.js. Mother-of-pearl (iridescence): MeshPhysicalMaterial with `iridescence: 1`, `iridescenceIOR: 1.3`, `iridescenceThicknessRange: [100, 800]`, roughness 0.3; or a custom shader: color = cosine palette `a + b·cos(2π(c·t + d))` with t = dot(normal, viewDir)·1.5 + noise(pos)·0.5, giving a pink-blue-yellow band that shifts with the view angle.
-- Dunes: a 200×200-segment PlaneGeometry, displace y with low-frequency fbm noise; ripples by adding sin(x·k + noise) to the color.
-- Crystals: a 6-sided CylinderGeometry, radiusTop 0, height 3–8 times the diameter, random seeded rotation; mother-of-pearl material + transmission 0.3.
-- Flying saucer: a LatheGeometry with a flat profile + a rim torus; the light dots = 24 small emissive spheres around the rim, lighting up in turn by t.
-- Light beam: an open-bottomed ConeGeometry, ShaderMaterial alpha = (1−uv.y)·0.6, additive blending.
-- Tree: procedurally generated L-system style in 3 levels: trunk → 3–4 branches → each branch 3 leaf clusters; leaf = a stretched OctahedronGeometry. Growth: scale each segment by progress, lagging more at each level.
-- Sky: a large inward-facing sphere, gradient shader + clouds = fbm noise stretched along x. Dreamy haze: cheap bloom: render the glowing objects (saucer, beam, orbs, tree) into a ¼-frame target then overlay additively at intensity ~0.8; for an even wider glow add a ⅛ target (AUTHORING §10.2).
-- Captions are DOM; each word is a span, color shifting yellow → white when the next word appears.
-
-## 9. Sound (suggested)
-A dreamy ambient pad, small sparkling bells. Narration in a slow warm low voice like a bedtime story, reading exactly at the pace of each caption word. A soft "hum" when the saucer turns to face front (2.5s), a crystal ring that swells as the tree grows (3.5–5.5s).
-
-## 10. When content runs longer than 8 seconds
-Each sentence of the story is a 2–2.5s beat; the sentences progress from a wide scene → close on the arriving object → the thing born. Keep the sky, channel label and caption style throughout. New scenes link by continuous camera movement (tilt, pull back, sweep), no cuts. The twist sentence always sits in the last scene, giving that scene 1.5× the length.
-
-## 11. Don't
-- Don't use strongly saturated colors or pure black: everything is pastel, glowing, hazy.
-- Don't show a whole sentence at once, and don't show 2 sentences at the same time.
-- Don't use a sans font for captions: it must be an elegant serif.
-- Don't use fast movement, shaking, or scene cuts.
-- Don't use a flat single-color material for the ground/crystals: it must have color-shifting mother-of-pearl sheen.
-
-## 12. Self-check
-- Does the 0s frame have the mother-of-pearl desert + pastel crystals + a flying object?
-- Does the ground/crystal surface shift pink-blue-yellow with the angle?
-- Are the captions serif, newest word cream-yellow, at most 2 lines?
-- At 2.5s has the camera tilted up to the sky and the flying object turned to face front?
-- At 5s are there the light beam and the object growing?
-- Does the end frame keep only the twist sentence, all text white?
-- Are there a bloom/haze layer and a dark vignette at the bottom?
-
-## Xem trước mẫu Comp 16:9
-
-Mẫu **069 · Gió qua cồn cát** dài 6 giây. Cồn cát có mặt nghiêng 3D óng màu. Đĩa sáng trôi phía trên và để lại tia, ba cụm phụ đề hiện theo chuyến bay.
-
-[HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Shader GLSL tạo một lớp hoặc vật liệu có thể thấy trong cảnh. Khung ảnh đại diện lấy tại 4,5 giây.
+## 5. Customizable Slots & Invariants
+- **Slots**:
+  - `cau_chuyen`: 1–2 sentence micro-fiction with a gentle twist (`<= 16` words total).
+  - `vat_the_moc`: Luminous object sprouting in the beam (crystal tree, flower, monolith).
+- **Invariants**: Iridescent mother-of-pearl dune shading, glowing tractor beam, and word-by-word literary serif captions.

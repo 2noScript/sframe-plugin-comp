@@ -1,38 +1,96 @@
-.comp-template-scene {
+.comp-scene {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: block;
   overflow: hidden;
+  background: #050505;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
 }
 
-.template-painted-layer,
-.template-shader-layer {
+.comp-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.comp-hud {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
   pointer-events: none;
 }
 
-.template-caption {
+.hud-top,
+.hud-bot {
   position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
-  pointer-events: none;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: #8a8a8a;
 }
 
-.template-caption-note {
-  padding: .25em .6em;
-  border-left: .18em solid #d3a381;
-  background: rgb(66 47 64 / 77%);
+.hud-top { top: 4.5%; }
+.hud-bot { bottom: 4.5%; }
+
+.gold { color: #f4c542; }
+
+.hero-title {
+  position: absolute;
+  left: 50%;
+  top: 9%;
+  transform: translateX(-50%);
+  font-family: "Lora", Georgia, serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #fffdf2;
+  white-space: nowrap;
+}
+
+.hero-title em {
+  color: #ff2e7a;
+  font-style: italic;
+}
+
+.slider-row {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 11%;
+}
+
+.slider-track {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: #2a2a2a;
+}
+
+.slider-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: #f4c542;
+}
+
+.slider-knob {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 18px;
+  height: 24px;
+  border-radius: 5px;
+  background: #ffffff;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.75);
+}
+
+.slider-labels {
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  color: #8a8a8a;
 }

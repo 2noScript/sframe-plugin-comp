@@ -108,6 +108,33 @@ Each idea is a "full lid": slap 4–6 supporting stickers then 1 big headline ca
 - Does the card have a peeled bottom-right corner?
 - Does the 7.5s frame have the CTA sticker and channel name, with the other stickers still breathing?
 
+## 13. AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: Tactile die-cut sticker-bombed dark gray laptop lid resting on a warm brown wooden desk, culminating in a peeled-corner cream breaking-news headline card.
+- **Sticker & Card Treatment**: Saturated flat color blocks ALWAYS framed by a thick `6–12px` white die-cut border and short drop shadow (`0 7px 7px rgba(0,0,0,0.38)`); headline card in `#FFF6DC` with a peeled bottom-right corner and tilted `-3°` red `BREAKING` tag.
+- **Lighting & Mood**: Punchy editorial slap-stick energy; subtle diagonal sheen (`alpha 0.07`) across the matte-metallic `#3F4248` laptop lid.
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Desk & Laptop Lid | `#8A5F3E`, `#5E3F28`, `#3F4248`, `#2B2D31` | Vertical wood desk and rounded laptop lid |
+| Die-Cut Stickers | `#FFD21F`, `#2F7BFF`, `#FF4F9A`, `#8B5CF6`, `#16C6D6` | Saturated sticker cluster with `#FFFFFF` borders |
+| Breaking Headline | `#FFF6DC`, `#E8262B`, `#141414` | Cream paper card, red tag & accent, Anton headline |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Wood-grain desk surface, (2) Matte gray laptop lid with drop shadow & inner rim, (3) Staggered die-cut sticker cluster, (4) Slap-in cream headline card + speed streaks + tilted red `BREAKING` tag.
+- **9:16 Framing**: Desk edges `0–6%` and `93–100%`, laptop lid `6–93%`, top sticker row `8–22%`, headline card `24–63%`, bottom sticker cluster `66–90%` (5% margin).
+- **16:9 Framing (960×540)**: Centered laptop lid `(76, 36, 808×468)`, 5 stickers arranged around the perimeter, tilted headline card centered at `(50%, 50%)`.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Each sticker's slap-down scale and speed streaks derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Easing**: `easeOutBack` (`c = 1.70158`) with `scale 1.55 → 1.0` for snappy sticker slaps and headline impact.
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: `tieu_de`, `phu_de`, `nhan_do`, sticker badges, `kenh`, `cta`.
+- **Invariants**: Brown wooden desk + gray laptop lid, thick white die-cut sticker borders, tilted cream breaking-news headline card with red tag.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **136 · Bản tin dán sticker** dài 6 giây. Icon nhảy vào tờ tin từng nhịp và chừa chỗ giữa nhãn đậm với dải chữ cuối.

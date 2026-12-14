@@ -9,109 +9,46 @@ duration_s: 8
 narration: false
 ---
 
-[Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
+# 067 · Bouncy Wobbling Translucent 3D Jelly
 
-## 1. One line
-A 3D gummy-candy world ad on a purple-pink background: translucent square jelly blocks, multicolor gummy bears bouncing around, then a sugar-coated peach gummy ring rolls in and bounces to a stop in the middle of the frame, a glossy floor mirroring everything; ending on the brand name in round letters hopping letter by letter and a pill-shaped slogan label. Viewers stop because the candy looks clear, soft and wobbles like real jelly.
+## 1. Visual Style & Art Direction
+- **Aesthetic**: Hyper-glossy 3D translucent gummy-candy world — soft subsurface/Fresnel-lit gelatin cubes, plump gummy bears, and a sugar-dusted peach gummy ring on a mirror-like lavender-pink studio floor.
+- **Lighting & Mood**: Bright studio key light (`#FFF0DD`) + cool rim fill (`#D9F0FF`) + warm bounce (`#FFD0E8`), casting soft `PCFSoftShadowMap` shadows and crisp specular highlights (`roughness 0.12`). Playful, juicy, tactile.
+- **Typography**: Bouncy rounded display sans (`Nunito`, `SF Pro Rounded`, `system-ui` `900`) in cream `#FFF6FA` with magenta drop shadow + pill-shaped slogan badge.
 
-## 2. Fits which content
-- Candy shops, snacks, jelly, colorful sweets.
-- Products with periodic "new items" (new flavors, new styles, weekly drops).
-- Fun brands aimed at kids and Gen Z.
-- Not a fit: serious, premium dark-toned products.
-- Not a fit: content that needs long explanations or a lot of text.
-
-## 3. Content slots
-Examples only show the slot format; do not copy the examples into the video.
-
-| Slot | Required | Limit | Example (neutral) |
-|---|---|---|---|
-| nhan_goc | yes | ≤ 14 chars uppercase + a colored round dot | <BRAND NAME> |
-| vat_phu | yes | 2–3 kinds of small candy, 4–5 colors | gummy bears, square jelly blocks |
-| vat_hero | yes | 1 large, easily recognizable candy | sugar-coated peach ring |
-| ten_thuong_hieu | yes | ≤ 14 chars, lowercase with a capital first letter | <Brand name> |
-| khau_hieu | yes | ≤ 24 chars, lowercase, with a green round dot | new flavor weekly |
-
-## 4. Visual style
-- Background: lavender purple `#B488E0` (top) → bright pink-purple `#E8A8EC` (behind the hero object, a glow) → deeper purple `#9A6AD0` at the floor; no clear horizon line, floor and wall are seamless (cyclorama) with a soft haze.
-- Floor: a glossy surface like a frosted mirror, reflecting every object flipped with blur increasing in the distance (opacity ~0.5, light blur).
-- Gummy candy (shared material): translucent with subsurface scattering, a brighter rim, a deep-colored core, small sharp white highlights, a slightly glowing edge.
-- Candy palette: lime green `#B8F040`, purple `#7A4AE0`, red-pink `#F0305A`, orange `#F08A40`, deep pink `#F04A8A`.
-- Jelly blocks: large rounded-corner cubes, a pale clear shell, a dark blurry colored core (like jelly nested in jelly).
-- Gummy bears: standard bear shape (round head, round ears, chubby arms and legs), translucent.
-- Hero ring: a thick donut in peach-orange `#F27A5A` → `#F0A070`, covered in tiny raised white-cream sugar crystals.
-- Light particles: a few small white specks drifting.
-- Depth: light DOF, distant objects blurrier.
-- Corner label: a rounded white `#FFFFFF` pill, a glossy 3D pink round dot, uppercase dark purple `#3A1A4A` text in bold rounded sans (`'Nunito'` 900), lightly letter-spaced.
-- Brand name: chubby rounded type (`'Baloo 2'` 800) in plum `#8A0A3A`, a thin white outline + a soft purple shadow.
-- Slogan label: a white pill, a glossy lime round dot, bold dark purple text.
-
-## 5. Layout
-| Zone (from top) | Span | Content |
+## 2. Color Palette
+| Role | Hex | Usage |
 |---|---|---|
-| 8–10% | corner label | 5–34% horizontally (disappears when the brand name appears) |
-| 10–16% (end) | brand name | centered, ~82% wide |
-| 20–30% | small flying candy | bears, blocks on the upper two sides |
-| 30–63% | row of candy on the floor | left block (0–25% horizontally), hero ring in the middle (20–80% horizontally), pink block on the right (80–100%), a bear standing on a block |
-| 62% | floor surface | contact line |
-| 62–92% | reflection | the flipped reflection of the row of candy |
-| 85–89% (end) | slogan label | pill ~80% wide, centered |
-Left/right margin 5%.
+| Studio Backdrop | `#A56FA7` | Soft lavender-orchid background & fog |
+| Glossy Floor | `#C288BD` | Reflective candy studio surface |
+| Peach Jelly | `#FF8C78` | Hero sugar-coated gummy ring |
+| Berry Jelly | `#E05288` | Translucent gummy bears & cubes |
+| Citrus Jelly | `#FFD24C` | Accent gummy bear & cubes |
+| Mint Jelly | `#6EE6B8` | Supporting translucent jelly block |
+| Specular Rim | `#FFFFFF` | Fresnel highlights & sugar crystals |
+| Brand & Pill | `#FFF6FA` | Hopping title & slogan pill |
 
-## 6. Timeline
-| Second | What happens | Motion |
-|---|---|---|
-| 0.0–0.5 | Hook: a green jelly block on the left and a purple block on the right on the glossy floor; a red bear jumps onto the green block, a green bear jumps onto the purple block; small candies fall from above | bears bounce on a parabola; camera slides left very slowly |
-| 0.5–1.5 | The bears land on the blocks, the blocks sink and wobble like jelly; small candies keep falling | squash on landing, vibration damping out in 0.4s |
-| 1.5–2.0 | The peach candy ring rolls in from the left, standing in front of the green block | rolling + spinning on its axis, ease-out |
-| 2.0–3.0 | The ring rolls to the middle, rocking back and forth like a coin about to fall, then stands upright; the background behind it brightens to pink | damped rocking, 1s |
-| 3.0–3.5 | The camera pulls back: revealing the pink block on the right, the red bear, the purple bear; small candies float on the two upper sides | dolly back + slight lift, ease-in-out 0.6s |
-| 3.5–5.5 | Hold the formation: the lime-green bear bounces in front of the pink block, small candies drift and sway, the ring jiggles lightly | bounce ~0.6s cycle |
-| 5.5–6.0 | The corner label hides; the brand name appears letter by letter, each letter dropping and bouncing at different heights | each letter 40ms apart, drop + bounce overshoot 20% |
-| 6.0–6.5 | The letters settle into 1 row; the slogan pill bounces up from the bottom | scale 0.7→1.08→1, 300ms |
-| 6.5–8.0 | End frame: all candies bob lightly, small candies drift, the floor reflects | continuous jiggle with 2% amplitude |
+## 3. Layer & Composition Rules
+- **Layer Stack (back to front)**:
+  1. **Studio Backdrop & Horizon Fog**: Smooth `#A56FA7` studio cyclorama with soft distance fog.
+  2. **Reflective Glossy Floor**: Mirror-tinted studio floor catching soft shadows and candy bounce light.
+  3. **3D Translucent Jelly Ensemble**: Background rounded jelly cubes, bouncing multicolor gummy bears, and hero sugar-dusted peach gummy ring rolling/bouncing to center.
+  4. **DOM Bouncy Brand & Slogan Pill**: Bottom/top-left rounded brand letters hopping in sequence + clean pill-shaped slogan tag.
+- **Framing**:
+  - **9:16 (1080×1920)**: Camera at `(0, 2.2, 6.2)` looking at `(0, 0.7, 0)`; hero gummy ring lands at center (`50%` X, `55%` Y); hopping title at `18%` Y, slogan pill at `82%` Y.
+  - **16:9 (960×540)**: Wide studio stage (`fov 36`); hero peach ring centered at `x=50%, y=52%`, flanked by bouncing gummy bears (`x=28%, 72%`) and translucent jelly cubes; title & pill anchored cleanly at top-left (`7%, 9%`).
 
-## 7. Motion rules
-- Jelly wobble is rule number 1: every object on touching, landing, stopping squashes & stretches and then wobbles with damping like jelly (damped spring, 3–4 oscillations).
-- No object stands completely still: at rest it still bobs and breathes ±2% scale.
-- Small candies are always drifting/falling/spinning in the background.
-- Camera: slow sideways slide at the start, 1 dolly back at ~3s, then still.
-- No cuts. The text also bounces like candy.
+## 4. Motion & Timing Grammar
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. All squash-and-stretch (`scaleY = 1 + amp * sin(w * t)`, `scaleXZ = 1 / sqrt(scaleY)`), parabolic bounces, and camera orbit are pure functions of `seconds = timeTicks / ticksPerSecond`.
+- **Beat Pacing (6s Preview / 8s Full)**:
+  - `0.0–1.5s`: Translucent jelly cubes & gummy bears bounce in place with juicy volume-preserving squash-and-stretch.
+  - `1.5–3.2s`: Hero sugar-coated peach gummy ring rolls in from the left, hops in a decaying bounce arc, and lands center stage with damped jelly wobble (`exp(-d * t) * sin(w * t)`).
+  - `3.2–4.5s`: Camera glides smoothly inward (`z: 6.4 → 5.1`) while gummy bears bounce around the hero ring.
+  - `4.5–6.0s`: Brand letters hop sequentially (`stagger 0.08s`) and the pill slogan locks in cleanly.
 
-## 8. How to build in code
-- Three.js. Candy material: `MeshPhysicalMaterial` with `transmission: 0.9`, `thickness: 1.5`, `roughness: 0.15`, `ior: 1.4`, `attenuationColor` = the candy color, `attenuationDistance: 0.3` (dark core, pale edge), `clearcoat: 1`, light `sheen`. Nested jelly block: 2 meshes, a pale clear block wrapping a smaller deep-core rounded block.
-- Shapes: rounded-corner block = `ExtrudeGeometry` from a rounded-square `Shape` (`bevelEnabled:true`, `bevelSize` ~0.2) (AUTHORING §10.9); bear = a `Group` of overlapping `SphereGeometry`/`CapsuleGeometry` (Three.js core), no need to merge; ring = `TorusGeometry` (thick tube ~0.4 of the radius).
-- Sugar crystals on the ring: an `InstancedMesh` of 2,000–4,000 small rounded boxes/white-cream spheres, scattered over the upper half of the torus surface by a parametric formula (angles u, v taken from `VideoScene.rng` with a fixed seed → the torus position + normal), oriented along the normal. 2,000 crystals is enough.
-- Wobble: a vertex shader displacing vertices by `offset = normal * A * exp(−k·(t−t0)) * sin(ω·(t−t0) + dot(pos, dir)·3)`; squash on contact: scale Y `1 − s`, XZ `1 + s/2`, `s` following a damped spring.
-- Mirror floor by axis flip: duplicate the candy group with `scale.y = -1` placed below the floor surface (material `side: DoubleSide`), the floor is a semi-transparent purple plane at opacity ~0.55 + a gradient haze plane fading with distance (AUTHORING §10.4).
-- Cyclorama background: a large curved surface with a gradient shader purple → bright pink around the hero object; add purple `Fog`.
-- Lighting: env map = `PMREMGenerator.fromScene` of a self-built box room (purple interior + 2 white softbox panels), built once in setup (AUTHORING §10.9) + 1 pink-white rim light behind so the candy has bright edges. Light bloom: render highlights into a quarter-frame target and then add the brightness (AUTHORING §10.2); fake DOF: distant flying small candies use a pre-blurred texture/material, or the far layer renders at half resolution (AUTHORING §10.3).
-- Performance: `transmission` costs an extra render pass; if 1 frame takes > 1s, replace it with a `transparent:true, opacity 0.85` material + a Fresnel edge in a `ShaderMaterial` (remember `#include <colorspace_fragment>`, AUTHORING §10.1).
-- Brand-name text: DOM, each character a `span` with translateY following a damped spring at offset phases; `-webkit-text-stroke: 6px #fff; paint-order: stroke fill` (the outline shows ~3px) + purple `text-shadow`.
-
-## 9. Sound (suggested)
-Light fun pop music, bouncy "boing" bass. Every candy landing: a soft wet "boing/squish"; the candy ring rolling: a damping rattle at 2.0–3.0s; the brand name: a chain of "pops" rising in pitch with each letter at 5.5s; a "ting" when the slogan pill appears. No narration.
-
-## 10. When content runs longer than 8 seconds
-Keep the purple-pink background, mirror floor and corner label. Each "new flavor" is a 2–3s scene: a new hero object rolls/falls into the middle and wobbles to a stop (peach ring → giant strawberry bear → sour gummy stick), with a small pill naming the flavor. Transition by the camera sliding sideways along the row of candy on the floor. The bouncing brand name and the slogan pill appear only at the end.
-
-## 11. Don't
-- Don't make the candy opaque like plastic; it must be clear, with a colored core and bright edges.
-- Don't let objects stop stiffly; every touch must wobble.
-- Don't drop the reflective floor; it is half of the composition.
-- Don't use a dark background or a multicolor background; only purple → pink.
-- Don't use thin fonts or serif.
-
-## 12. Self-check
-- Does the 0.0s frame have jelly blocks, gummy bears, falling candy, a reflective floor and the corner label?
-- Is the candy translucent with a deep core, bright edges and small highlights?
-- Does every landing have a squash and a damped wobble?
-- Does the hero object roll in, rock, and then stand in the middle, covered in sugar crystals?
-- Does the brand name appear letter by letter bouncing at different heights, in plum with a white outline?
-- Does the end frame have the white slogan pill with a lime-green dot and candy still bobbing?
-
-## Xem trước mẫu Comp 16:9
-
-Mẫu **067 · Thạch nảy** dài 6 giây. Khối thạch và gấu nảy trong ánh hồng tím. Vòng đào lăn tới, ép xuống khi chạm sàn rồi trở lại hình tròn.
-
-[HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Shader GLSL tạo một lớp hoặc vật liệu có thể thấy trong cảnh. Khung ảnh đại diện lấy tại 4,5 giây.
+## 5. Customizable Slots & Invariants
+- **Slots**:
+  - `san_pham_chinh`: Hero 3D candy shape (peach ring, gummy bear, jelly cube).
+  - `ten_thuong_hieu`: Round hopping brand name (`<= 12` chars).
+  - `khau_hieu`: Short flavor/brand slogan inside the pill badge.
+- **Invariants**: Translucent Fresnel-glossy jelly shader, volume-preserving squash-and-stretch wobble, and soft candy studio lighting.

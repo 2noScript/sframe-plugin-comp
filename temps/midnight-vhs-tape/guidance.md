@@ -113,6 +113,33 @@ Keep the OSD, the continuously running clock, the VHS layer and the subtitle sty
 - Don't let the clock stand still or tick at the wrong second rhythm.
 
 ## 12. Self-check
+- Run `sframe fingerprint preview` and `sframe validate-comp preview --json`.
+- Verify infrared moss-gray shader, VHS scanlines/tracking glitch, attic light silhouette reveal, ticking camcorder clock, and blue Emergency Alert cut are deterministic from `timeTicks`.
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: Found-footage 1990s VHS analog horror — monochrome infrared moss-gray night footage interrupted by a single warm attic lamp glow and a jarring blue Emergency Alert broadcast cut.
+- **Lighting & Texture**: WebGL2 CRT scanlines, tape grain, horizontal tracking tear + snow bar, and soft radial `#F2E7A0` attic bloom.
+- **Typography**: `VT323` / monospace pixel HUD for camcorder timestamps (`PLAY ▶`, `TAPE 07`, `2:47:10 AM`); `Montserrat` 700–900 for boxed subtitles and alert commands.
+
+### Color Palette
+- Infrared night: `#5E6A5E` → `#3E4A40` (sky), `#2C342C` (ground), `#151A16` (silhouettes)
+- Sole warm light: `#F2E7A0` (attic glow), `#FFF8D8` (core)
+- Emergency Alert cut: `#0A2472` (broadcast blue), `#D92626` / `#991B1B` (alert header/ticker), `#FACC15` (`[KNOCKING]`)
+
+### Layer & Composition Rules
+- **Background**: WebGL2 infrared sky/field + scanlines/grain (`960×540` 16:9; `1080×1920` 9:16).
+- **Midground**: SVG farmhouse silhouette (`480, 320`) with pointed-arch attic window and hidden figure.
+- **Foreground**: Camcorder corner HUD, black-boxed white subtitles, `TRACKING` glitch banner, and full-screen blue Emergency Alert overlay (`>= 4.4s`).
+
+### Motion & Timing Grammar
+- **Digital zoom (`0.4s → 4.3s`)**: House scales `1.0 → 1.38` as the attic light snaps on (`1.6s`) and reveals the silhouette (`2.0s`).
+- **Glitch & cut (`3.7s → 4.4s`)**: Tracking tear + snow spikes (`3.7s–4.35s`), followed by a hard cut to the Emergency Alert screen (`4.4s`).
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `so_bang`, `gio_bat_dau`, `ngay`, `dia_diem` silhouette, `phu_de_1..3`, `canh_bao_*`, and `am_thanh_ket`.
+- **Invariants**: Keep monochrome infrared palette with warm lamp bloom as the only color before the cut, ticking camcorder timestamp, tracking glitch, and hard cut to blue Emergency Alert.
 - Does the 0.0s frame have the PLAY/TAPE OSD, the clock, the wide scene and the black-box subtitle?
 - Does every frame have grain noise, vignette and the bottom noise line?
 - At 2.5s does the house fill the frame, with the attic window lit yellow with a halo?

@@ -1,54 +1,24 @@
 import { mountCanvas } from "./graphics.js";
 
-// The SVG owns the illustration, layers and timing. All values are source seconds.
-const motions = {
-  move: ([start, end, x, y, dx, dy], t, ease) =>
-    `translate(${x + dx * ease(start, end, t)} ${y + dy * ease(start, end, t)})`,
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const smooth = (a, b, t) => {
+  const p = clamp01((t - a) / (b - a));
+  return p * p * (3 - 2 * p);
 };
 
-function ease(start, end, seconds) {
-  const p = Math.max(0, Math.min(1, (seconds - start) / (end - start)));
-  return p * p * (3 - 2 * p);
-}
-
-function mountIllustration(root, { ticksPerSecond }) {
-  const layers = Array.from(root.querySelectorAll("[data-motion]"), (element) => {
-    const [kind, ...args] = element.getAttribute("data-motion").split(" ");
-    return { element, kind, args: args.map(Number) };
-  });
-  const strokes = Array.from(root.querySelectorAll("[data-draw]"), (element) => {
-    const [start, end, length] = element.getAttribute("data-draw").split(" ").map(Number);
-    return { element, start, end, length };
-  });
+export function mount(root, { ticksPerSecond }) {
+  const paint = mountCanvas(root.querySelector(".ecg-canvas"));
 
   return {
     renderFrame({ timeTicks }) {
-      const seconds = timeTicks / ticksPerSecond;
-      for (const { element, kind, args } of layers) {
-        if (kind === "fade") {
-          element.setAttribute("opacity", String(ease(args[0], args[1], seconds)));
-        } else {
-          element.setAttribute("transform", motions[kind](args, seconds, ease));
-        }
-      }
-      for (const { element, start, end, length } of strokes) {
-        element.setAttribute("stroke-dashoffset", String(length * (1 - ease(start, end, seconds))));
-      }
-    },
-  };
-}
-
-export function mount(root, options) {
-  const illustration = mountIllustration(root, options);
-  const paint = mountCanvas(root.querySelector(".template-painted-layer"));
-  return {
-    renderFrame(frame) {
-      const seconds = frame.timeTicks / options.ticksPerSecond;
-      paint.render(seconds);
-      return illustration.renderFrame(frame);
+      const t = timeTicks / ticksPerSecond;
+      const traceP = smooth(0.2, 4.6, t);
+      const tearP = smooth(3.1, 3.6, t);
+      const stitchP = smooth(4.0, 5.2, t);
+      paint.render(t, { traceP, tearP, stitchP });
     },
     dispose() {
-      illustration.dispose?.();
+      paint.dispose();
     },
   };
 }

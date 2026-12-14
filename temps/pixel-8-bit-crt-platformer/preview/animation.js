@@ -1,52 +1,47 @@
-import { mountCanvas } from "./graphics.js";
+import { createPixelRenderer } from "./graphics.js";
 
-// The SVG owns the illustration, layers and timing. All values are source seconds.
-const motions = {
-  drop: ([start, end, x, y, dx, dy], t, ease) => {
-    const p = ease(start, end, t);
-    const bounce = Math.sin(Math.PI * p) * 12;
-    return `translate(${x + dx * p} ${y + dy * p - bounce})`;
-  },
-  drift: ([x, y, period, phase], t) =>
-    `translate(${x * Math.sin(t * Math.PI * 2 / period + phase)} ${y * Math.sin(t * Math.PI * 2 / period + phase)})`,
+const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+const smooth = (start, end, t) => {
+  const p = clamp((t - start) / (end - start));
+  return p * p * (3 - 2 * p);
 };
 
-function ease(start, end, seconds) {
-  const p = Math.max(0, Math.min(1, (seconds - start) / (end - start)));
-  return p * p * (3 - 2 * p);
-}
+export function mount(root, { ticksPerSecond }) {
+  const canvas = root.querySelector(".crt-canvas");
+  const renderer = createPixelRenderer(canvas);
+  const coinVal = root.querySelector(".coin-val");
+  const scoreVal = root.querySelector(".score-val");
+  const blink = root.querySelector(".crt-blink");
+  const rank = root.querySelector(".crt-rank");
+  const cta = root.querySelector(".crt-cta");
 
-function mountIllustration(root, { ticksPerSecond }) {
-  const layers = Array.from(root.querySelectorAll("[data-motion]"), (element) => {
-    const [kind, ...args] = element.getAttribute("data-motion").split(" ");
-    return { element, kind, args: args.map(Number) };
-  });
+  const coinTimes = [1.1, 1.8, 2.5, 3.2, 3.9];
 
   return {
     renderFrame({ timeTicks }) {
-      const seconds = timeTicks / ticksPerSecond;
-      for (const { element, kind, args } of layers) {
-        if (kind === "fade") {
-          element.setAttribute("opacity", String(ease(args[0], args[1], seconds)));
-        } else {
-          element.setAttribute("transform", motions[kind](args, seconds, ease));
-        }
-      }
-    },
-  };
-}
+      const s = timeTicks / ticksPerSecond;
+      renderer.render(s);
 
-export function mount(root, options) {
-  const illustration = mountIllustration(root, options);
-  const paint = mountCanvas(root.querySelector(".template-painted-layer"));
-  return {
-    renderFrame(frame) {
-      const seconds = frame.timeTicks / options.ticksPerSecond;
-      paint.render(seconds);
-      return illustration.renderFrame(frame);
+      // Coin & score counters
+      const coins = coinTimes.filter((t) => s >= t).length;
+      const bonus = s >= 3.65 ? 1200 : 0;
+      const score = coins * 800 + bonus;
+      coinVal.textContent = `×${String(coins).padStart(2, "0")}`;
+      scoreVal.textContent = String(score).padStart(5, "0");
+
+      // Blinking word 2 (yellow <-> blue every 0.5s)
+      blink.style.color = Math.floor(s * 2) % 2 === 0 ? "#ffe34d" : "#3fa9f5";
+
+      // Ranking board pops after "?" block bonk at 3.65s
+      const rankP = smooth(3.65, 4.05, s);
+      const rankScale = rankP * (1 + Math.sin(rankP * Math.PI) * 0.16);
+      rank.style.transform = `translateX(-50%) scale(${rankScale.toFixed(3)})`;
+
+      // Blinking PRESS START
+      cta.style.opacity = Math.floor(s * 2.5) % 2 === 0 ? "1" : "0.45";
     },
     dispose() {
-      illustration.dispose?.();
+      renderer.dispose();
     },
   };
 }

@@ -103,6 +103,36 @@ Each idea = a round: the scoreboard stays on top, fresh paper slides up, a new i
 - Is there a tilted red square stamp in the bottom-right corner?
 - Does the end frame have the CTA and channel name, with text complete and not overflowing the 6% margin?
 
+## 13. AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: High-contrast sports broadcast HUD colliding with expressive East Asian India ink (*mực tàu*) calligraphy on textured ivory rice paper.
+- **Ink & Paper Treatment**: Rice paper (`#F2ECE0`) with soft mottled patches, fine organic fibers, and faint red column rules (`rgba(200,35,30,0.08)`); India ink (`#0C0A09`) rendered with horizontal dry-brush gaps (`#3A3530`), pointed radial splatter streaks, and droplets.
+- **Lighting & Mood**: Crisp daylight editorial contrast — glossy broadcast scoreboard gradients (`#D52B25` red vs `#1F3F8F` blue) with a hard drop shadow, sharp frame shake on ink impact.
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Background / Paper | `#F2ECE0`, `#FFFDF6` | Ivory rice paper and scoreboard score cells |
+| India Ink | `#0C0A09`, `#3A3530` | Giant burst number, ink stream, dry-brush texture |
+| Broadcast Red (Side A) | `#D52B25`, `#A31712`, `#C8231E` | Side A gradient, LIVE tab, subtitle, red stamp |
+| Broadcast Blue (Side B) | `#1F3F8F`, `#132A63` | Side B gradient |
+| Typography | `#111111`, `#FFFFFF`, `#C8231E` | Anton display headline, Oswald bar labels, stamp |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Pre-baked rice paper canvas, (2) DOM broadcast scoreboard (`clock | Side A | score A | score B | Side B | LIVE`), (3) Falling ink drop + radial splatter streaks + dry-brushed giant ink digit, (4) Upward ink stream filling score A cell, (5) Tilted red square stamp (`-8°`) + end card.
+- **9:16 Framing**: Giant headline at `14–29%`, scoreboard at `30–38%`, giant ink number at `40–85%`, stamp bottom-right (`79–94%`) and CTA bottom-left (6% safe margin).
+- **16:9 Framing (960×540)**: Headline top-left (`6%`), scoreboard across `top: 24%`, giant ink number centered below at `(485, 365)`, stamp bottom-right (`-8°`).
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Derive all positions, impact shake, and ink stream dash offsets deterministically from `t = timeTicks / ticksPerSecond`.
+- **Easing**: `easeOutExpo` (`1 - 2^(-10t)`) for TV scoreboard slide-in, ink burst, and red stamp slam; quadratic gravity `p^2` for falling ink drop.
+- **Impact & Stream**: At `t = 2.6s`, apply damped sinusoidal camera/HUD shake (`Math.sin((t - 2.6) * 85) * 7`); at `t = 3.25s`, animate ink stream upward into Score A cell.
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: `tieu_de_1`, `tieu_de_2`, `dong_ho`, `ben_a` / `ben_b`, `so_a` / `so_b`, `nhan_live`, `con_dau`, `ket`.
+- **Invariants**: Rice paper texture, red-vs-blue TV scoreboard, giant dry-brushed India ink number bursting from a falling drop and flowing up to fill the score cell.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **124 · Mực điền bảng điểm** dài 6 giây. Giọt mực rơi và bắn vệt, tạo số lớn trên giấy gạo. Một đường mực nối lên ô điểm đỏ lam.

@@ -119,10 +119,10 @@ Keep the projection frame, the film effects, the house character and the fence s
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **052 · Nhảy qua phố** dài 6 giây. Tay và chân ống của nhân vật quẫy qua bề mặt sepia có hạt. Khung thu lại ở nhịp kết.
+Mẫu **052 · Hoạt hình rubber-hose phim cũ** dài 6 giây (`960×540`, 16:9). Trên bảng màu sepia 4 tông thập niên 1930 với hạt phim, vết xước dọc và vignette tối nặng ở nhịp 12fps, nhân vật ngôi nhà nhân hóa tay ống cao su đeo găng trắng nhún nhảy liên tục, bật dù đen che tia sét "ZAP!" trước khi vòng tròn iris-out khép lại lộ thẻ kết cổ điển.
 
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
 
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ bụi phim chụp và vết xước. DOM đặt nhãn hoặc tiêu đề cùng tỷ lệ với cảnh. [Mã lớp đồ họa](preview/graphics.js)
+- **Tỷ lệ 9:16 (1080×1920)**: Nhân vật nhà đứng trên lối đá có hàng rào hai bên, tia sét đánh từ góc trên, vòng iris-out khép vào tâm 50% 55% để lộ thẻ kết huy hiệu tròn.
+- **Tỷ lệ 16:9 (960×540)**: Mở rộng hàng rào trắng hai bên khung 960×540, giữ nhân vật trung tâm và lớp nhiễu phim Canvas 2D phủ toàn khung.
+- **Tính tất định (`timeTicks`)**: Lượng tử hóa 12fps `Math.floor((timeTicks / ticksPerSecond) * 12) / 12` cho nhịp nhún squash-and-stretch, bán kính `clip-path: circle()` và vết xước phim, có `dispose()`.

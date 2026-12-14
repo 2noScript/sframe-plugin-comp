@@ -116,8 +116,9 @@ Each step is a 2–3s macro scene: heat → pour → cast → quench → grind �
 - Does the end ring have sharp white-and-black reflections, a reflection below and gold particles around it?
 - Is the brand name a cream-gold serif, with a thin rule and a sans sub-line beneath?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **096 · Rót ánh kim** dài 6 giây. Dòng kim loại phát sáng chảy vào khuôn. Giọt nhỏ lóe quanh mép, sau đó ánh gương quét qua chiếc nhẫn vừa nổi lên.
-
-[HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Shader GLSL tạo một lớp hoặc vật liệu có thể thấy trong cảnh. Khung ảnh đại diện lấy tại 4,5 giây.
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Two-act `960x540` Three.js stage: Act 1 (`0–3.85s`) macro workshop (`#1A0A04` / `#5A2A12`) with copper ladle pouring custom-shader molten gold (`#FFF4C8` → `#FF7A18`) into a dark crucible with 24 sparks; warm radial flash (`3.65–4.15s`); Act 2 (`3.85–6.0s`) pitch-black `#080604` showcase with mirror-polished `MeshPhysicalMaterial` gold ring (`#E8B84A`) spinning above serif brand card `"AURELIA / rings cast just for you"`.
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`960x540`, `PCFSoftShadowMap`), molten shader material, and returns `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` computes `t = timeTicks / ticksPerSecond`, updates `shaderMat.uniforms.seconds`, switches between workshop and showcase at `t = 3.85s`, and drives deterministic sparks, flash veil, and end-card opacity.
+  - `dispose()` disposes all scene geometries, materials, and renderer. No `requestAnimationFrame` or unseeded randomness.

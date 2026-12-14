@@ -1,32 +1,72 @@
-.comp-template-scene {
+.comp-scene {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: block;
   overflow: hidden;
+  background: #06173a;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
 }
 
-.template-painted-layer,
-.template-shader-layer {
+.comp-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.comp-hud {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
   pointer-events: none;
 }
 
-.template-caption {
+.title-box {
   position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
-  pointer-events: none;
+  left: 50%;
+  top: 6.5%;
+  transform: translateX(-50%);
+  padding: 10px 26px 12px;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 25%, #173f7a, #0a2150 65%, #06173a);
+  border: 3px solid #d9ad4c;
+  box-shadow: 0 0 0 1.5px #6b4a10, 0 12px 28px rgba(3, 10, 30, 0.72);
+  text-align: center;
+  will-change: transform, opacity;
+}
+
+.title-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  color: #5fd3c6;
+  margin-bottom: 4px;
+}
+
+.title-main {
+  font-family: Georgia, "Playfair Display", serif;
+  font-size: 27px;
+  font-weight: 700;
+  color: #f8dc8a;
+  text-shadow: 0 2px 0 #7a5410;
+  line-height: 1.1;
+}
+
+.title-main em {
+  color: #ff9a6b;
+  font-style: italic;
+}
+
+.caption-pill {
+  position: absolute;
+  left: 50%;
+  bottom: 4.5%;
+  transform: translateX(-50%);
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: rgba(6, 23, 58, 0.88);
+  border: 1.5px solid #d9ad4c;
+  color: #fff7de;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  box-shadow: 0 6px 16px rgba(3, 10, 30, 0.65);
 }

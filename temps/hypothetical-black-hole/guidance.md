@@ -98,6 +98,35 @@ Keep the channel label, episode number, clock card and central object throughout
 - Don't let the value on the card jump; it must run continuously and change color as it falls.
 
 ## 12. Self-check
+- Run `sframe fingerprint preview` and `sframe validate-comp preview --json`.
+- Verify `renderFrame({ timeTicks })` is 100% deterministic (seeking forward/backward yields identical shader, astronaut, clock card, and karaoke word states) and `dispose()` frees the WebGL2 buffer and program.
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: High-contrast cinematic sci-fi space shader paired with crisp vector-sticker character art (`2.5px` `#3B2A26` outline) and dark glassmorphic HUD telemetry.
+- **Lighting & Texture**: Real-time WebGL2 gravitational lensing (`uv' = uv * (1 + k / (r^2 + eps))`), Doppler-beamed accretion disc (brighter left, deeper ember right), crisp white photon ring, soft orange radial bloom, and radial red-orange spaghettification glow behind the astronaut.
+- **Typography**: `Montserrat` 800 bold rounded sans for karaoke subtitles with dark drop-shadow; `JetBrains Mono` 700 `tabular-nums` for the `TIME ×1.00` dilation readout.
+
+### Color Palette
+- Deep space gradient: `#05060A` (edge) → `#1A1C2E` (center)
+- Accretion disc: `#FFF4DC` (photon ring / hot inner) → `#F5C46A` (gold) → `#E0893A` (orange) → `#8A3A1A` (outer rim)
+- Event horizon core: `#000000`
+- Astronaut & outlines: `#F3EDE4` (cream suit), `#3B2A26` (outline), `#F5A93B` (visor), `#FF6A4D` (red-orange dilation/stretch glow)
+- HUD & subtitles: `#0B0B0F` at 86% (card bg), `#C9823A` (1.5px border), `#FF3B30` (REC dot), `#FFFFFF` (read text), `rgba(255,255,255,0.28)` (unread ghost)
+
+### Layer & Composition Rules
+- **Background**: Full-bleed WebGL2 canvas (`960×540` 16:9 preview; `1080×1920` 9:16 Comp) with lensed starfield and spinning black hole centered at `(49%, 54%)`.
+- **Midground**: SVG vector layer (`viewBox="0 0 960 540"`) with faint diagonal speed streaks, safety tether, and multi-part astronaut (separately transformable torso and stretchable legs) drifting from upper-right toward the core.
+- **Foreground HUD**: Top bar (`WHAT IF?` + `EP. 08` pill), floating `YOU / TIME ×1.00` card tracking beside the astronaut, and bottom 2-line karaoke subtitle zone (`bottom: 7.5%`).
+
+### Motion & Timing Grammar
+- **Continuous accretion spin & camera push-in**: Disc rotates continuously via `seconds` uniform; camera zooms smoothly (`0.92 → 1.48`) using blended `easeIn` + `smoothstep`.
+- **Astronaut trajectory**: Smoothly drifts along a curve toward the event horizon (`scale 0.96 → 0.72`, `rotate -8° → -36°`) with sinusoidal micro-sway; legs stretch (`scaleY 1 → 2.45`) in the final third.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. All uniforms, transforms, numeric readouts, and word highlights are pure functions of `s = timeTicks / ticksPerSecond`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `nhan_kenh`, `so_tap`, `the_nhan`, `the_dai_luong` (label & numeric range), `nhan_vat` vector silhouette, and `loi_doc` karaoke beats.
+- **Invariants**: Never replace the spinning shader with a static image; keep the warm white-gold-orange-black palette; keep karaoke ghost-to-lit word progression and continuous monotonic card countdown.
 - Does the 0.0s frame have the bright black hole + the first subtitle word in orange?
 - Does the disc have thin light strands, brighter on the left than the right, with an arc over the core?
 - Do the subtitles have unread words as faint ghosts and exactly 1–2 orange words per sentence?

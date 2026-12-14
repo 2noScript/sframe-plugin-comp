@@ -59,6 +59,31 @@ Check for repeated blocking hidden by only changing team colors or captions. Pre
 
 Capture setup, contact and follow-through, then play neighboring shots together. Check the grip on two frames during a lift. Inspect the score and caption at the scoring event and at the cut. Check player direction, paper thickness, shadows and readability at preview scale.
 
+## AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: Layered 3D papercraft sports stadium with articulated paper-jointed athletes, tiered grandstands, fluttering pennants, and warm side lighting.
+- **Material & Joint Treatment**: Terracotta dirt (`#C86D51`), muted turf green (`#4F8C5A`), and cool printed stand details; separate articulated limbs (torso, hips, knees, boots, arms) with paper thickness and soft shadows.
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Pitch & Dirt | `#4F8C5A`, `#C86D51`, `#F4EFE2` | Muted turf green, terracotta dirt, chalk lines |
+| Stands & Flags | `#3B4D6B`, `#D9D2C5`, `#E85D4A` | Tiered stands, paper pennants, goal net |
+| Athletes & HUD | `#FFF7EA`, `#2B4C7E`, `#18203A` | Player kits, scoreboard overlay, ink shadows |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Paper pitch + terracotta track + goal net, (2) 5-tier stadium stands + paper flags, (3) Articulated 3D paper athlete + ball, (4) DOM scoreboard & action caption at frame edge.
+- **9:16 & 16:9 Framing**: Three-quarter side angle so the athlete's planted foot, kicking leg, ball trajectory, and goal net are simultaneously legible.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Limb rotations, ball arc, goal net ripple, and scoreboard flip derive deterministically from `timeTicks / ticksPerSecond`.
+- **Action Beats**: Anticipation wind-up → planted-foot contact (`2.5s`) → ball flight arc → goal net ripple & scoreboard update (`4.35s`).
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: Sport/venue, athlete team colors, decisive action beat, scoreboard values, commentary captions.
+- **Invariants**: Articulated paper limbs with anchored supporting foot during weight transfer, ball trajectory starting at exact contact pose, layered paper stadium depth.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **149 · Một cú sút giấy** dài 6 giây. Sân bóng gồm mặt sân, năm bậc khán đài, hàng cờ và lưới có độ dày. Cầu thủ xoay chân sút quanh hông và gối, giữ chân trụ ở vị trí cố định. Ở giây 2,5, bóng bắt đầu đi từ vị trí chạm và bay về góc xa. Tại giây 4,35, lưới nhún và bảng điểm chuyển sang 1 : 0.

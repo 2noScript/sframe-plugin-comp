@@ -103,6 +103,33 @@ Keep the notebook background, the title strip and the character in the lower zon
 - Don't add neon colors; stay with navy, orange-red, mustard yellow, jade, and powder pink.
 
 ## 12. Self-check
+- Run `sframe fingerprint preview` and `sframe validate-comp preview --json`.
+- Verify paper cutout shadows, washi-taped title strip, ringing clock, thought bubble, red formula stamp, and yellow tip card are deterministic from `timeTicks`.
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: Handmade cut-paper collage on lined cream notebook paper (`#F3ECDD`), with soft downward paper drop shadows (`rgba(60,40,20,0.25)`), translucent washi tape, and a distressed red formula stamp.
+- **Lighting & Texture**: Warm daylight paper tone; no harsh black outlines—depth comes from layered paper cutouts casting `4–6px` drop shadows.
+- **Typography**: `Playfair Display` 900 for the navy paper headline and red stamp; `Patrick Hand` cursive for handwritten insights; `Montserrat` 800 for UI badges.
+
+### Color Palette
+- Notebook paper: `#F3ECDD` (cream base), `#D8DCE3` (horizontal rules), `#E59A9A` (vertical margin), `#DFD6C3` (punch holes)
+- Cutouts & character: `#26315C` (navy strip/laptop), `#D9483B` (sweater & red stamp), `#1E2238` (hair), `#7A5A8A` (eye circles), `#D79B47` (desk), `#2E8B7A` / `#2E9B8A` (chair/clock)
+- Tape & tip card: `#E8A3C0` (pink tape), `#E3B94A` / `#E8B83A` (gold tape/kicker), `#F2C94C` (yellow TIP card)
+
+### Layer & Composition Rules
+- **Background**: Full-bleed lined notebook paper (`960×540` 16:9; `1080×1920` 9:16) with left margin and 3 binder punch holes.
+- **Midground**: Desk, tired character, ringing jade alarm clock, and thought bubble on left/center; rotated `-1.5°` navy title strip with washi tape at top-left.
+- **Foreground**: `-4°` red `LESS > NONE` stamp, handwritten arrow note, and yellow `TIP` card on right.
+
+### Motion & Timing Grammar
+- **Problem setup (`0.4s → 1.65s`)**: Alarm clock pops & shakes (`sin(s * 28) * 4°`), thought bubble bounces in (`1.2s`).
+- **Aha & action (`2.4s → 4.5s`)**: Red stamp slams (`scale 1.75 → 1.0`), handwritten note fades in (`3.1s`), and yellow `TIP` card slides up (`4.0s`).
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `tieu_de_nho`/`tieu_de_lon`, `nhan_vat` pose, `dao_cu_1`/`2`, `con_dau` formula, `chu_viet_tay`, and `meo` tip card.
+- **Invariants**: Keep lined notebook paper with left red margin + punch holes, soft paper-cutout drop shadows, washi-taped navy title strip, and red formula stamp.
 - Does the 0s frame have the taped title strip and the character popping up?
 - Does the background have rules, a red margin and punch holes?
 - Does every piece have paper grain, frayed edges and a soft drop shadow?

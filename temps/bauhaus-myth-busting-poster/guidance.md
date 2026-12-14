@@ -117,10 +117,10 @@ Keep the grid frame, the three strips and the rotating logo throughout. Each myt
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **042 · Kiểm tra giả định** dài 6 giây. Một đường chém hình học chia số lớn, để câu trả lời và dải xanh hiện ra trên bố cục Bauhaus.
+Mẫu **042 · Áp phích Bauhaus phá ngộ nhận** dài 6 giây (`960×540`, 16:9). Trên nền giấy kẻ ô ngà `#F5F1E6` chia dải bằng vạch đen dày, logo hình học góc phải xoay liên tục; con số sai khổng lồ in chồng lên hình tròn đỏ bị đường chém đen phá vỡ thành các mảnh tam giác bay tung tóe rồi lắp ghép thành ngôi nhà Bauhaus xanh-đỏ-vàng cùng thanh CTA đen mũi tên vàng.
 
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
 
-### Lớp đồ họa của preview
-
-DOM đặt nhãn hoặc tiêu đề cùng tỷ lệ với cảnh.
+- **Tỷ lệ 9:16 (1080×1920)**: Ba dải ngang chia bởi đường đen dày; dải giữa chứa số sai lớn ≥ 80% chiều rộng trước khi chém và ghép thành nhà Bauhaus, dải đáy chứa thanh CTA đen.
+- **Tỷ lệ 16:9 (960×540)**: Mở rộng lưới giấy kẻ ô toàn khung 960×540, đặt nhãn MYTH/FACT nghiêng bên trái, khối hình học trung tâm và thanh CTA ở dải đáy.
+- **Tính tất định (`timeTicks`)**: Góc xoay logo, thời điểm chém phá vỡ (1,8s), quỹ đạo mảnh vỡ và độ lắp ghép ngôi nhà tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.

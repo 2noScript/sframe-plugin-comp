@@ -110,6 +110,33 @@ Each "question → keyword" pair is a 5–7s scene on the same continuously drif
 - Is the text complete and not overflowing the balloon?
 - Does the 7.5s frame have the CTA balloon, the channel name, with the background spectrum still running?
 
+## 13. AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: Comic-book speech balloons colliding with a glowing purple-orange audio spectrogram and radiating keyword explosion.
+- **Balloon & Spectrum Treatment**: `8–10` undulating horizontal spectrum wave bands (`#7A2A6E → #FF9A2E → #B8A060`) over a `#12061F → #2A0B3D` backdrop; `#FFF6D8` speech balloons with `6px` `#12061F` comic ink outlines and internal syllable streaks.
+- **Lighting & Mood**: High-energy nocturnal broadcast; warm orange halo behind the giant skewed (`-8°`) Bangers keyword burst.
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Spectrogram Sky | `#12061F`, `#2A0B3D` | Deep purple backdrop and comic outlines |
+| Spectrum Bands | `#7A2A6E`, `#FF9A2E`, `#B8A060` | Undulating frequency bands & explosion rays |
+| Balloons & Keyword | `#FFF6D8`, `#FFD25A` | Cream speech balloons, keyword fill, frequency dot |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Purple spectrogram gradient + undulating frequency wave bands, (2) Vertical dashed timeline + left Hz axis, (3) Main & reaction speech balloons with spectral syllable streaks, (4) Radial explosion rays + giant skewed keyword, (5) DOM Hz axis, `312 Hz` pill, time pill.
+- **9:16 Framing**: Hz axis `0–10%` left, main balloon `15–31%`, keyword explosion `45–65%`, reaction balloons `72–84%`, time pill `94–98%`.
+- **16:9 Framing (960×540)**: Hz axis on left, main balloon centered at `(480, 128)`, reaction balloons at `(210, 415)` and `(750, 415)`, keyword explosion centered at `(480, 300)`.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Spectrogram wave phases, balloon pops, inward suction, and keyword burst derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Easing**: `easeOutBack` (`c = 1.70158`) for balloon pops and the `BOOM!` keyword burst at `t = 3.4s`.
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: `cau_chinh`, `tu_khoa`, `phan_ung` (reaction balloons), `tan_so`, `kenh`, `cta`.
+- **Invariants**: Purple-orange spectrogram wave bands with left Hz axis, cream comic speech balloons with `#12061F` ink outlines, balloons bursting into a giant skewed keyword.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **138 · Nghe tần số nào** dài 6 giây. Bong bóng thoại bật trên dải phổ có trục Hz, nở thành tia hướng tâm trước từ khóa lớn.

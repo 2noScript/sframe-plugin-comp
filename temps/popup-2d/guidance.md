@@ -206,6 +206,31 @@ Separate silhouettes that overlap more than intended. Seed texture and motion va
 
 Capture frame zero, the action peak and the two sides of every transition. Check separate layer motion, legible silhouettes, full canvas coverage and identical poses when seeking backward.
 
+## AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: Tactile 2D layered printed-paper illustration with deckled/cut edges, subtle paper grain, and soft drop shadows between depth planes.
+- **Paper & Shadow Treatment**: Multi-plane Canvas 2D cutouts (sky, 3 overlapping hills, foreground kites/props) with directional drop shadows separating each Z-plane.
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Sky & Atmosphere | `#CFE6F7`, `#F4EFE2` | Layered sky backdrop and cream clouds |
+| Paper Hills | `#7BA889`, `#58876A`, `#3E6950` | Three receding printed-paper hill planes |
+| Accent Props | `#E85D4A`, `#F4B942`, `#2C3A47` | Kites, strings, and crisp ink details |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Sky backdrop, (2) Far, mid, and near paper hills with drop shadows, (3) Independent animated paper cutouts (kites/characters), (4) Optional DOM title/caption overlay.
+- **9:16 & 16:9 Framing**: Horizon hills occupy lower `45%` of the frame; hero paper cutouts fly across upper-center `20–60%` safe zone.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Parallax offsets and independent cutout oscillations derive deterministically from `timeTicks / ticksPerSecond`.
+- **Parallax & Oscillation**: Foreground planes translate faster than distant hills; kites bob with smooth sinusoidal phase offsets.
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: Sky palette, hill silhouettes, hero cutout props, title/caption text.
+- **Invariants**: Distinct layered paper planes with visible drop-shadow separation and smooth parallax depth.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **146** dài 6 giây. Hai con diều chuyển động độc lập trên ba lớp đồi giấy và nền trời. Ảnh Library lấy từ frame 136 tại 30 fps.

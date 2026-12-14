@@ -125,6 +125,10 @@ Keep the candy world, the camera and the label-pill system. The middle step can 
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **055 · Qua máy kẹo bông** dài 6 giây. Quả lông xỉn màu lăn vào buồng sủi bọt. Quả lông trắng đi ra khi lớp ánh sáng đổi trên vỏ cỗ máy.
+Mẫu **055 · Thế giới kẹo 3D lông xù** dài 6 giây (`960×540`, 16:9). Trong thế giới pastel hồng tím `#f9d5e5`, nhân vật cầu lông 14 lớp shell-texturing shader lăn từ trạng thái lông nâu bết vào xe tải bạc hà đang rung lắc với từ cảm thán "SPLASH!", rồi bật ra với bộ lông trắng xù viền Fresnel óng ánh giữa bong bóng xà phòng ngũ sắc, thanh tiến độ 100% và nút CTA hồng bóng cứng.
 
-[HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Shader GLSL tạo một lớp hoặc vật liệu có thể thấy trong cảnh. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
+
+- **Tỷ lệ 9:16 (1080×1920)**: 3 nhãn viên thuốc ở mép trên, xe tải và nhân vật ở giữa khung, từ cảm thán nghiêng ở 25–35% và thanh tiến độ + nút CTA ở đáy.
+- **Tỷ lệ 16:9 (960×540)**: Mở rộng đồi kẹo pastel và quỹ đạo bong bóng xà phòng sang hai bên; 3 nhãn viên thuốc xếp ngang trên cùng.
+- **Tính tất định (`timeTicks`)**: Quỹ đạo nhân vật, giá trị `uClean` của 14 lớp shader lông, độ rung xe tải, bong bóng Fresnel `uTime` và thanh tiến độ tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.

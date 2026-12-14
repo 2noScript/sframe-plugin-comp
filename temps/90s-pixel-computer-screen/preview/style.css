@@ -1,38 +1,200 @@
-.comp-template-scene {
+.crt-stage {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: block;
   overflow: hidden;
+  background: #1b1426;
+  border: 14px solid #2b2730;
+  box-sizing: border-box;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-.template-painted-layer,
-.template-shader-layer {
+.pixel-bg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
-  pointer-events: none;
 }
 
-.template-caption {
+.desk-icons {
   position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
-  pointer-events: none;
+  top: 24px;
+  left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
-.template-caption-note {
-  padding: .25em .6em;
-  border-left: .18em solid #d3a381;
-  background: rgb(66 47 64 / 77%);
+.icon-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: #ffffff;
+  font-size: 11px;
+  text-shadow: 1px 1px 0 #000000;
+}
+
+.px-icon {
+  width: 32px;
+  height: 32px;
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0 #000000;
+}
+
+.px-icon.candle {
+  background: linear-gradient(180deg, #fde047 30%, #f97316 30%, #f8fafc 50%);
+}
+
+.px-icon.heart {
+  background: #ef4444;
+}
+
+.win95-box {
+  position: absolute;
+  background: #d4d0c8;
+  border-top: 3px solid #ffffff;
+  border-left: 3px solid #ffffff;
+  border-right: 3px solid #404040;
+  border-bottom: 3px solid #404040;
+  box-shadow: 6px 6px 0 #14101c;
+}
+
+.main-win {
+  left: 220px;
+  top: 110px;
+  width: 460px;
+}
+
+.warn-win {
+  left: 360px;
+  top: 230px;
+  width: 340px;
+  opacity: 0;
+}
+
+.end-win {
+  left: 230px;
+  top: 120px;
+  width: 470px;
+  opacity: 0;
+}
+
+.win-bar {
+  background: linear-gradient(90deg, #1e3a8a, #7c3aed);
+  color: #ffffff;
+  padding: 5px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.win-x {
+  background: #d4d0c8;
+  color: #000000;
+  padding: 0 5px;
+  border: 1px solid #000000;
+}
+
+.win-body {
+  padding: 16px;
+}
+
+.win-msg {
+  margin: 0 0 12px;
+  color: #141414;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.red-word {
+  color: #dc2626;
+}
+
+.px-prog {
+  height: 20px;
+  background: #ffffff;
+  border: 2px solid #404040;
+  padding: 2px;
+}
+
+.px-fill {
+  height: 100%;
+  width: 0%;
+  background: repeating-linear-gradient(90deg, #1d4ed8 0 14px, #d4d0c8 14px 18px);
+}
+
+.win-btns {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.px-btn {
+  padding: 4px 18px;
+  background: #d4d0c8;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+  color: #141414;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.end-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 16px;
+}
+
+.sale-tag {
+  padding: 3px 10px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.px-title {
+  margin: 0;
+  color: #ea580c;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-shadow: 2px 2px 0 #000000;
+}
+
+.px-cta {
+  padding: 8px 20px;
+  background: #f97316;
+  color: #ffffff;
+  border: 2px solid #000000;
+  box-shadow: 3px 3px 0 #000000;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.px-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.crt-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.09) 0 2px, transparent 2px 4px),
+    radial-gradient(circle at center, transparent 58%, rgba(0, 0, 0, 0.52) 100%);
 }

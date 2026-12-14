@@ -12,11 +12,25 @@
     }
   </script>
 </head>
-<template data-clip-kind="comp" data-clip-name="Vật phẩm mở khóa" data-clip-duration-ms="6000" data-clip-fingerprint="sha256:cc50e9baec9650e210549026882ccfa8650459783d0336a8dad96a3c8623c0b9">
+<template data-clip-kind="comp" data-clip-name="Vật phẩm mở khóa" data-clip-duration-ms="6000" data-clip-fingerprint="sha256:fe0c539f92c37e820b7a0b63938649e1c09854adf2936d64f148c946669bc38b">
   <link rel="stylesheet" href="./style.css">
-  <div class="three-stage">
-    <canvas width="800" height="450" data-stage aria-label="Vật phẩm mở khóa"></canvas>
-    <p class="scene-title"><span>Vật phẩm mở khóa</span><span data-beat>PS1 · điểm kỹ thuật</span></p>
+  <div class="ps1-stage">
+    <canvas width="960" height="540" data-stage aria-label="Vật phẩm mở khóa"></canvas>
+    <div class="ps1-hud">
+      <div class="hud-box score-box">
+        <span class="hud-label">SCORE</span>
+        <span class="hud-val" data-score>0000</span>
+      </div>
+      <div class="hud-box timer-box">
+        <span class="hud-label">TIME</span>
+        <span class="hud-val" data-clock>2:30</span>
+      </div>
+    </div>
+    <div class="trick-banner" data-trick>KICKFLIP!</div>
+    <div class="unlock-dialog" data-dialog>
+      <div class="unlock-title">NEW DECK UNLOCKED!</div>
+      <div class="unlock-sub">▶ ON SALE SATURDAY</div>
+    </div>
   </div>
   <script type="module" src="./animation.js"></script>
 </template>

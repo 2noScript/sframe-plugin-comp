@@ -9,113 +9,46 @@ duration_s: 8
 narration: false
 ---
 
-[Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
+# 087 · Hand-Painted Fileteado Sign
 
-## 1. One line
-A bakery ad in the form of a hand-painted fileteado-style sign hanging on a brick wall: a glossy black ground, curling gold vines growing out by themselves, a blue ribbon banner revealing lettering with a drop shadow, a sun, a bird, a laurel-wreath emblem with a pastry in the middle, and finally a paper scroll with the shop name; a streak of gloss sweeps diagonally across the face of the sign. Viewers stop because the ornate sign "paints itself" stroke by stroke.
+## 1. Visual Style & Art Direction
+- **Aesthetic**: Traditional Buenos Aires *Fileteado Porteño* hand-painted lacquer sign mounted on a warm terracotta brick wall — glossy obsidian black board (`#0E0F14`), symmetrical curling gold acanthus scrolls (`#F2C542`), sky-blue ribbon banners (`#38A3E8`) with 3D drop-shadowed lettering, and a diagonal specular gloss sweep.
+- **Lighting & Mood**: Rich enamel-paint luster with crisp highlight/shadow bevels on every scroll and ribbon, finishing with a sweeping diagonal glass reflection. Classic, artisanal, proud.
+- **Typography**: Ornate serif & bold block display (`Georgia`, `Impact`, serif) with crisp white face and deep drop shadows.
 
-## 2. Fits which content
-- Restaurants, bakeries, bars, long-established barbershops with a "classic, handcrafted" character.
-- Launching a signature item (a 1-word dish name as the large title).
-- Brands that want a luxurious old-fashioned sign/logo.
-- Not a fit: content with many sentences, numbers, lists.
-- Not a fit: minimalist or tech styles.
-
-## 3. Content slots
-Examples only show the slot format; do not copy the examples into the video.
-| Slot | Required | Limit | Example (neutral) |
-|---|---|---|---|
-| tieu_de_lon | yes | 1 word, ≤ 10 chars, UPPERCASE | PASTRIES |
-| hinh_san_pham | yes | 1 simple product shape that can be drawn with gradients | a golden-brown half-moon pastry |
-| ten_tiem | yes | ≤ 20 chars | <shop name> |
-| dong_nam | yes | "SINCE" + year, or ≤ 12 chars UPPERCASE | SINCE 1998 |
-| bieu_tuong_tren | no | 1 round symbol at the top center | a sharp-rayed gold sun with a red center |
-| con_vat | no | 1 small bird | a blue and white bird |
-
-## 4. Visual style
-- Wall: cream brick `#D8CFB4` laid in a staggered bond (bricks ~10% × 3% of the frame), mortar lines darker `#B8AE94`; 2 turquoise glazed-tile bands `#3A8AA8`/`#2E7090` (y 7–10% and y 89–92%). Light vignette.
-- Sign: a glossy black ground `#0C0C10` with a faint window reflection (4 very faint gray panes); an outer dark brown border `#3A2418` ~1.5% thick, a thin blue line inside; a soft shadow cast on the wall.
-- Fileteado palette: gold `#E0B040` → `#9A6A18` (gradient to make a rounded volume), red `#C8242E`, blue `#3A78C8` → white (leaves turning white at the tips), green `#2E9A48`, white `#F2F2F2`. Each leaf/petal is filled with a 2–3 step gradient from the deep color to white at the edge (the fileteado shaded-paint style).
-- Ornament: 4 symmetrical corners (mirrored left–right and top–bottom), each corner with a curved gold U/C bar ending in a spiral and a round gold knob; red pinwheel-petal flowers, white-and-blue star flowers, sharp acanthus leaves.
-- Title lettering: a small-serif Didone/Clarendon type (`'Playfair Display'` 900; Rye/Abril lack Vietnamese diacritics), gold gradient, red outline, a deep-red solid shadow offset 3–4px to the lower right, set on a blue ribbon banner `#2E6AAA` with a light gradient in the middle and folded ends at both sides.
-- Name scroll: cream `#F0E6C8` with a curved gradient, the shop name in black serif `#1A1A2A` (Playfair Display 700), the year line in red serif `#C8242E` letter-spaced 0.2em, `font-variant-numeric: lining-nums` so numerals are not old-style.
-- Gloss effects: white 4-point sparkle dots on the gold points; the gloss streak is a faint white band at ~30° diagonal.
-
-## 5. Layout
-| Zone (from top) | Span | Content |
+## 2. Color Palette
+| Role | Hex | Usage |
 |---|---|---|
-| 0–17% | wall | turquoise tile band at 7–10% |
-| 17–84% | sign (x 6–93%) | |
-| 19–38% | upper half of the sign | 2 scrolling-vine corners; middle: the sun (center x 48%, y 29%); bird at x 70%, y 33%; star flowers |
-| 38–46% | title ribbon | runs the full width of the sign, x 7–92% |
-| 47–78% | lower half of the sign | 2 scrolling-vine corners; middle: a round emblem + laurel wreath (center x 50%, y 63%, ~30% wide); 2 white spiral horns above the emblem |
-| 72–79% | name scroll | x 22–78% |
-| 84–100% | wall | turquoise tile band at 89–92% |
+| Brick Wall | `#7C3E2D` | Warm textured street backdrop |
+| Lacquer Board | `#0E0F14` | Glossy black sign ground |
+| Fileteado Gold | `#F2C542` | Symmetrical curling vines, sun & laurel |
+| Ribbon Sky | `#38A3E8` | Curved Argentine blue ribbon banner |
+| Pastry Ochre | `#E8922E` | Central laurel-framed croissant/pastry |
+| Scroll Cream | `#FAF0D7` | Lower parchment shop name scroll |
+| Gloss Sheen | `#FFFFFF` | Sweeping diagonal specular highlight |
 
-## 6. Timeline
-| Second | What happens | Motion |
-|---|---|---|
-| 0.0–0.5 | The black sign already has 4 corners of gold scrolling vines + leaves growing (gold strokes running along the vines, leaves bursting open); a diagonal gloss streak sweeps across | vines drawn along their strokes, leaves scale 0→1 |
-| 0.5–1.0 | The leaves and spiral flowers finish bursting open at the 4 corners, symmetrically at the same time | each leaf ease-out-back 200ms |
-| 1.0–1.5 | The blue ribbon grows from the middle outward to both sides (from a small piece at the center) | scale-x 0→1, 400ms |
-| 1.5–3.0 | The title lettering appears character by character left→right as if being painted, each character with a flash of light | ~150ms/char |
-| 3.0–3.5 | The sun bursts its rays at the top center; the bird flies in and perches; red flowers bloom further in the spirals | scale + slight rotation |
-| 3.5–4.0 | The round blue emblem expands from a small dot in the middle of the lower half, the laurel wreath growing around it | scale 0→1, 400ms |
-| 4.0–5.0 | Hold; sparkle points glittering on the gold vines | |
-| 5.0–5.5 | The emblem face turns into the pastry shape (the pastry rises from below the emblem's edge); the diagonal gloss streak sweeps a 2nd time | slide up 300ms |
-| 5.5–6.0 | 2 white spiral horns grow above the emblem | stroke draw 300ms |
-| 6.0–6.5 | Hold, glittering | |
-| 6.5–7.0 | The name scroll unrolls from the middle, the name and year text appearing | scale-x 0→1 300ms then text fade |
-| 7.0–8.0 | Hold the end frame; the gloss streak sweeps a 3rd time | |
-Hook 0–1s: gold scrolling vines growing by themselves + the gloss streak sweeping. Climax: 1.5–3s the title lettering painted on. End frame: the full sign + the name scroll.
+## 3. Layer & Composition Rules
+- **Layer Stack (back to front)**:
+  1. **Terracotta Brick Wall**: Textured brick facade framing the hanging sign.
+  2. **Glossy Black Signboard**: Centered rounded-corner enamel plaque with double gold pinstripe border.
+  3. **Self-Painting Scrolls & Laurel**: Symmetrical gold acanthus vines, rising sun, songbird, and laurel wreath framing a golden pastry.
+  4. **Sky-Blue Ribbon & Parchment Scroll**: Top curved ribbon (`"FRESH BAKED"`) + bottom cream scroll (`PANADERÍA SOL`).
+  5. **Diagonal Gloss Sweep**: Translucent white sheen gliding across the finished sign.
+- **Framing**:
+  - **9:16 (1080×1920)**: Signboard spans `84%` width, `68%` height; top ribbon at `24%` Y; laurel & pastry at `48%` Y; parchment scroll at `72%` Y.
+  - **16:9 (960×540)**: Centered landscape fileteado plaque (`x=14–86%, y=10–90%`) on brick wall; top blue ribbon, central laurel & pastry flanked by symmetrical gold scrolls, bottom parchment scroll.
 
-## 7. Motion rules
-- Everything "grows" as if being painted: a stroke runs and then a fill; no element simply fades in.
-- Symmetry: the 4 corners grow at the same time, at the same speed.
-- Every 0.3–0.5s there is a new element; each new element comes with 1 four-point sparkle flash (200ms).
-- The gloss streak sweeps diagonally from upper-left to lower-right roughly every 2.5s (0.2s, 5.0s, 7.3s).
-- The camera stays still, the sign does not shake; the wall does not change. No scene changes.
+## 4. Motion & Timing Grammar
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. Scroll stroke reveal, ribbon unfurl, laurel bloom, and diagonal gloss sweep derive strictly from `seconds = timeTicks / ticksPerSecond`.
+- **Beat Pacing (6s Preview / 8s Full)**:
+  - `0.0–1.8s`: Glossy black sign hangs on the brick wall as symmetrical gold acanthus vines curl outward stroke-by-stroke.
+  - `1.8–3.2s`: Sky-blue ribbon banner unfurls with drop-shadowed lettering; laurel wreath and golden pastry bloom at center.
+  - `3.2–4.4s`: Cream parchment scroll reveals the bakery name at the bottom.
+  - `4.4–5.8s`: Crisp diagonal gloss sheen sweeps smoothly across the lacquered sign.
 
-## 8. How to build in code
-- All SVG over a DOM background. Draw 1 decorative corner then multiply it by 4 with `transform: scale(-1,1)` / `scale(1,-1)` about the sign's center.
-- Gold scrolling vines: a 14px thick path; paint with 3 stacked stroke layers (brown `#7A5010` 14px, gold `#E0B040` 10px, pale gold `#FFE08A` 3px offset up 2px) to get a rounded metallic volume. Grow with `stroke-dashoffset`.
-- Fileteado leaves/petals: pointed leaf-shaped paths, fill `linearGradient` along the leaf axis: deep color → main color → white at the tip; thin 1px black outline. Grow by scaling from the leaf base with ease-out-back.
-- Red pinwheel flower: 5 petal paths spiraling around the center, red→white gradient; a gold circle center.
-- Ribbon: a rect with a vertical gradient (deep blue–light blue–deep blue), the 2 ends darker folded polygons.
-- Title lettering: `<text>` in two layers: the lower layer deep red offset (3,3) as the solid shadow, the upper layer filled with a gold gradient + a 1.5px red stroke. Reveal character by character with a horizontally running clip-rect.
-- Sun: 16–24 sharp gold-gradient polygon rays arranged in a ring + a red disc with a gold border.
-- Emblem: a blue circle with a `radialGradient` + thin ray lines; the laurel wreath = 2 rows of small green/gold/red leaves along a circular arc. Pastry: a half-moon path with a radial fill `#E0A040`→`#8A5018`, the pleated edge a serrated line.
-- Glossy black ground: a `#0C0C10` rect + 4 gray rects at opacity 0.04 (window reflection) + a very light diagonal gradient.
-- Gloss streak: a white rect rotated 30°, a `linearGradient` transparent–white 35%–transparent, shifting sideways across the sign over 600ms, clipped to the sign.
-- Brick wall: a `<pattern>` of 2 staggered brick rows, each brick slightly offset in color by a hash; the tile band is a separate pattern.
-
-## 9. Sound (suggested)
-Background music: bandoneon tango, medium tempo. A light brush stroke sound as the scrolling vines grow; a metallic "ting" on each sparkle; an accented instrument beat on each title letter; a shimmer as the gloss streak sweeps; a closing chord as the name scroll opens at 6.5s. No voiceover.
-
-## 10. When content runs longer than 8 seconds
-Keep the brick wall, the black sign frame and the 4 scrolling-vine corners throughout. Each scene swaps the title ribbon (a different dish name) and the picture in the emblem (a different product): the emblem flips 180° to change the picture, the ribbon text is wiped by the gloss streak and then new text is painted on. The shop name scroll appears only in the last scene, or stays fixed from scene 2 onward.
-
-## 11. Don't
-- Don't fill flat color: every leaf, letter and vine must have a gradient that makes volume.
-- Don't break the 4-corner symmetry.
-- Don't use a sans or thin font for the title; it must be a bold serif with a solid shadow.
-- Don't let the sign's ground be any color other than glossy black.
-- Don't drop the gloss streak and the sparkle dots: they are the "gloss paint" character of the template.
-
-## 12. Self-check
-- Does frame 0.0s already have the black sign on a cream brick wall with turquoise tile bands, with gold scrolling vines growing?
-- Are the 4 corners of ornament mirror-symmetrical?
-- Do the leaves turn white at the tips?
-- Is the title lettering gold gradient + red outline + solid shadow, sitting on a blue ribbon?
-- Does a white diagonal gloss streak sweep across the sign at least 2 times?
-- Does the end frame have the emblem with the product picture + the paper scroll with the shop name + the year in red?
-
-## Xem trước mẫu Comp 16:9
-
-Mẫu **087 · Cửa tiệm hoa văn** dài 6 giây. Dây lá vàng tự vẽ trên biển sẫm, rồi ruy băng chữ sơn và huy hiệu vào sau.
-
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
-
-### Lớp đồ họa của preview
-
-DOM hiển thị nhãn tên cảnh ở cạnh dưới.
+## 5. Customizable Slots & Invariants
+- **Slots**:
+  - `mon_chinh`: 1–2 word signature item on the blue ribbon (`FRESH BAKED` / `CROISSANT`).
+  - `ten_tiem`: Bakery/restaurant name on the bottom parchment scroll.
+  - `bieu_tuong`: Central laurel-framed illustration (pastry, coffee cup, steak).
+- **Invariants**: Glossy black sign on brick wall, symmetrical curling gold fileteado scrolls, sky-blue ribbon, and diagonal specular gloss sweep.

@@ -9,107 +9,43 @@ duration_s: 8
 narration: false
 ---
 
-[Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
+# 085 · Loom Weaving Fabric Stitch by Stitch
 
-## 1. One line
-A tailor shop ad told through strip-woven kente cloth: a wooden loom weaves weft rows with every stitch clearly visible, then patterned strips drop in and line up, joining into a large cloth, and it ends with a graduation stole draped over a mannequin wearing a mortarboard in front of a shelf of fabrics. Viewers stop because of the thread-by-thread detail and the "from thread to stole" scene in just a few seconds.
+## 1. Visual Style & Art Direction
+- **Aesthetic**: Tactile artisanal weaving & bespoke tailoring — visible warp-and-weft kente cloth woven row by row on a wooden loom, transitioning to a finished ceremonial stole draped on a mannequin in front of folded fabric shelves.
+- **Lighting & Mood**: Warm sunlit workshop lighting (`#FAF2E4` highlights) emphasizing rich textile geometry (`#E89B1E`, `#D93829`, `#2E7D32`, `#1E2430`). Proud, crafted, celebratory.
+- **Typography**: Clean bespoke-atelier serif (`Georgia`, `Times New Roman`, serif) in deep charcoal `#1E1B18` on a cream woven label.
 
-## 2. Fits which content
-- Tailor shops, traditional fashion, brocade fabric, handwoven textiles.
-- Seasonal products: graduation, weddings, New Year, festivals (stoles, ao dai, sashes).
-- A "from raw material to finished product" story with piece-joining steps.
-- Brands tied to heritage and ethnic culture.
-- Not a fit: content with no tangible product, digital services.
-- Not a fit: lots of text, figures, price lists.
-
-## 3. Content slots
-Examples only show the slot format; do not copy the examples into the video.
-| Slot | Required | Limit | Example (neutral) |
-|---|---|---|---|
-| ten_tiem | yes | 1–2 words, each line ≤ 10 chars, line break in the middle | <Name> / <Tailors> |
-| dong_phu | yes | ≤ 24 chars, lowercase | ready for the big day |
-| san_pham_cuoi | yes | 1 fabric item placed on the mannequin | a graduation stole with 2 panels |
-| phu_kien_dip | yes | 1 occasion symbol placed on the mannequin's head/neck | a black mortarboard with a gold tassel |
-| bang_mau_soi | yes | 4–5 thread colors set in section 4 | green, yellow, red, black, purple |
-| so_dai | no | 4 large strips (close-up) then 8 small strips | 4 → 8 → 11 |
-
-## 4. Visual style
-- Background: dark wood brown `#3A2A1E` in the middle → `#1A120C` at the edges (round vignette). Flat, gradient only.
-- Thread colors (saturated, warm): turmeric yellow `#D9B020`, green `#1E8A3A`, deep red `#B8202E`, black `#141010`, purple `#5A3A8A`, accent blue `#2A4AA0`. Each thread has a light/dark shade offset ±10% so you can see "each thread".
-- Fabric character: every color patch is built from tiny weave stitches: vertical rectangular stitches ~3×6px arranged in a grid, with a 1px dark gap between stitches; the warp thread columns clearly visible on the loom.
-- Kente strip patterns: blocks following one another along the strip: vertical stripes (2–3 colors), small checkerboard, a black square grid with red outlines, concentric diamonds (purple/blue/red), zigzag arrows. Each block is 6–15% of the strip's height, the block boundaries thin black lines.
-- Loom: light brown round wooden bars `#8A5A34` with a lengthwise highlight, 2 upright posts on both sides + 3–4 horizontal bars.
-- Last scene: a blurred wooden shelf (blur ~6px) with multicolored fabric bolts lying horizontally (blue, orange, silver-gray, purple, red, green, yellow); a cream mannequin body `#E8E2D0` casting a soft shadow, with a black stand pole; a black mortarboard `#1A1A1A` with a gold tassel `#E8B820`; the stole with gold fringe at the ends of the panels.
-- Type: bold white sans (`'Manrope'` 700–800) on a semi-transparent black box `#141414` at 85%, with a 6px thick gold left edge `#E8B820`; the sub line in pale gold `#F2D27A` `'Manrope'` 500.
-- Lighting: a soft bright area in the middle of the frame, no harsh shadows.
-
-## 5. Layout
-| Zone (from top) | Span | Content |
+## 2. Color Palette
+| Role | Hex | Usage |
 |---|---|---|
-| Loom scene (0–2.3s) | full frame | 2 wooden posts at x 12% and 87%; warp zone x 22–78%; the woven part sits below, the weaving edge (weft line) rising from y 52% up to y 30% |
-| Strip scene (2.5–3.7s) | y 7–92% | 4 strips ~27% of the frame wide evenly spaced (close-up), then 8 narrow strips ~6% (far), the strips staggered head-to-tail |
-| Cloth scene (3.5–4.0s) | x 0–100%, y 10–90% | 11 strips joined tightly into a cloth |
-| End scene (4.0–8.0s) | | 3-tier fabric shelf at y 17%, 33%, 50%; mortarboard y 18–25% (x 50%); mannequin y 25–70% (x 25–75%); 2-panel stole y 30–75% |
-| Text box (end) | x 6–58%, y 69–84% | 2 name lines + sub line, left-aligned |
+| Workshop Wall | `#EDE0CC` | Warm plaster & fabric shelf backdrop |
+| Loom Wood | `#6B4426` | Wooden loom frame & shuttle |
+| Warp Cream | `#F5EBD8` | Vertical loom threads |
+| Kente Gold | `#E89B1E` | Primary woven geometric bands |
+| Kente Crimson | `#D93829` | Accent weft stripes |
+| Kente Emerald | `#2E7D32` | Interlaced geometric blocks |
+| Kente Obsidian | `#1E2430` | High-contrast structural bars |
 
-## 6. Timeline
-| Second | What happens | Motion |
-|---|---|---|
-| 0.0–1.6 | Close-up of the loom: the yellow/green warp thread columns stretched from top to bottom; the woven part below. At each instant another weft row is woven at the edge, the weaving edge rising gradually; the beater bar (horizontal bar) strikes down in rhythm; the black–red grid block at the bottom grows | each row ~80ms; the beater bar oscillates up and down every ~0.4s |
-| 1.6–2.3 | The camera tilts down below the loom: 2 fringed stole panels are seen hanging below | vertical pan ease-in-out 500ms |
-| 2.3–2.6 | Cut to a brown background: 4 large kente strips drop in from above, set at staggered heights | each strip delayed 60ms, ease-out |
-| 2.6–3.2 | The camera pulls far back: more strips, becoming 8 narrow strips in a row, with brown gaps between | zoom out 400ms |
-| 3.2–3.8 | The strips squeeze together into one large continuous cloth | slide sideways, ease-out |
-| 3.8–4.2 | Cut to the tailor shop: a blurred fabric shelf, a plain white mannequin, a mortarboard on its head | straight cut |
-| 4.2–4.6 | The kente stole drops from above, draping over the mannequin's shoulders, the 2 panels hanging down, swinging then stopping | drop 300ms, swing damping 400ms |
-| 4.6–6.4 | Hold; the mortarboard tassel swings lightly | |
-| 6.4–6.8 | The text box slides in from the left, gold edge first, text after | slide 300ms ease-out |
-| 6.8–8.0 | Hold the end frame | |
-Hook 0–1s: a close-up of the threads being woven row by row. Climax: 3.2–4.6s the strips joining into a cloth and then into a stole. End frame: the mannequin + stole + text box.
+## 3. Layer & Composition Rules
+- **Layer Stack (back to front)**:
+  1. **Atelier Backdrop & Fabric Shelf**: Warm sunlit studio with stacked colorful fabric bolts on shelves.
+  2. **Wooden Loom & Progressive Weft (`0–2.6s`)**: Taut vertical warp threads with a wooden shuttle gliding left-right, filling in crisp kente weft rows stitch by stitch.
+  3. **Patterned Strips & Mannequin Stole (`2.6–4.8s`)**: Woven strips align and drape as a finished graduation stole over a mannequin with a mortarboard cap.
+  4. **DOM Tailor Label**: Lower-right/bottom cream atelier tag (`KENTE ATELIER · HANDWOVEN STOLES`).
+- **Framing**:
+  - **9:16 (1080×1920)**: Loom & mannequin centered at `45%` Y; fabric shelves behind; atelier tag at `80–90%` Y.
+  - **16:9 (960×540)**: Loom weaving on left-center (`0–2.6s`) transitioning smoothly to the draped mannequin & fabric shelves (`x=50%, y=48%`), with the atelier tag anchored cleanly at bottom-center (`y=84%`).
 
-## 7. Motion rules
-- Loom scene: there is always a new thread row; the motion is a steady, machine-like rhythm.
-- The three scenes are joined by straight cuts or camera moves, no slow fades.
-- Objects falling in (strips, stole) use ease-out with a slight overshoot and damped swing, no hard bounce.
-- The end scene is still; only the mortarboard tassel and the stole fringe swing very lightly.
-- A patterned strip never changes its pattern after appearing.
+## 4. Motion & Timing Grammar
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. Shuttle oscillation, weft row count, strip drop, and mannequin reveal derive strictly from `seconds = timeTicks / ticksPerSecond`.
+- **Beat Pacing (6s Preview / 8s Full)**:
+  - `0.0–2.4s`: Wooden shuttle passes back and forth, weaving kente geometric weft rows stitch by stitch.
+  - `2.4–3.6s`: Woven strips drop into alignment and cross-fade/reveal into the finished kente stole on a mortarboard-crowned mannequin.
+  - `3.6–6.0s`: Camera settles gently on the tailored atelier display as the bespoke label fades in.
 
-## 8. How to build in code
-- The woven fabric is canvas2d: define a strip as an array of "blocks" `{kieu, mau[], chieuCao}`; rasterize each block into a grid of weave stitches (3×6px cells), the stitch color following a pattern function (stripes: by column; checkerboard: (i+j)%2; grid: red if the row/column is divisible by n, otherwise black; diamond: |x−cx|+|y−cy| mod k picks the color).
-- Each stitch: fill the base color multiplied by (0.9 + 0.2·hash(i,j)), draw a 1px dark gap at the right and bottom; add a 1px lighter highlight on the top edge for a round-thread feel.
-- Progressive weaving: only draw rows with index ≤ progress; above the weaving edge draw only the warp threads (2px lines spaced 4px, colored by column) so the background shows through the gaps.
-- Loom: SVG rounded `rect` with a 3-stop horizontal `linearGradient` (dark–light–dark) faking a round pole.
-- Stole on the mannequin: draw the strip onto a canvas then use it as a texture for 2 panel-shaped SVG paths (pattern image), tilted ±8°; fringe = a row of 1px gold lines 10px long at the bottom.
-- Fabric shelf: a fabric bolt = a rounded rect with a vertical gradient + an elliptical bolt end with a spiral ring; draw the whole shelf once in setup onto its own canvas with `ctx.filter='blur(6px)'` (a static blurred version, no blur each frame — AUTHORING §10.3), brightness 70%.
-- Mannequin: a cream body path with a horizontal gradient bright in the middle, a `drop-shadow`. Mortarboard: a black perspective diamond + a cylinder block; the gold tassel is a curved path + a rectangle, rotating lightly along a sine.
-
-## 9. Sound (suggested)
-Background music: light highlife/afrobeat (clean electric guitar + percussion). Loom clacking in the weaving rhythm (one beater-bar sound every 0.4s); a fabric "thup" as each strip drops; a whoosh as the strips squeeze into a cloth; cloth rustling as the stole drapes over the mannequin; a closing note as the text box slides in. No voiceover.
-
-## 10. When content runs longer than 8 seconds
-Keep the thread palette, the weave-stitch texture and the brown background throughout. Each product is one cycle: weaving (close-up) → strips → the finished item on the mannequin. The "strips in a row" part can be repeated as a pattern catalog (one pattern per strip, with a small pattern name caption at its foot). Switch between products with a scene of a large cloth sliding sideways over the frame. The text box appears only in the last scene.
-
-## 11. Don't
-- Don't fill flat solid color patches: every fabric must show the weave-stitch grid.
-- Don't use pastel or neon colors; keep a warm yellow–green–red–black–purple.
-- Don't warp the strips in a soft 3D way in the strip scene; the strips always stay upright.
-- Don't put text in the loom scene or the strip scene.
-- Don't make the fabric-shelf background sharp so it competes with the stole.
-
-## 12. Self-check
-- Does frame 0.0s have the warp thread columns + the woven part + the loom's wooden bars?
-- Zoomed in on the fabric, can you see rectangular weave stitches and dark gaps between them?
-- At 2.5–3.5s, are there vertical kente strips with many pattern blocks (stripes, checkerboard, grid, diamonds)?
-- At about 3.7s, have the strips joined into a continuous cloth?
-- Does the end frame have the mannequin + mortarboard with a gold tassel + the 2-panel fringed stole + the blurred fabric shelf?
-- Does the text box have a gold left edge, a 2-line white name, and a pale gold sub line?
-
-## Xem trước mẫu Comp 16:9
-
-Mẫu **085 · Từng sợi qua khung** dài 6 giây. Thoi chạy ngang khung sợi và dải hoa văn điền dần. Các thanh gỗ viền rõ dải vải.
-
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
-
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ đường sợi bắt sáng mặt dệt. DOM đặt nhãn hoặc tiêu đề cùng tỷ lệ với cảnh. [Mã lớp đồ họa](preview/graphics.js)
+## 5. Customizable Slots & Invariants
+- **Slots**:
+  - `ten_tiem`: Tailor shop / textile brand name.
+  - `san_pham`: Finished garment (graduation stole, sash, scarf, ao dai).
+- **Invariants**: Visible stitch-by-stitch shuttle weaving, kente geometric palette, and raw-thread-to-finished-garment transformation.

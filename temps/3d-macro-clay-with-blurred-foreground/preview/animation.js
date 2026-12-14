@@ -1,134 +1,196 @@
 import * as THREE from "three";
 
-const clamp = (value) => THREE.MathUtils.clamp(value, 0, 1);
-const mix = THREE.MathUtils.lerp;
-const ease = (seconds, from, until) => {
-  const progress = clamp((seconds - from) / (until - from));
-  return progress * progress * (3 - 2 * progress);
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const smoothstep = (a, b, x) => {
+  const t = clamp01((x - a) / (b - a));
+  return t * t * (3 - 2 * t);
 };
-const random = (index) => {
-  const value = Math.sin(index * 218.47 + 19.53) * 15731.743;
-  return value - Math.floor(value);
-};
+
+function clay(color) {
+  return new THREE.MeshStandardMaterial({
+    color,
+    roughness: 0.78,
+    metalness: 0.02,
+  });
+}
 
 export function mount(root, { ticksPerSecond }) {
   const canvas = root.querySelector("[data-stage]");
-  if (!canvas) throw new Error("Missing Three.js Comp canvas");
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: false, preserveDrawingBuffer: true });
+  const words = Array.from(root.querySelectorAll(".clay-caption span"));
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: true,
+    preserveDrawingBuffer: true,
+  });
   renderer.setSize(canvas.width, canvas.height, false);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color("#675a70");
-  const camera = new THREE.PerspectiveCamera(36, canvas.width / canvas.height, .05, 160);
-  const key = new THREE.DirectionalLight("#fff0dd", 2.55);
-  key.position.set(-5, 9, 6);
-  scene.add(key, new THREE.HemisphereLight("#eef2ff", "#6a546d", 1.45));
+  scene.background = new THREE.Color("#cbbad0");
+  scene.fog = new THREE.Fog("#cbbad0", 7, 16);
 
-  const materials = new Map();
-  const shaderMaterials = new Set();
-  function matte(color) {
-    if (!materials.has(color)) materials.set(color, new THREE.MeshLambertMaterial({ color }));
-    return materials.get(color);
-  }
-  function mesh(geometry, material, x = 0, y = 0, z = 0, parent = scene) {
-    const item = new THREE.Mesh(geometry, typeof material === "string" ? matte(material) : material);
-    item.position.set(x, y, z);
-    parent.add(item);
-    return item;
-  }
-  const box = (w, h, d, material, x, y, z, parent) => mesh(new THREE.BoxGeometry(w, h, d), material, x, y, z, parent);
-  const ball = (r, material, x, y, z, parent) => mesh(new THREE.SphereGeometry(r, 32, 18), material, x, y, z, parent);
-  const cylinder = (r1, r2, h, material, x, y, z, parent, segments = 32) => mesh(new THREE.CylinderGeometry(r1, r2, h, segments), material, x, y, z, parent);
-  const torus = (r, width, material, x, y, z, parent, arc = Math.PI * 2) => mesh(new THREE.TorusGeometry(r, width, 10, 48, arc), material, x, y, z, parent);
-  function group(x, y, z, parent = scene) {
-    const result = new THREE.Group();
-    result.position.set(x, y, z);
-    parent.add(result);
-    return result;
-  }
-  function view(x, y, z, targetX = 0, targetY = 0, targetZ = 0) {
-    camera.position.set(x, y, z);
-    camera.lookAt(targetX, targetY, targetZ);
-  }
-  function shader(fragment, color, accent, { transparent = false } = {}) {
-    const material = new THREE.ShaderMaterial({
-      uniforms: {
-        tint: { value: new THREE.Color(color) },
-        accent: { value: new THREE.Color(accent) },
-        seconds: { value: 0 },
-      },
-      vertexShader: `
-        varying vec2 vSurface;
-        varying vec3 vDirection;
-        void main() {
-          vSurface = uv;
-          vDirection = normalize(normalMatrix * normal);
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `,
-      fragmentShader: `
-        uniform vec3 tint;
-        uniform vec3 accent;
-        uniform float seconds;
-        varying vec2 vSurface;
-        varying vec3 vDirection;
-        ${fragment}
-      `,
-      transparent,
-      side: THREE.DoubleSide,
-      depthWrite: !transparent,
-    });
-    shaderMaterials.add(material);
-    return material;
+  const camera = new THREE.PerspectiveCamera(34, canvas.width / canvas.height, 0.1, 40);
+
+  const key = new THREE.DirectionalLight("#ffe8c8", 2.2);
+  key.position.set(-4, 6, 5);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  scene.add(key, new THREE.HemisphereLight("#fff4e8", "#5a6e46", 1.25));
+
+  // Mossy clay meadow
+  const meadow = new THREE.Mesh(
+    new THREE.PlaneGeometry(24, 18),
+    clay("#78a85a")
+  );
+  meadow.rotation.x = -Math.PI / 2;
+  meadow.receiveShadow = true;
+  scene.add(meadow);
+
+  // Mushroom Cottage (Right)
+  const house = new THREE.Group();
+  house.position.set(1.65, 0, -0.35);
+
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.84, 1.25, 24), clay("#f2e4ce"));
+  stem.position.y = 0.62;
+  stem.castShadow = true;
+  stem.receiveShadow = true;
+
+  const cap = new THREE.Mesh(
+    new THREE.SphereGeometry(1.25, 28, 18, 0, Math.PI * 2, 0, Math.PI * 0.56),
+    clay("#d9483b")
+  );
+  cap.position.y = 1.15;
+  cap.castShadow = true;
+
+  // White spots on mushroom cap
+  for (const [sx, sy, sz, sr] of [
+    [-0.55, 1.78, 0.68, 0.16],
+    [0.45, 1.85, 0.62, 0.14],
+    [0.05, 2.15, 0.25, 0.18],
+    [-0.75, 1.52, 0.25, 0.13],
+  ]) {
+    const spot = new THREE.Mesh(new THREE.SphereGeometry(sr, 12, 10), clay("#fff7ea"));
+    spot.position.set(sx, sy, sz);
+    house.add(spot);
   }
 
-  const clay=shader(`void main(){
-    vec2 uv=vSurface-vec2(.5,.5);
-    float curl=.5+.5*sin(atan(uv.y,uv.x)*5.+length(uv)*118.);
-    float side=.32+.68*max(0.,dot(normalize(vDirection),normalize(vec3(-.51,.5,.7))));
-    gl_FragColor=vec4(mix(tint,accent,curl*.26)*side,1.);
-    #include <colorspace_fragment>
-  }`,"#b06575","#f2a090");
-  box(15,.22,7,"#759073",0,-.14,0);
-  const house=group(2.64,0,-.72);
-  cylinder(.59,.67,1.29,"#b89381",0,.63,0,house);
-  ball(.89,"#a96172",0,1.33,0,house).scale.y=.36;
-  box(.32,.62,.14,"#765975",0,.30,.59,house);
-  for(let i=0;i<85;i++){
-    const x=(random(i)*2-1)*7.1,z=(random(i+100)*2-1)*3.2;
-    cylinder(.015,.095,.19+random(i+220)*.39,i%2?"#71827d":"#a19f77",x,.12,z,scene,5).rotation.z=.28*Math.sin(i);
+  // Warm glowing doorway
+  const door = new THREE.Mesh(
+    new THREE.CapsuleGeometry(0.24, 0.35, 6, 14),
+    new THREE.MeshStandardMaterial({ color: "#ffcc66", emissive: "#ffaa33", emissiveIntensity: 0.7 })
+  );
+  door.position.set(-0.18, 0.36, 0.72);
+
+  // Chimney
+  const chimney = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.65, 12), clay("#8d6e63"));
+  chimney.position.set(0.55, 1.95, -0.1);
+  house.add(stem, cap, door, chimney);
+  scene.add(house);
+
+  // Rising clay heart from chimney
+  const heart = new THREE.Group();
+  const hMat = clay("#e03c3c");
+  const h1 = new THREE.Mesh(new THREE.SphereGeometry(0.14, 14, 12), hMat);
+  h1.position.set(-0.08, 0.08, 0);
+  const h2 = new THREE.Mesh(new THREE.SphereGeometry(0.14, 14, 12), hMat);
+  h2.position.set(0.08, 0.08, 0);
+  const h3 = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.26, 12), hMat);
+  h3.rotation.z = Math.PI;
+  h3.position.set(0, -0.06, 0);
+  heart.add(h1, h2, h3);
+  scene.add(heart);
+
+  // Snail Postman
+  const snail = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.75, 8, 18), clay("#e8cba8"));
+  body.rotation.z = Math.PI / 2;
+  body.position.set(0, 0.22, 0);
+  body.castShadow = true;
+
+  const shell = new THREE.Mesh(new THREE.SphereGeometry(0.42, 22, 18), clay("#c98a54"));
+  shell.position.set(-0.15, 0.56, 0);
+  shell.scale.set(1.05, 1.0, 0.82);
+  shell.castShadow = true;
+
+  // Blue postman cap
+  const capDome = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 12), clay("#3b6fa8"));
+  capDome.position.set(0.45, 0.44, 0);
+  const capVisor = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.04, 0.22), clay("#274d78"));
+  capVisor.position.set(0.58, 0.4, 0);
+
+  // Bug eyes
+  for (const ez of [-0.09, 0.09]) {
+    const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.24, 8), clay("#e8cba8"));
+    stalk.position.set(0.48, 0.52, ez);
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 10), clay("#ffffff"));
+    eye.position.set(0.5, 0.65, ez);
+    const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), clay("#1c1816"));
+    pupil.position.set(0.56, 0.65, ez);
+    snail.add(stalk, eye, pupil);
   }
-  const snail=group(-3.2,.51,.19);
-  ball(.67,clay,-.29,.26,0,snail).scale.z=.7;
-  ball(.54,"#d19b83",.21,-.23,.07,snail).scale.set(1.45,.39,.65);
-  ball(.33,"#d99c83",.76,.0,.04,snail);
-  ball(.31,"#5f7b9e",.77,.23,.04,snail).scale.y=.38;
-  for(const x of [-.09,.13]) ball(.055,"#433e58",.78+x,.07,.327,snail);
-  box(.27,.33,.21,"#9a655b",-.15,-.03,.48,snail);
-  const mail=box(.49,.30,.032,"#f0d3b0",1.38,.26,.52);
-  function pose(t){
-    const stopMotion=Math.floor(t*12)/12;
-    const travel=ease(stopMotion,.25,4.95);
-    snail.position.x=mix(-3.2,1.41,travel);
-    snail.rotation.z=.075*Math.sin(stopMotion*10);
-    mail.position.x=snail.position.x+.78;
-    mail.visible=t>=3.36;
-    view(2.6-1.1*travel,2.69,9.6,.1,.74,0);
+  snail.add(body, shell, capDome, capVisor);
+  scene.add(snail);
+
+  // Airmail envelope & red wax seal
+  const env = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.04, 0.38), clay("#fff8ec"));
+  env.position.set(0.48, 0.04, 0.65);
+  env.castShadow = true;
+  const seal = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.03, 16), clay("#c92a2a"));
+  scene.add(env, seal);
+
+  // Macro blurred-feel foreground grass silhouettes near lens
+  for (let i = 0; i < 6; i++) {
+    const blade = new THREE.Mesh(
+      new THREE.ConeGeometry(0.12, 0.75, 6),
+      clay(i % 2 === 0 ? "#4e7a38" : "#629248")
+    );
+    blade.position.set(-2.6 + i * 1.05, 0.2, 3.2);
+    blade.rotation.z = (i % 2 === 0 ? 1 : -1) * 0.25;
+    scene.add(blade);
   }
 
   return {
     renderFrame({ timeTicks }) {
-      const seconds = timeTicks / ticksPerSecond;
-      for (const material of shaderMaterials) material.uniforms.seconds.value = seconds;
-      pose(seconds);
+      const s = timeTicks / ticksPerSecond;
+      const q = Math.floor(s * 12) / 12;
+
+      camera.position.set(-0.2 + smoothstep(0, 4.5, q) * 0.45, 1.35, 5.2);
+      camera.lookAt(0.25, 0.72, 0);
+
+      // Snail crawls to center
+      const crawl = smoothstep(0.2, 2.5, q);
+      snail.position.set(-2.15 + crawl * 1.85, Math.sin(q * 6) * 0.015, 0.35);
+
+      // Red wax seal stamps onto envelope
+      const stamp = smoothstep(2.4, 3.0, q);
+      seal.position.set(0.48, 0.07 + (1 - stamp) * 0.7, 0.65);
+      seal.scale.setScalar(0.6 + stamp * 0.4);
+
+      // Chimney heart floats up
+      const heartUp = smoothstep(3.4, 5.2, q);
+      heart.visible = heartUp > 0.02;
+      heart.position.set(2.2, 2.35 + heartUp * 1.15, -0.45);
+      heart.scale.setScalar(0.3 + heartUp * 0.7);
+      heart.rotation.y = q * 0.8;
+
+      // Word-by-word serif caption
+      words.forEach((w) => {
+        const t0 = Number(w.dataset.t || 2.5);
+        const p = smoothstep(t0, t0 + 0.35, s);
+        w.style.opacity = String(p);
+        w.style.transform = `translateY(${(1 - p) * 8}px)`;
+      });
+
       renderer.render(scene, camera);
     },
     dispose() {
-      const usedMaterials = new Set();
-      scene.traverse(object => {
-        object.geometry?.dispose();
-        if (object.material) usedMaterials.add(object.material);
+      scene.traverse((obj) => {
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) obj.material.dispose();
       });
-      for (const material of usedMaterials) material.dispose();
       renderer.dispose();
     },
   };

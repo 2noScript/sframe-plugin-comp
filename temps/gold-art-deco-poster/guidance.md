@@ -122,10 +122,10 @@ Keep the Art Deco frame and the service label still throughout the video. Each s
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **051 · Vệt nắng kim** dài 6 giây. Khung đối xứng đen vàng mở từ viên hình học sang tia kim, đường nét Deco giữ tương phản.
+Mẫu **051 · Áp phích Art Deco vàng kim** dài 6 giây (`960×540`, 16:9). Khung đối xứng tuyệt đối trên nền đen obsidian `#0b0b0e` với viền bậc thang vàng kim `#d4af37` và vòm ngọc lục bảo `#064e3b`: đồng hồ chuông vàng rung lên rồi thu nhỏ nhường chỗ cho đôi mắt ngọc mở ra cùng 24 tia nắng vàng kim xoay nhẹ, sao 4 cánh lấp lánh, dòng chữ serif nghiêng có một từ vàng và nút bát giác vàng kim.
 
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
 
-### Lớp đồ họa của preview
-
-DOM đặt nhãn hoặc tiêu đề cùng tỷ lệ với cảnh.
+- **Tỷ lệ 9:16 (1080×1920)**: Khung viền Art Deco đối xứng dọc, vòm ngọc ở 22–58%, câu chính serif nghiêng ở 62–72%, bảng giá và nút bát giác vàng ở đáy.
+- **Tỷ lệ 16:9 (960×540)**: Mở rộng viền bậc thang 920×504 cân đối quanh trục giữa 480px, giữ vòm ngọc trung tâm và cụm chữ + nút bát giác ở đáy.
+- **Tính tất định (`timeTicks`)**: Rung đồng hồ, độ mở mí mắt, góc xoay tia vàng kim, chu kỳ sao lấp lánh và độ hiện nút CTA tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.

@@ -111,6 +111,34 @@ Each idea is one piece of embroidery (5–7s): stitch the lettering → stitch t
 - Does the "STITCH a/b" label count in the correct increasing direction?
 - Does the 7.5s frame have the dashed-stitch-outline CTA tag and the channel name?
 
+## 13. AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: Cozy handcrafted cross-stitch embroidery hoop over cream aida cloth that freezes into crisp 8-bit pixel art and hops off the canvas.
+- **Stitch & Pixel Treatment**: `6px` aida fabric hole grid (`#EFE6D0` / `#E2D7BD`); each cross-stitch is two diagonal rounded strokes (`70%` cell width) before snapping into solid shadow-dropped pixel squares (`6,6` offset) on climax.
+- **Lighting & Mood**: Warm daylight craft-table mood with `#F0C28A → #D29A5A` wooden hoop, `#C9CED6` metal screw, and `VT323` retro pixel labels.
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Aida Cloth & Tag | `#EFE6D0`, `#F7F1E3`, `#FFF8EA` | Fabric base, inner hoop cloth, STITCH tag |
+| Wooden Hoop | `#F0C28A`, `#D29A5A`, `#C9CED6` | Hoop gradient and metal tightening screw |
+| Thread & Sprite | `#B5233A`, `#2F6E9C`, `#F28AA8`, `#8C2F4B` | Plum red, denim blue, pink pig, deep plum outline |
+| Reward Gold | `#F2B705`, `#2A1A1F` | Pixel reward badge, eyes, drop shadows |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Cream aida cloth with regular hole grid, (2) Wooden embroidery hoop + metal screw, (3) Progressive X-stitch / pixel-art 8-bit sprite, (4) Silver needle & trailing thread, (5) DOM VT323 title, dashed STITCH tag, reward badge.
+- **9:16 Framing**: Stitched title `14–36%`, hoop centered `(50%, 61%)`, reward object `38–48%`, needle `72–88%`, STITCH tag `88–94%`.
+- **16:9 Framing (960×540)**: Title at `5%`, hoop centered at `(480, 304)`, STITCH tag bottom-left, reward pop top-right.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Stitch count, needle position, pixel freeze, and sprite hop derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Easing**: Linear deterministic cell-by-cell stitching (`0.3–3.7s`), `easeOut` pixel freeze (`3.9s`), and `Math.abs(Math.sin(t * 5)) * 18` hop.
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: `tieu_de`, `nhan_vat` (8-bit sprite), `bo_dem`, `ket_qua`, `kenh`, `cta`.
+- **Invariants**: Cream aida cloth grid, wooden embroidery hoop with metal screw, X-stitches snapping into solid 8-bit pixel squares.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **142 · Pixel thêu dấu X** dài 6 giây. Mũi X chạy từng ô trong vòng gỗ, có kim và chỉ đi trước hình pixel.

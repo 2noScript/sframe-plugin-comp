@@ -1,12 +1,16 @@
-.comp-template-scene {
+.map-stage {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: block;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
+  background: #7a5a35;
+  font-family: "Montserrat", system-ui, sans-serif;
+  user-select: none;
 }
 
-.template-painted-layer,
-.template-shader-layer {
+.map-canvas,
+.map-svg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -15,18 +19,84 @@
   pointer-events: none;
 }
 
-.template-caption {
+.map-title-box {
   position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 26px 12px;
+  background: #f3ecdd;
+  border: 2.5px solid #b58b42;
+  border-radius: 6px;
+  box-shadow: 0 8px 22px rgba(43, 29, 20, 0.35);
+  text-align: center;
   pointer-events: none;
+}
+
+.map-series {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 12px;
+  margin-bottom: 4px;
+  border-radius: 999px;
+  background: #3a2a1c;
+  color: #f3ecdd;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.map-rosette {
+  color: #f2c46b;
+}
+
+.map-h1 {
+  color: #2b1d14;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.map-h2 {
+  color: #4a3520;
+  font-family: "Patrick Hand", "Comic Sans MS", cursive;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.map-red {
+  color: #b3262e;
+}
+
+.map-underline {
+  text-decoration: underline;
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 3px;
+}
+
+.map-ribbon {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 26px;
+  background: #a51e2a;
+  color: #f4eedf;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  border: 2px dashed rgba(242, 196, 107, 0.72);
+  box-shadow: 0 6px 18px rgba(43, 29, 20, 0.45);
+  pointer-events: none;
+}
+
+.map-part {
+  color: #f2c46b;
+  font-family: "Patrick Hand", "Comic Sans MS", cursive;
+  font-size: 21px;
 }

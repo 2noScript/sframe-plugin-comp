@@ -1,32 +1,61 @@
-.comp-template-scene {
-  width: 100%;
-  height: 100%;
-  display: block;
+.aqua-stage {
+  position: relative;
+  width: 960px;
+  height: 540px;
   overflow: hidden;
+  background: #0f4b47;
+  font-family: system-ui, sans-serif;
 }
 
-.template-painted-layer,
-.template-shader-layer {
-  position: absolute;
-  inset: 0;
+.aqua-canvas {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
+}
+
+.aqua-header {
+  position: absolute;
+  top: 22px;
+  left: 44px;
+  right: 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   pointer-events: none;
 }
 
-.template-caption {
+.formula-bar {
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 2px solid #21a366;
+  border-radius: 6px;
+  color: #144a32;
+  font: 700 13px monospace;
+}
+
+.aqua-title {
+  color: #0e3834;
+  font-size: 24px;
+  font-weight: 900;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.aqua-title span {
+  color: #ff6a1a;
+}
+
+.winner-pill {
   position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 90px);
+  padding: 8px 22px;
+  background: #21a366;
+  border: 2.5px solid #ffffff;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
   pointer-events: none;
 }

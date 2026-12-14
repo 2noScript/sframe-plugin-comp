@@ -1,12 +1,16 @@
-.comp-template-scene {
+.neon-stage {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: block;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
+  background: #16131c;
+  font-family: "Montserrat", system-ui, sans-serif;
+  user-select: none;
 }
 
-.template-painted-layer,
-.template-shader-layer {
+.neon-canvas,
+.neon-svg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -15,18 +19,48 @@
   pointer-events: none;
 }
 
-.template-caption {
+.neon-brand {
   position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
+  top: 5%;
+  left: 5%;
+  color: #e8fdff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
   pointer-events: none;
+}
+
+.neon-pink {
+  color: #ff4fa3;
+}
+
+.neon-offer {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 9px 24px;
+  border-radius: 10px;
+  background: rgba(12, 10, 16, 0.86);
+  border: 2.5px solid #ff4fa3;
+  box-shadow: 0 0 18px rgba(255, 79, 163, 0.45);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.offer-l1 {
+  color: #e8fdff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.offer-l2 {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  font-style: italic;
 }

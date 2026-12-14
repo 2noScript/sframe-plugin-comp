@@ -101,6 +101,34 @@ Each maze "floor" is a 6–8s scene with a different seed and 1 revealed thing; 
 - Is there a glowing dashed cyan shortcut to the goal flag?
 - Does the black bottom card have a red label, a white line and a cyan closing figure, complete?
 
+## 13. AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: Clean white lab-tabletop aesthetic with a glossy, specular black ferrofluid creature navigating a raised gray maze under magnetic field lines.
+- **Ferrofluid & Maze Treatment**: Rounded `#AAB3C3` maze walls (`18px` thick) with subtle drop shadows; ferrofluid (`#1A1B22 → #050507`) with `rgba(235,240,255,0.85)` specular highlights and radial spikes that comb flat diagonally when the magnetic poles flip.
+- **Lighting & Mood**: Crisp clinical studio light on `#EEF0F4` / `#FBFBFD` board, punctuated by red/blue magnetic poles (`#E5242B`, `#2F6BFF`) and a glowing cyan shortcut (`#18C8E0`).
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Lab & Maze Board | `#EEF0F4`, `#FBFBFD`, `#AAB3C3` | Background, board surface, raised maze walls |
+| Ferrofluid Ink | `#050507`, `#1A1B22`, `#3A3D4A` | Glossy blob body, spikes, bottom card |
+| Magnetic Poles | `#E5242B`, `#2F6BFF` | N/S poles and dashed magnetic field lines |
+| Shortcut & Goal | `#18C8E0`, `#7EF0FF` | Revealed cyan route, star goal, metric value |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Lab backdrop + rounded white maze board + grid dots, (2) Dashed magnetic field lines + cyan shortcut streak, (3) Raised maze walls + cyan star goal, (4) Glossy ferrofluid blob with reactive spikes, (5) DOM N⇄S pole HUD, Montserrat title, bottom dark card.
+- **9:16 Framing**: HUD at `6.5–9%`, title at `14–25%`, maze board at `28.5–84%`, bottom card at `88–95%` (6% margin).
+- **16:9 Framing (960×540)**: HUD at `4%`, title at `8.5%`, maze board `(48, 92, 864×362)`, bottom card at `bottom: 4%`.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Blob path, spike angles, and field-line dash offset derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Pole Flip Transition**: At `flipT = 3.5s`, `flipP = easeOut((t - flipT) / 0.45)` smoothly combs all radial spikes into parallel alignment and reveals the cyan shortcut to the goal.
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: `hud_trai`, `tieu_de`, `the_duoi`, `cta`.
+- **Invariants**: Clean white lab maze board, glossy black ferrofluid with specular highlights, radial spikes combing flat on pole flip to reveal a cyan shortcut.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **135 · Lối tắt từ tính** dài 6 giây. Mực sắt dựng gai đi qua mê cung bên hai cực màu. Vệt xanh mở lối tắt ở cuối.

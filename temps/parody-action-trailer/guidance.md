@@ -117,6 +117,10 @@ Add narration lines (each 1 scene of 1s: fire, washing machine, through-the-lens
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **039 · Chiếc tất cứu nguy** dài 6 giây. Tất sọc xoay giữa khối lửa và chữ trailer. Shader dựng nhiệt cuộn, Canvas 2D in vải lên khối tất.
+Mẫu **039 · Trailer hành động nhại** dài 6 giây (`960×540`, 16:9). Thanh letterbox điện ảnh đen trên dưới, chiếc tất sọc 3D xoay chậm giữa quả cầu lửa GLSL và hàng trăm tàn lửa bay tỏa ra khi chữ chrome hai nửa bạc-vàng "THE LONE SOCK" đập xuống, rồi cắt gắt sang nền tia nắng bong bóng xà phòng tươi sáng cùng tên tiệm và nút CTA đỏ.
 
-[HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Shader GLSL tạo một lớp hoặc vật liệu có thể thấy trong cảnh. Canvas 2D vẽ texture hoặc lớp chuyển động theo thời gian nguồn. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
+
+- **Tỷ lệ 9:16 (1080×1920)**: Hai thanh letterbox 8% trên/dưới, vật thể ngôi sao ở trung tâm 35–65%, lời dẫn trailer ở 68–76%, tiêu đề chrome ở 42–56%.
+- **Tỷ lệ 16:9 (960×540)**: Mở rộng trường tia lửa và bóng xà phòng toàn khung ngang; thanh letterbox 46px trên dưới giữ tỷ lệ điện ảnh, HUD lời dẫn và nút CTA neo vùng an toàn dưới.
+- **Tính tất định (`timeTicks`)**: Biến thiên lửa shader `uTime`, quỹ đạo hạt lửa/bong bóng, góc xoay vật thể, rung máy và chuyển cảnh ở mốc 4,0s tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.

@@ -119,10 +119,10 @@ Keep the zine page, brand tag, ransom-note headline and the 3-color palette. Eac
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **048 · Cắt, dán, in lại** dài 6 giây. Mảng ảnh photocopy chấm tram, kéo và giấy chữ vào theo nhịp cắt dán; điểm nhấn đỏ gạch khóa bố cục.
+Mẫu **048 · Zine photocopy cắt dán** dài 6 giây (`960×540`, 16:9). Trên giấy photocopy xám trắng `#EBEBEA` rung nhẹ ở nhịp 12fps với chấm tram thô và hạt mực đen `#141414`, các mảnh chữ cắt báo kiểu ransom-note đập vào theo góc lệch, kéo đỏ cắt theo đường nét đứt quanh sticker băng cassette, băng keo dán vào và vệt bút dạ đỏ cam `#E64833` quét ngang khóa ngày giờ ở đáy trang.
 
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
 
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ hạt photocopy dày mỏng. DOM hiển thị nhãn tên cảnh ở cạnh dưới. [Mã lớp đồ họa](preview/graphics.js)
+- **Tỷ lệ 9:16 (1080×1920)**: Nhãn thương hiệu đen và dấu tròn đỏ ở đầu trang, tiêu đề cắt báo 3 dòng ở trên, sticker trung tâm, 3 polaroid và vệt bút dạ đỏ cam ở đáy.
+- **Tỷ lệ 16:9 (960×540)**: Bày ngang mảnh chữ cắt báo, sticker trung tâm 370×192 và vệt bút dạ ngày giờ ở dải đáy.
+- **Tính tất định (`timeTicks`)**: Hạt mực 12fps và độ rung trang dùng hàm hash theo `floor(t * 12)`, quỹ đạo kéo cắt và độ quét vệt bút dạ tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.

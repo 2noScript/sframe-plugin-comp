@@ -114,12 +114,9 @@ Add an explanation beat: after the middle card enlarges (0.9–1.5s), hold the b
 - Does the candle flame sway in every frame?
 - Does the end card have "Today:" in black + the card name in red + line 2 in black in bold serif, plus the channel ribbon?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **098 · Lá bài ở giữa** dài 6 giây. Lá giữa nghiêng rồi phóng gần, in nét cổ trên nền nhung có ánh nến rung ở cạnh phải.
-
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
-
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ đốm nến trên mặt giấy và nhung. DOM hiển thị nhãn tên cảnh ở cạnh dưới. [Mã lớp đồ họa](preview/graphics.js)
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Wine-red velvet table (`#5A0E10` → `#120406`) rendered on Canvas2D (`960x540`), concentric bronze-gold astrological circles (`#B08A44`), flickering ivory candle (`#F4EAD0` + `#FFB060` halo) at top-left, 3 antique tarot cards (`IV · THE SUN`, `VII · THE STAR`, `IX · THE MOON`) fanned across the center, bottom bronze tassel strip, and cream paper oracle card (`"Today: The Star. / Just begin."`) sliding up bottom-center.
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` initializes `.velvet-canvas` (`960x540`) and returns `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond` and deterministically drives candle flicker, sparkle shimmer, center card flip + zoom (`0.4–2.9s`), side cards flip (`2.6–3.8s`), and oracle card reveal (`3.9–4.5s`).
+  - `dispose()` releases offscreen velvet canvas. No `requestAnimationFrame` or unseeded randomness.

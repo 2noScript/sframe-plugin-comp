@@ -108,12 +108,9 @@ Each idea = a new notebook page (page flip). Keep the grid, red margin, purple i
 - Are there a red teacher's comment and a red tick?
 - Does the end frame have the CTA and channel name, all letters intact, nothing overflowing?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **120 · Trang vở mười điểm** dài 6 giây. Nét tím đi theo lưới và lề đỏ. Dấu điểm rơi trước khi hình đèn nổi lên khỏi trang.
-
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
-
-### Lớp đồ họa của preview
-
-DOM hiển thị nhãn tên cảnh ở cạnh dưới.
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Ivory Vietnamese grid notebook (`#FCFAF4`, `48px` `#B6A5E3` / `#DDD3F2` grid pattern, double `#E2433F` red margin at `x: 126, 133`, curled corner `#D8D0BE`), purple-ink handwritten title (`#3D1F9A`) & 3 numbered steps revealed left-to-right via `<clipPath>` masks, red `"Well done!"` tick, slamming `"10 POINTS"` stamp (`#E0262E`) at `(745, 215)`, and a scribbled lightbulb doodle (`#FFFBE6` / `#F7A8B8` / `#F2B632`) popping off the page at `(705, 405)` leaving a dashed `#B8AADF` outline.
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` binds `.page-shake`, `<clipPath>` reveal rects, `.score-stamp`, `.doodle-body`, and `.doodle-shadow`, returning `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, sweeps handwriting reveals (`0.3–3.2s`, `4.0–4.6s`), slams `"10 POINTS"` (`3.4–3.75s`) with a brief page shake (`3.7–3.92s`), and pops the doodle (`4.1–4.6s`) with continuous sine bobbing.
+  - `dispose()` is a clean no-op. No `requestAnimationFrame` or unseeded randomness.

@@ -109,8 +109,9 @@ Keep the background, vector field, peg ring and note lane throughout; each 6–8
 - Does the 2-line title have exactly 1 yellow word, with no text overflowing the margins?
 - Does the end frame have ket and kenh_cta, with the star still rotating slowly?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **106 · Dây câu chuyển hướng** dài 6 giây. Dây 3D căng từ ghim bạc đến ghim đối diện. Canvas 2D tạo nốt trên làn dưới của khung.
-
-[HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Canvas 2D vẽ texture hoặc lớp chuyển động theo thời gian nguồn. Khung ảnh đại diện lấy tại 4,5 giây.
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Three.js `PerspectiveCamera(36, 960/540)` frames 124 tensioned fishing-line strings stretching between silver peg rings in 3D vector-field arcs, paired with a Canvas2D note-lane overlay and DOM title.
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`960x540`), string/peg meshes, and Canvas2D note texture, returning `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` derives `seconds = timeTicks / ticksPerSecond` and deterministically evaluates string tension, camera orbit, and note-lane hits from `seconds`.
+  - `dispose()` traverses the scene to dispose geometries, materials, textures, and renderer. No `requestAnimationFrame` or unseeded randomness.

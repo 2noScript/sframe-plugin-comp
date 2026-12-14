@@ -1,12 +1,16 @@
-.comp-template-scene {
+.cave-stage {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: block;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
+  background: #0d0906;
+  font-family: "Playfair Display", Georgia, serif;
+  user-select: none;
 }
 
-.template-painted-layer,
-.template-shader-layer {
+.cave-wall,
+.cave-light {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -15,18 +19,47 @@
   pointer-events: none;
 }
 
-.template-caption {
+.cave-light {
+  mix-blend-mode: multiply;
+}
+
+.cave-brand {
   position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
+  top: 5.5%;
+  left: 5.5%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #e8dcc4;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  opacity: 0.85;
   pointer-events: none;
+}
+
+.cave-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a8321e;
+}
+
+.cave-subs {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 8%;
+  text-align: center;
+  font-style: italic;
+  font-size: 27px;
+  line-height: 1.25;
+  color: #eedfc0;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.95);
+  pointer-events: none;
+}
+
+.cave-word {
+  display: inline-block;
+  margin: 0 4px;
 }

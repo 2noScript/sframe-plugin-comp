@@ -116,6 +116,33 @@ Keep the sky-hills-flowers background, brand tag and chart card throughout. Each
 - Don't let the house appear ready-made: it must grow out of the tree.
 
 ## 12. Self-check
+- Run `sframe fingerprint preview` and `sframe validate-comp preview --json`.
+- Verify tree-to-house morph, flying key arc, 7-bar rate step-down, and payment savings card are deterministic from `timeTicks`.
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: Warm, optimistic fintech app flat-vector illustration (zero black outlines, soft rounded corners, single-tone planar shading) paired with a clean white data card.
+- **Lighting & Texture**: Sunlit cream-peach sky gradient, soft radial golden doorway glow (`#FFD25C`), and clean card elevation shadow (`rgba(43,45,66,0.12)`).
+- **Typography**: `Montserrat` 700–800 with `tabular-nums` for loan rates and monthly payment figures.
+
+### Color Palette
+- Sky & landscape: `#FFF8EE` → `#FDE8D3` (sky), `#C8E8D4` / `#9FD6B4` (sage hills), `#8C5A3C` (soil)
+- House & tree: `#3FA86B` / `#52BD7E` (tree), `#FFF3DC` (walls), `#E86F52` (roof, CTA, accent), `#FFD25C` (doorway glow), `#F5C542` (golden key)
+- Fintech UI: `#FFFFFF` (panel), `#2B2D42` (charcoal text), `#22A85A` (final green bar & savings)
+
+### Layer & Composition Rules
+- **Background**: Warm sky gradient, soft sun disc, and rolling sage hills (`960×540` 16:9; `1080×1920` 9:16).
+- **Midground**: Couple beside soil mound, growing tree morphing into a glowing house, and flying golden key on left (`x: 150..410`).
+- **Foreground**: Top-left brand + `Plant it today. Own a home sooner.` headline; right floating fintech card (`HOME LOAN RATE` 7-bar chart + `PAY EACH MONTH` savings + CTA).
+
+### Motion & Timing Grammar
+- **Growth & morph (`0.1s → 3.0s`)**: Tree grows (`0.1s–2.0s`), shrinks as house pops (`2.3s–3.0s`), doorway glows, and key arcs to the couple (`3.2s–4.3s`).
+- **Rate step-down (`0.3s → 3.4s`)**: 7 bars scale up sequentially as rate interpolates `9.5% → 8.0%`.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `ten_thuong_hieu`, `tieu_de_1`/`2`, `nhan_bieu_do`, `chi_so_dau`/`cuoi`, `khoan_tra_cu`/`moi`, `chenh_lech`, and `cta`.
+- **Invariants**: Keep outline-free warm fintech palette, seed/tree-to-goal visual metaphor, 7-bar descending chart with green final bar, and exact `old - new = savings` math.
 - Does the 0.0s frame have the title (last word orange-red), the chart and the character planting seeds?
 - At 1.5s have the bars become a descending staircase with a green last bar, and has the number reached chi_so_cuoi?
 - At 3.5s do we see the tree turning into a house (canopy still there, roof already growing)?

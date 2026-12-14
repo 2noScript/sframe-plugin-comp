@@ -100,6 +100,33 @@ Keep the file label, the year + coordinates at the top and the rain/mist layer t
 - Don't let the ship stand still or the rain stop.
 
 ## 12. Self-check
+- Run `sframe fingerprint preview` and `sframe validate-comp preview --json`.
+- Verify lightning flash, ship pitch, clue leader lines, typewriter cursor, and red stamp slam are deterministic from `timeTicks` and `dispose()` cleans up WebGL2.
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: Gritty investigative case-file noir — nearly monochrome stormy seascape with a single warm amber accent (`#F2B544` portholes, `#F2A93B` clue highlights) and a violent `#E5484D` red case stamp.
+- **Lighting & Texture**: WebGL2 procedural storm clouds, veiled full moon halo, slanting `~10°` rain streaks, drifting sea mist, and a brief white lightning flash (`4.1s`) before the stamp slam.
+- **Typography**: `JetBrains Mono` 700 for typewriter year (`1911.`) + coordinates + clue callouts; `Montserrat` 800 for subtitles and 900 for the double-bordered red stamp.
+
+### Color Palette
+- Sky & vignette: `#0A0C0F` (top/bottom vignette), `#1B2128` (storm sky), `#3A434C` (clouds), `#B8C0C8` (moon)
+- Sea & ship: `#121820` → `#07090C` (waves), `#14181D` (hull), `#C9CED3` (tattered sails)
+- Accents: `#F2B544` (porthole glow), `#F2A93B` (keyword/clue accent), `#E5484D` (red dot & case stamp), `#F2F4F5` (primary text)
+
+### Layer & Composition Rules
+- **Background**: Full-bleed WebGL2 shader (`960×540` 16:9; `1080×1920` 9:16) with moon at `(74%, 72%)`, horizon at `36%`, and slanting rain.
+- **Midground**: Vector ship silhouette (`510, 295`) with tattered sails, rigging, and glowing portholes, plus horizontal wave lines and SVG clue circles with leader lines.
+- **Foreground**: Top `UNSOLVED` badge + coordinates, typewriter year (`top: 14%`), `-4°` tilted `SHIP EMPTY.` stamp (`right: 8%, top: 22%`), and bottom subtitles.
+
+### Motion & Timing Grammar
+- **Ship & waves**: Continuous sine pitch (`±2.8°`) and heave (`±6px`) synchronized with horizontal wave drift.
+- **Investigative beats**: Typewriter characters (`0.24s/char`) → Clue 1 (`1.6s`) → Clue 2 (`2.8s`) → Lightning flash (`4.1s`, Gaussian `σ=0.11s`) → Stamp slam (`4.35s`, `scale 1.85 → 1.0`).
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `nhan_ho_so`, `moc_nam`, `toa_do`, `vat_the` silhouette, `manh_moi` callouts, `con_dau`, and `loi_doc`.
+- **Invariants**: Keep the cold monochrome storm palette with warm portholes as the sole diegetic light, slanting rain, leader-line clue circles, and tilted red stamp climax.
 - Does the 0s frame have the year half-typed with a block cursor?
 - Are there slanting rain, drifting mist and a bobbing ship in every frame?
 - Does each clue have a white circle + a leader line + a monospace label with 1 yellow phrase?

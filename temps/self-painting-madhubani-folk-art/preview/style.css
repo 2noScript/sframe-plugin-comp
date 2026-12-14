@@ -1,32 +1,41 @@
-.comp-template-scene {
-  width: 100%;
-  height: 100%;
-  display: block;
-  overflow: hidden;
-}
-
-.template-painted-layer,
-.template-shader-layer {
+.madhu-stage {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  pointer-events: none;
+  overflow: hidden;
+  background: #faf2df;
+  font-family: "Georgia", "Times New Roman", serif;
 }
 
-.template-caption {
+.madhu-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.madhu-sign {
   position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
+  left: 50%;
+  bottom: 7%;
+  transform: translate(-50%, 12px);
+  padding: 10px 28px;
+  background: #faf2df;
+  border: 3px double #1f1916;
+  box-shadow: 0 0 0 3px #f2b82e, 0 6px 18px rgba(31, 25, 22, 0.25);
+  text-align: center;
   pointer-events: none;
+  opacity: 0;
+}
+
+.madhu-name {
+  font-size: clamp(18px, 2.5vw, 26px);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #1f1916;
+}
+
+.madhu-sub {
+  font: 700 10px/1.2 system-ui, sans-serif;
+  letter-spacing: 0.2em;
+  color: #d93829;
+  margin-top: 2px;
 }

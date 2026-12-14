@@ -1,68 +1,75 @@
 import { mountShader } from "./graphics.js";
 
-// The SVG owns the illustration, layers and timing. All values are source seconds.
-const motions = {
-  move: ([start, end, x, y, dx, dy], t, ease) =>
-    `translate(${x + dx * ease(start, end, t)} ${y + dy * ease(start, end, t)})`,
-  drop: ([start, end, x, y, dx, dy], t, ease) => {
-    const p = ease(start, end, t);
-    const bounce = Math.sin(Math.PI * p) * 12;
-    return `translate(${x + dx * p} ${y + dy * p - bounce})`;
-  },
-  drift: ([x, y, period, phase], t) =>
-    `translate(${x * Math.sin(t * Math.PI * 2 / period + phase)} ${y * Math.sin(t * Math.PI * 2 / period + phase)})`,
+const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+const mix = (a, b, t) => a + (b - a) * t;
+const smooth = (start, end, t) => {
+  const p = clamp((t - start) / (end - start));
+  return p * p * (3 - 2 * p);
 };
 
-function ease(start, end, seconds) {
-  const p = Math.max(0, Math.min(1, (seconds - start) / (end - start)));
-  return p * p * (3 - 2 * p);
-}
+const BEATS = [
+  { start: 0.0, end: 2.0, words: [{ text: "Ship", key: false }, { text: "docked", key: false }, { text: "at", key: false }, { text: "dawn.", key: true }] },
+  { start: 2.0, end: 4.1, words: [{ text: "Lamps", key: false }, { text: "still", key: true }, { text: "burning,", key: true }, { text: "log", key: false }, { text: "unfinished.", key: false }] },
+  { start: 4.1, end: 6.1, words: [{ text: "Yet", key: false }, { text: "no", key: true }, { text: "one", key: true }, { text: "on", key: false }, { text: "board.", key: false }] },
+];
 
-function mountIllustration(root, { ticksPerSecond }) {
-  const layers = Array.from(root.querySelectorAll("[data-motion]"), (element) => {
-    const [kind, ...args] = element.getAttribute("data-motion").split(" ");
-    return { element, kind, args: args.map(Number) };
-  });
-  const reveals = Array.from(root.querySelectorAll("[data-reveal]"), (element) => {
-    const [start, end, width] = element.getAttribute("data-reveal").split(" ").map(Number);
-    return { element, start, end, width };
-  });
-  const strokes = Array.from(root.querySelectorAll("[data-draw]"), (element) => {
-    const [start, end, length] = element.getAttribute("data-draw").split(" ").map(Number);
-    return { element, start, end, length };
-  });
+export function mount(root, { ticksPerSecond }) {
+  const canvas = root.querySelector(".noir-shader");
+  const shader = mountShader(canvas);
+
+  const ship = root.querySelector(".noir-ship");
+  const waves = root.querySelector(".noir-waves");
+  const clue1 = root.querySelector(".noir-clue-1");
+  const clue2 = root.querySelector(".noir-clue-2");
+  const yearText = root.querySelector(".noir-year-text");
+  const cursor = root.querySelector(".noir-cursor");
+  const stamp = root.querySelector(".noir-stamp");
+  const flashEl = root.querySelector(".noir-flash");
+  const subs = root.querySelector(".noir-subs");
 
   return {
     renderFrame({ timeTicks }) {
-      const seconds = timeTicks / ticksPerSecond;
-      for (const { element, kind, args } of layers) {
-        if (kind === "fade") {
-          element.setAttribute("opacity", String(ease(args[0], args[1], seconds)));
-        } else {
-          element.setAttribute("transform", motions[kind](args, seconds, ease));
-        }
-      }
-      for (const { element, start, end, width } of reveals) {
-        element.setAttribute("width", String(width * ease(start, end, seconds)));
-      }
-      for (const { element, start, end, length } of strokes) {
-        element.setAttribute("stroke-dashoffset", String(length * (1 - ease(start, end, seconds))));
-      }
-    },
-  };
-}
+      const s = timeTicks / ticksPerSecond;
 
-export function mount(root, options) {
-  const illustration = mountIllustration(root, options);
-  const shader = mountShader(root.querySelector(".template-shader-layer"));
-  return {
-    renderFrame(frame) {
-      const seconds = frame.timeTicks / options.ticksPerSecond;
-      shader.render(seconds);
-      return illustration.renderFrame(frame);
+      // Lightning flash peak around 4.1s
+      const flash = Math.exp(-Math.pow((s - 4.1) / 0.11, 2)) * 0.85;
+      shader.render(s, flash);
+      flashEl.style.opacity = (flash * 0.55).toFixed(3);
+
+      // Ship pitching gently on stormy waves
+      const sy = 295 + Math.sin(s * 1.8) * 6;
+      const sx = 510 + Math.cos(s * 0.9) * 4;
+      const sRot = Math.sin(s * 1.5 - 0.5) * 2.8;
+      ship.setAttribute("transform", `translate(${sx.toFixed(2)} ${sy.toFixed(2)}) rotate(${sRot.toFixed(2)})`);
+      waves.setAttribute("transform", `translate(${(Math.sin(s * 1.4) * 14).toFixed(2)} ${(Math.cos(s * 2.1) * 2.5).toFixed(2)})`);
+
+      // Typewriter year "1911."
+      const fullYear = "1911.";
+      const chars = Math.min(fullYear.length, Math.max(1, Math.floor(s / 0.24) + 1));
+      yearText.textContent = fullYear.slice(0, chars);
+      cursor.style.opacity = Math.floor(s * 3.5) % 2 === 0 ? "1" : "0.15";
+
+      // Clues appear sequentially
+      clue1.setAttribute("opacity", smooth(1.6, 2.1, s).toFixed(3));
+      clue2.setAttribute("opacity", smooth(2.8, 3.3, s).toFixed(3));
+
+      // Red case stamp slams down at 4.35s
+      const stampP = smooth(4.35, 4.6, s);
+      const stampScale = mix(1.85, 1.0, stampP);
+      stamp.style.opacity = stampP.toFixed(3);
+      stamp.style.transform = `rotate(-4deg) scale(${stampScale.toFixed(3)})`;
+
+      // Subtitles
+      const beat = BEATS.find((b) => s >= b.start && s < b.end) || BEATS[BEATS.length - 1];
+      const prog = clamp((s - beat.start) / (beat.end - beat.start));
+      subs.innerHTML = beat.words
+        .map((w, i) => {
+          const isRead = prog >= i / beat.words.length;
+          return `<span class="noir-word ${isRead ? "is-read" : ""} ${w.key ? "is-key" : ""}">${w.text}</span>`;
+        })
+        .join("");
     },
     dispose() {
-      illustration.dispose?.();
       shader.dispose();
     },
   };

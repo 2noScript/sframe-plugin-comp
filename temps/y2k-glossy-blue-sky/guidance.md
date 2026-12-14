@@ -9,111 +9,57 @@ duration_s: 8
 narration: false
 ---
 
-[Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
+# 061 · Y2K Glossy Blue Sky (Frutiger Aero)
 
-## 1. One line
-A sparkling-water ad in the 2000s Frutiger Aero style: clear blue sky, green grassy hills, glass bubbles, chrome rings and floating leaves; the bottle cap pops, fizz foams up into a cluster of bubbles, one large bubble holding a goldfish swimming in water floats up into the sky, then the camera tilts up to reveal a glossy glass button carrying the brand name and slogan. Viewers stop because of the crystal-clear, shiny, nostalgic Gen Z feel.
+## 1. Visual Style & Art Direction
+- **Aesthetic**: 2000s Frutiger Aero — crystal-clear, hyper-glossy, optimistic eco-tech minimalism. Every surface is translucent, reflective, or backlit; no flat matte fills.
+- **Lighting & Mood**: High-key midday sunlight from top-left (`12% x, 15% y`) casting soft bloom, 12–14 rotating translucent sunbeams (`opacity 0.25–0.32`), and bright specular crescents on glass spheres and chrome rings.
+- **Surface & Texture Treatment**:
+  - Glass bubbles: radial transparency (clear center, `#D8F4FF` rim, `#FFFFFF` upper-left crescent highlight, subtle `#9CE8FF`/`#E2C6FF` iridescent edge).
+  - Chrome rings: tilted 3D-style tori with multi-stop metallic sky reflection (`#1A6976` → `#FFFFFF` → `#77969A` → `#F2FAFF`).
+  - Grassy hills: layered sine curves with subtle horizontal grass-sheen streaks and flowing semi-transparent white light ribbons.
+  - Typography: rounded geometric sans-serif (`Nunito`, `Quicksand`, `system-ui`), bold `800` weight in deep navy `#0E2A50`, never thin or serif.
 
-## 2. Fits which content
-- Drinks: mineral water, sparkling water, tea, "clean" energy drinks.
-- Products tied to "fresh and clean": moisturizing cosmetics, air/water purifiers, weather apps (guess).
-- Brands targeting Gen Z who like the Y2K/Frutiger Aero aesthetic.
-- Not a fit: dark, heavy, luxurious black-and-gold products.
-- Not a fit: content that needs a lot of text, price lists, lists.
-
-## 3. Content slots
-Examples only show the slot format; do not copy the examples into the video.
-
-| Slot | Required | Limit | Example (neutral) |
-|---|---|---|---|
-| san_pham | yes | 1 transparent container (bottle, jar, glass) | glass bottle of pale blue water, silver cap |
-| nhan_san_pham | yes | name ≤ 12 chars uppercase + description ≤ 16 chars lowercase, with a water-drop icon | <PRODUCT NAME> / sparkling water |
-| linh_vat_bong_bong | yes | 1 creature/small object living inside the large bubble | orange goldfish in a bubble of water |
-| ten_thuong_hieu | yes | ≤ 12 chars, first letter capitalized | <Brand name> |
-| khau_hieu | yes | ≤ 22 chars, lowercase, ending with a period | fresh as after rain. |
-
-## 4. Visual style
-- Sky: a vertical gradient from blue `#2E8BE0` (top) → pale blue `#A8D8F5` (at hill level). The sun in the top-left corner (12% across, 15% down) is a dazzling white glow with 10–14 thin straight white rays at opacity 0.3 radiating across the whole frame.
-- Clouds: fluffy white clusters `#FFFFFF` with pale blue undersides `#D8ECFA`, soft, with faint shadows.
-- Grassy hills: 3–4 layers of rolling bright green hills `#7ED83A` → `#3EAA2A`, with fine grass texture and light bands; by the end of the video the hills drop to the bottom 20%.
-- Light bands: 3–4 thin semi-transparent white curves running across the frame (like wind/light waves), bending in a sine.
-- Glass bubbles: transparent spheres with a white-blue rim, 1 curved white highlight at the upper left, sometimes a light iridescent sheen; sizes 2–12% of the width.
-- Chrome rings: glossy silver tori reflecting the blue sky, 3–4 rings floating at a tilt.
-- Leaves: green leaves `#7EDC4A` with bright veins, floating diagonally.
-- Sparkles: small white 4-point stars scattered everywhere.
-- Bottle: clear glass, pale turquoise water `#8EDDEB` with tiny bubbles, silver cap; a translucent white rounded label, a blue water-drop icon, name in bold navy `#14365A` sans.
-- Closing button: a glossy glass pill: a vertical gradient from white `#F2FAFF` → blue `#7CCBF2`, a bright 3px white edge, a white reflective highlight on the upper half, a soft blue drop shadow. The brand-name text is bold rounded navy `#0E2A50` sans (`'Nunito'` 800), the slogan smaller navy.
-
-## 5. Layout
-| Zone (from top) | Span | Content |
+## 2. Color Palette
+| Role | Hex | Usage |
 |---|---|---|
-| 0–50% | sky | sun at top left, clouds, bubbles, rings, leaves |
-| 50–100% | grassy hills | rolling hills, light bands |
-| 58–92% | bottle | horizontally centered, ~26% of the frame wide, the bottle base cut off at 92% with a faint reflection |
-| 35–55% | fish bubble | diameter ~30% of the width, horizontally centered |
-| 62–75% (end) | glass button | ~82% of the frame wide, ~13% tall, horizontally centered |
-| 78–100% (end) | hills | 1 strip of green left at the bottom |
-Left/right margin 8%.
+| Sky Top | `#2E8BE0` | Upper sky gradient anchor |
+| Sky Horizon | `#A8D8F5` | Lower sky mist & cloud bounce |
+| Sun & Highlight | `#FFFFFF` | Sun core, rays, bubble speculars, sparkles |
+| Cloud Shadow | `#D8ECFA` | Soft underside of layered clouds |
+| Hill Bright | `#7ED83A` | Foreground sunlit grass crest |
+| Hill Deep | `#3EAA2A` | Midground/foreground hill base |
+| Bottle Water | `#8EDDEB` | Pale turquoise sparkling liquid |
+| Goldfish Accent | `#FF7A1A` | Hero creature inside main bubble |
+| Glass Pill Top | `#F2FAFF` | Glossy CTA button upper gradient |
+| Glass Pill Bottom | `#7CCBF2` | Glossy CTA button lower gradient |
+| Brand & Text | `#0E2A50` | High-contrast navy typography |
 
-## 6. Timeline
-| Second | What happens | Motion |
-|---|---|---|
-| 0.0–0.5 | Hook: the full sky-hills-bottle scene is already there, bubbles and chrome rings drift | everything drifts slowly, sun rays rotate lightly |
-| 0.5–1.0 | The bottle cap pops off and flies up, a chain of tiny bubbles sprays from the bottle mouth along a curve | cap flies in an arc, spinning; bubbles ease-out |
-| 1.0–1.5 | The bubbles swell into a cluster of dozens of growing bubbles at 15–45%; one bubble holding water and a goldfish forms in the middle of the cluster | bubbles scale 0→1 with staggered timing |
-| 1.5–2.5 | The cluster of small bubbles bursts into sparkles, leaving the fish bubble floating at 35–50% | burst: scale 1→1.2 + opacity→0, 150ms |
-| 2.5–5.0 | The fish bubble floats gently, the fish swims turning its head left-right inside; the bottle stays still; leaves, rings, bubbles drift | sine float with 3% amplitude, 2s cycle |
-| 5.0–5.5 | Camera tilts up: the hills and bottle slide down; the glass button rises in at 60% | slides 15% of the frame, ease-in-out 0.8s; button faint→clear + scale 0.9→1 |
-| 5.5–6.0 | The button becomes fully clear; the fish bubble floats up past the top of the frame; the bottle slips out of view at the bottom | fish floats out, ease-in |
-| 6.0–8.0 | End frame: glass button at 62–75%, wide sky, bubbles rising continuously, chrome rings spinning | continuous drifting, button still |
+## 3. Layer & Composition Rules
+- **Layer Stack (back to front)**:
+  1. **Sky & Sunbeams**: Vertical sky gradient + top-left radial bloom + rotating light rays.
+  2. **Far Clouds & Light Ribbons**: Soft-edged multi-puff clouds + 3–4 sweeping translucent sine-wave light bands.
+  3. **Rolling Hills (3 depth planes)**: Back hill (desaturated, slower parallax), mid hill, front vibrant hill.
+  4. **Hero Product & Bubbles**: Centered glass bottle (`~26%` width in 9:16, `~14%` in 16:9) with internal fizz; large hero fish-bubble (`~26%` width) rising above bottle mouth.
+  5. **Foreground Accents**: Floating glass bubbles (`2–12%` width), tilted chrome rings, diagonal green leaves (`#7EDC4A`), 4-point white sparkles.
+  6. **DOM Glass Pill CTA**: Centered glossy pill (`~82%` width in 9:16, `~46%` width in 16:9) rising into view on the final tilt-up.
+- **Framing**:
+  - **9:16 (1080×1920)**: Bottle centered at `58–92%` Y; fish bubble at `35–55%` Y; final glass pill at `62–75%` Y with `8%` side margins.
+  - **16:9 (960×540)**: Wide rolling hills across full width; bottle centered slightly right or center (`x=50%`, `y=55–98%`), clouds & chrome rings spread laterally (`15%–85%` X) to fill widescreen; glass pill centered at `y=48%` after tilt-up.
 
-## 7. Motion rules
-- Everything floats and drifts: the dominant motion is rising/slow sideways drifting, soft ease-in-out, no strong bounces.
-- New bubbles are born continuously from the bottom and drift up throughout the video.
-- The chrome rings spin slowly in 3D (1 turn per 4s), the leaves rotate as they float.
-- Camera: nearly still until 5s, then 1 smooth tilt up.
-- No cuts.
-- About every 0.5s there is 1 event during 0.5–2.5s; after that the rhythm slows down to breathe.
+## 4. Motion & Timing Grammar
+- **Deterministic Contract**: `mount(root, { ticksPerSecond, durationTicks })` returns `{ renderFrame({ timeTicks }), dispose() }`. All positions, rotations, scales, and opacities are pure functions of `seconds = timeTicks / ticksPerSecond` (preview `6000ms` compressed choreography, full `8000ms` in production).
+- **Beat Pacing (6s Preview / 8s Full)**:
+  - `0.0–0.6s`: Establishing drift — sun rays rotate (`0.08 rad/s`), clouds & light bands glide, ambient bubbles rise.
+  - `0.6–1.2s`: Cap pop — bottle cap launches upward in a parabolic arc (`y - v0*t + 0.5*g*t^2`) with spin; fizz stream shoots from neck.
+  - `1.2–2.2s`: Bubble burst & hero birth — fizz cluster scales `0 → 1` then pops into sparkles; hero bubble containing water waves and swimming goldfish (`tailAngle = sin(t * 10) * 0.28`) stabilizes at center.
+  - `2.2–4.2s`: Buoyant float — hero bubble bobs (`sin(t * 2.4) * 10px`), chrome rings precess (`ry = cos(t * 1.5)`), leaves glide diagonally.
+  - `4.2–6.0s`: Camera tilt-up — hills & bottle ease downward (`smoothstep`), hero bubble ascends above frame, glossy glass pill scales `0.88 → 1` and fades `0 → 1` cleanly.
 
-## 8. How to build in code
-- It can be done entirely in 2D (canvas/SVG/DOM); 3D is only needed if you want truly spinning chrome rings. But keep the template's soft 3D-render feel: a glow around the sun, bubbles, the glass button (cheap bloom at the end of this section), and clouds/hills in the distance blurrier than the near layers (blurred copy pre-drawn, AUTHORING §10.3).
-- Sky + sun rays: `linear-gradient` + thin white triangles at opacity 0.25 rotating around the sun's center, with soft edges from a gradient along the ray (no `filter: blur` on a layer that rotates over t).
-- Clouds: many overlapping white circles, with a pale blue gradient on the underside, drawn once onto a canvas (distant clouds also get a blurred `filter="blur(6px)"` copy once in setup), and each frame only the position shifts.
-- Hills: an SVG path from a sum of sines, filled with a gradient; the grass texture is a striped noise texture (value noise stretched along the horizontal axis) drawn once with a canvas in setup, overlaid at opacity 0.15 — do not use `feTurbulence` (AUTHORING §10.8).
-- Bubbles: an SVG circle filled with a `radial-gradient`, transparent in the middle, deepening toward a blue-white rim (stop 85% opacity 0, 100% opacity 0.6), + 1 curved white highlight path; the iridescent sheen via a `conic-gradient` masking the rim at opacity 0.15.
-- Chrome rings: a thick-stroked ellipse with a multi-stop linear gradient of silver gray-white-blue; fake 3D spin by changing `ry` with `cos(t)`. Or three.js `TorusGeometry` + `MeshStandardMaterial` metalness 1, roughness 0.1 with a sky-gradient env map.
-- Fish bubble: a round clip containing a blue water background with waves (sine path) + an SVG fish (orange gradient body, tail fin flapping with `rotate(sin(t·8)·15°)`); overlay a glass bubble layer on top.
-- Bottle: an SVG glass path, a gradient for the water, the tiny bubbles are white dots drifting up inside the bottle-body clip-path.
-- Glass button: `border-radius: 999px`, `background: linear-gradient(#F2FAFF, #7CCBF2)`, `box-shadow: inset 0 2px 0 #fff, 0 10px 30px rgba(40,120,200,.35)`, the highlight layer is a `::before` white ellipse at opacity 0.7 on the upper half.
-- Glow (cheap bloom): draw the bright objects (sun, bubble highlights, button rim) onto 1 canvas a quarter of the frame size (270×480) and then `globalCompositeOperation = 'lighter'; drawImage(small, 0, 0, 1080, 1920)` — scaling up blurs it by itself (AUTHORING §10.2). Do not duplicate the whole frame + `blur(20px)` + `mix-blend-mode: screen`.
-
-## 9. Sound (suggested)
-Bright synth-pop music, crystal chimes, a Y2K feel. A "pop" as the cap pops at 0.5s, a gas-release "fsssh" 0.5–1.5s, a crackling chain of bursting bubbles 1.5–2.5s, a watery "bloop" when the fish appears, a sparkle when the glass button appears at 5.0s. No narration; a whispered voice reading the slogan at 5.5s may be added (guess).
-
-## 10. When content runs longer than 8 seconds
-Keep the sky, hills, bubbles and chrome rings throughout. Each product benefit is 1 large bubble holding 1 image (a fish, a mint leaf, a lemon slice, a water drop) floating up from the bottle, each bubble for 2–3s. Transition between bubbles by letting the old bubble float out past the top of the frame. The closing glass button comes only at the end, after the tilt up.
-
-## 11. Don't
-- Don't use flat design or opaque colors; everything must be glossy, clear and highlighted.
-- Don't use dark colors or warm orange-red tones as the background.
-- Don't leave the frame without bubbles or let elements stand still.
-- Don't use thin fonts, serif fonts or too much text.
-- Don't cut; just the one tilt up.
-
-## 12. Self-check
-- Does the 0.0s frame have a blue sky with sun rays, green hills, the product bottle in the middle, bubbles and chrome rings?
-- Do the bubbles have a bright rim and a curved glass-like highlight?
-- Is there a cap pop and a cluster of bubbles foaming up?
-- Is there 1 large bubble with a creature/object moving inside it?
-- Does the end frame have a glossy glass pill button with 2 lines of bold rounded navy text?
-- Are the bubbles still drifting up in the end frame?
-
-## Xem trước mẫu Comp 16:9
-
-Mẫu **061 · Trời xanh năm 2000** dài 6 giây. Bong bóng và vòng crôm lơ lửng trên phông đồi xanh, với highlight sáng ở mép.
-
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
-
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ ánh lóa trên kính và nền trời. Vệt phản quang crôm và bokeh khúc xạ chạy quanh cụm kính. DOM đặt nhãn hoặc tiêu đề cùng tỷ lệ với cảnh. [Mã lớp đồ họa](preview/graphics.js)
+## 5. Customizable Slots & Invariants
+- **Slots**:
+  - `san_pham`: Transparent bottle/jar/can with sparkling liquid.
+  - `nhan_san_pham`: Product name (`<= 12` chars uppercase) + subtitle (`<= 16` chars lowercase).
+  - `linh_vat_bong_bong`: Small creature/object inside hero bubble (goldfish, mint leaf, citrus slice).
+  - `ten_thuong_hieu` & `khau_hieu`: Brand name (`<= 12` chars) + tagline (`<= 22` chars) on final glass pill.
+- **Invariants**: Never replace glossy gradients with flat opaque fills; never use dark/warm-red backgrounds; keep continuous upward bubble drift and top-left sun bloom across every frame.

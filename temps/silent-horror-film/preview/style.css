@@ -1,12 +1,16 @@
-.comp-template-scene {
+.silent-stage {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: block;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
+  background: #050505;
+  font-family: "Playfair Display", Georgia, serif;
+  user-select: none;
 }
 
-.template-painted-layer,
-.template-shader-layer {
+.silent-svg,
+.silent-grain {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -15,24 +19,73 @@
   pointer-events: none;
 }
 
-.template-caption {
+.silent-card {
   position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
+  left: 50%;
+  bottom: 6%;
+  transform: translateX(-50%);
+  padding: 5px;
+  background: rgba(11, 14, 20, 0.88);
+  border: 2px solid #8fa3c4;
   pointer-events: none;
 }
 
-.template-caption-note {
-  padding: .25em .6em;
-  border-left: .18em solid #d3a381;
-  background: rgb(66 47 64 / 77%);
+.silent-card-inner {
+  padding: 8px 26px;
+  border: 1.5px solid #8fa3c4;
+  color: #c9d4e6;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.silent-intertitle {
+  position: absolute;
+  inset: 0;
+  background: #050505;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.inter-frame {
+  width: 78%;
+  height: 78%;
+  border: 3px solid #b89b6a;
+  outline: 1.5px solid #b89b6a;
+  outline-offset: -9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 32px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.inter-eye {
+  color: #b89b6a;
+  font-size: 22px;
+}
+
+.inter-lines {
+  color: #d9c39a;
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.14;
+  letter-spacing: 0.1em;
+}
+
+.inter-end {
+  color: #b89b6a;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.inter-q {
+  color: #ffe7b0;
+  opacity: 0;
 }

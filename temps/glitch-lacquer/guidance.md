@@ -105,12 +105,9 @@ Keep the lacquer ground, gold-line frame and HUD throughout. Each 6–8s scene g
 - At the 5.6s frame is the image cleanly locked, the gold sharp, HUD 04/04?
 - Does the gold serif title have the red/blue offset shadows, all letters intact, nothing overflowing?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **112 · Sơn mài lệch màu** dài 6 giây. Trăng vỏ trứng rạn và sen vàng nằm trên nền sơn mài. Các kênh tạt sang hai bên rồi trở về hình sen.
-
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
-
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ nhiễu dọc các dải sơn mài. Các vệt quét có màu lệch pha và đứt theo từng hàng trước lúc hình nhập lại. DOM đặt nhãn hoặc tiêu đề cùng tỷ lệ với cảnh. [Mã lớp đồ họa](preview/graphics.js)
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Glossy deep vermilion-black lacquer ground (`#5A140C` → `#0B0302`) with double `#B8893A` gold frame, cracked eggshell moon (`#E8DFC6` + `#2A0D08` cracks), and gold-leaf lotus (`#E6B84C` / `#F7D774`) painted on an offscreen `960x540` Canvas2D, sampled by a WebGL2 RGB-split + horizontal scanline shader (`960x540`), with live HUD readouts (`R/G/B` offset + `BEAT LOCK`) and bottom serif title.
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` initializes `.lacquer-canvas` (Canvas2D source) and `.lacquer-shader` (WebGL2 `960x540` texture sampler), returning `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, drives RGB-channel glitch & horizontal band tears (`0.8–4.1s`), locks cleanly back onto beat `04/04` at `4.1s`, and updates HUD text.
+  - `dispose()` frees WebGL texture, buffer, and program. No `requestAnimationFrame` or unseeded randomness.

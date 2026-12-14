@@ -110,6 +110,33 @@ Each "catalog page" holds 3 outfit-change beats (~5s). Move to a new page with a
 - Is the headline black serif + a brick-red italic line, complete, and inside the page frame?
 - Does the 7.5s frame have the dashed-outline CTA coupon and the channel name?
 
+## 13. AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: Nostalgic cream paper-doll fashion catalog page with hand-cut white paper margins (`10–14px`), fold-over shoulder tabs, and soft paper drop shadows.
+- **Cut-Out & Print Treatment**: Flat warm pigments (`#DCA93A`, `#7FAE8E`, `#2F5D8C` stripes, `#B4472F` brick-red accents) with zero black outlines on the doll; thick `#FFFAF0` paper-cut edges and dashed `#8A6A4A` template cards.
+- **Lighting & Mood**: Warm daylight editorial nostalgia on `#F0E3CF` cream stock with subtle `rgba(42,29,19,0.18)` offset drop shadows.
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Catalog Page | `#F0E3CF`, `#C9AB86`, `#FFFAF0` | Cream page, border frame, cut-out margins & tabs |
+| Ink & Typography | `#2A1D13`, `#8A6A4A`, `#B4472F` | Playfair Display headline, sub-labels, brick-red accent |
+| Doll & Outfits | `#EAC09B`, `#DCA93A`, `#E9B949`, `#7FAE8E`, `#2F5D8C` | Skin tone, mustard checks, sage dress, blue stripes |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Cream catalog page + `#C9AB86` inner frame, (2) Left & right waiting outfit cards, (3) Center paper doll on trapezoid card-stock base, (4) Animated outfits flying in & folding shoulder tabs, (5) DOM catalog header, Playfair title, price tag, beat badge.
+- **9:16 Framing**: Header at `4–10%`, headline at `16–32%`, centered doll `35–90%`, waiting outfits on left/right (`42–65%`), price tag & beat badge at `72–80%` (5% margin).
+- **16:9 Framing (960×540)**: Header at `5%`, title at `12%`, centered doll at `(480, 290)` flanked by waiting outfits at `x: 200` and `x: 760`.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Outfit flight paths, tab-fold compression, and beat counter derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Easing**: `easeOutBack` (`c = 1.70158`) for outfits snapping onto the doll on musical beats (`t = 1.0s`, `t = 3.2s`), followed by shoulder-tab fold-down.
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: `tieu_de`, `dong_nho`, `trang_phuc` (outfit styles), `nhan_gia`, `nhip_beat`, `kenh`, `cta`.
+- **Invariants**: Framed cream catalog page, thick white paper-cut margins with fold tabs, center paper doll on trapezoid base swapping outfits on beat.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **137 · Búp bê đổi áo** dài 6 giây. Ba bộ giấy có tab vai lần lượt trượt khớp lên búp bê, giữ nguyên hình bóng trên bệ.

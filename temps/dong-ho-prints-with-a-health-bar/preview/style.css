@@ -1,32 +1,142 @@
-.comp-template-scene {
+.comp-scene {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: block;
   overflow: hidden;
+  background: #efe2c2;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
 }
 
-.template-painted-layer,
-.template-shader-layer {
+.comp-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.comp-hud {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
   pointer-events: none;
 }
 
-.template-caption {
+.rpg-top {
   position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
+  left: 5%;
+  right: 5%;
+  top: 5.5%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lv-box {
+  width: 56px;
+  height: 56px;
+  background: #2e5f63;
+  border: 3.5px solid #1d1712;
+  color: #f6ecd2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 4px 4px 0 #1d1712;
+}
+
+.lv-box span {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.lv-box strong {
+  font-size: 22px;
   line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
-  pointer-events: none;
+}
+
+.bars-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bar-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #1d1712;
+}
+
+.hp-bar {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: #f6ecd2;
+  border: 3px solid #1d1712;
+}
+
+.hp-bar i {
+  display: block;
+  height: 11px;
+  background: #b8262a;
+}
+
+.hp-bar i.off {
+  background: rgba(29, 23, 18, 0.15);
+}
+
+.exp-bar {
+  height: 8px;
+  background: #f6ecd2;
+  border: 2.5px solid #1d1712;
+}
+
+.exp-fill {
+  height: 100%;
+  width: 30%;
+  background: #e3a51c;
+}
+
+.dialogue-box {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 5.5%;
+  padding: 14px 20px;
+  background: #f6ecd2;
+  border: 4px solid #1d1712;
+  box-shadow: 6px 6px 0 #1d1712;
+}
+
+.name-tag {
+  position: absolute;
+  left: 16px;
+  top: -15px;
+  padding: 2px 12px;
+  background: #2e5f63;
+  border: 3px solid #1d1712;
+  color: #f6ecd2;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.dialogue-text {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1d1712;
+}
+
+.dialogue-arrow {
+  position: absolute;
+  right: 16px;
+  bottom: 10px;
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid #b8262a;
 }

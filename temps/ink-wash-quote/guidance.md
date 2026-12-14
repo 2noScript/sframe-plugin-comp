@@ -136,3 +136,28 @@ Comp mẫu dài 6 giây. Các mốc dựng trong hướng dẫn trên dùng kị
 ### Lớp đồ họa của preview
 
 Vùng sương và rìa mực loang nhẹ trong các dải núi xa qua shader. [Mã lớp đồ họa](preview/graphics.js)
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: Monochrome East Asian sumi-e ink-wash painting on warm cream rice paper, with organic variable-width brush strokes (thick ink head, frayed tapering tail) and a single vermilion seal stamp.
+- **Lighting & Texture**: Procedural WebGL2 rice-paper grain and drifting mist layers (`>= 40%` negative space), soft `#8C887E` mountain wash bleeding downward, and zero harsh vector uniformity.
+- **Typography**: Italic serif (`Playfair Display` / `Georgia, serif`) in deep sumi ink `#1C1A17` for the quote; small tracked uppercase for author attribution beside the red seal.
+
+### Color Palette
+- Rice paper & mist: `#F4EFE4` (paper base), `#E8E1D3` (mist bands), `#C9C3B8` (distant mountain wash)
+- Sumi ink: `#1C1A17` (primary brush & quote), `#4A463F` (midground wash), `#8C887E` (soft bleed)
+- Sole accent: `#B83227` (vermilion chop seal)
+
+### Layer & Composition Rules
+- **Background**: WebGL2 paper grain, pale sun, distant misty ridges, and drifting horizontal fog (`960×540` 16:9; `1080×1920` 9:16).
+- **Midground**: SVG brush-drawn ridge stroke, winding trail, rolling boulder obstacle, detour path, pine tree, and tiny conical-hat traveler.
+- **Foreground**: Two-line italic serif quote in the lower breathing space + author name + vermilion SVG seal.
+
+### Motion & Timing Grammar
+- **Brush reveal**: Ridge, trail, and detour paths reveal via `stroke-dashoffset` (`L * (1 - p)`).
+- **Obstacle & traveler**: Boulder rolls down (`angle = distance / radius`), blocking the first path before the detour draws and the traveler climbs via `getPointAtLength`.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: Quote lines (`cau_trich_dan`), author (`tac_gia`), seal glyph, and mountain/detour metaphor.
+- **Invariants**: Maintain strict monochrome ink + cream paper + single vermilion seal palette, `>= 40%` misty negative space, and stroke-drawn reveals rather than pop-ins.

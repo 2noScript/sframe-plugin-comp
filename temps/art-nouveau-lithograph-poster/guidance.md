@@ -114,12 +114,9 @@ Each product/season is one "poster plate" keeping the arched frame, halo and nam
 - Are there falling leaves in the second half of the video?
 - Does the end frame have a 2-line gold ribbon and a name plate with all its text?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **101 · Vườn dưới vòm** dài 6 giây. Cụm lá mở quanh nhân vật và hào quang chấm in quay chậm bên trong khung vòm.
-
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
-
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ hạt bìa in thạch bản. DOM đặt nhãn hoặc tiêu đề cùng tỷ lệ với cảnh. [Mã lớp đồ họa](preview/graphics.js)
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Centered Mucha-style lithograph poster (`x: 220..740`, `y: 16..524`) on aged cream paper (`#E8DFC6`) with Canvas2D paper grain (`960x540`), moss-green arched frame (`#2E6A5A`), mint sky (`#A8CBA8`), jade hills (`#2E7A6A`), rotating cream-gold halo (`#E8D8A0`), Art Nouveau maiden (`#B86A2A` hair, `#F4EEE0` dress), blooming lavender iris (`#9A8AD8` / `#6A5AB0`), drifting leaves, and moss-green `"ROSE & LEAF"` name plate + `"WEDDING PACKAGES"` gold ribbon.
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` initializes `.paper-canvas` (`960x540`) and returns `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, rotates the halo (`8 deg/s`), blooms and settles the iris bouquet (`0.4–3.2s`), animates deterministic falling leaves, and reveals the name plate + ribbon (`3.4–4.65s`).
+  - `dispose()` releases offscreen paper canvas. No `requestAnimationFrame` or unseeded randomness.

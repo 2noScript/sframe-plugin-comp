@@ -1,32 +1,85 @@
-.comp-template-scene {
+.comp-scene {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: block;
   overflow: hidden;
+  background: #5e3f28;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
 }
 
-.template-painted-layer,
-.template-shader-layer {
+.comp-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.comp-hud {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
   pointer-events: none;
 }
 
-.template-caption {
+.sticker {
   position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
-  pointer-events: none;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 5px solid #ffffff;
+  font-family: "Bungee", "Be Vietnam Pro", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  box-shadow: 0 7px 10px rgba(0, 0, 0, 0.38);
+}
+
+.s-yellow { left: 14%; top: 13%; background: #ffd21f; color: #141414; transform: rotate(-10deg); }
+.s-blue   { left: 41%; top: 10%; background: #2f7bff; color: #ffffff; transform: rotate(4deg); }
+.s-pink   { right: 13%; top: 14%; background: #ff4f9a; color: #ffffff; transform: rotate(11deg); }
+.s-purple { left: 16%; bottom: 13%; background: #8b5cf6; color: #ffffff; transform: rotate(-6deg); }
+.s-cyan   { right: 15%; bottom: 12%; background: #16c6d6; color: #141414; transform: rotate(7deg); }
+
+.headline-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 62%;
+  padding: 24px 32px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #fff6dc 88%, #cfc6ad 100%);
+  border: 7px solid #ffffff;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.48);
+  text-align: center;
+}
+
+.breaking-tag {
+  position: absolute;
+  left: -14px;
+  top: -18px;
+  padding: 5px 16px;
+  background: #e8262b;
+  border: 4px solid #ffffff;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  transform: rotate(-4deg);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
+}
+
+.hl-main {
+  font-family: "Anton", Impact, system-ui, sans-serif;
+  font-size: 46px;
+  line-height: 1.05;
+  color: #141414;
+  letter-spacing: 0.02em;
+}
+
+.hl-main em {
+  font-style: normal;
+  color: #e8262b;
+}
+
+.hl-sub {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #3b3b3b;
 }

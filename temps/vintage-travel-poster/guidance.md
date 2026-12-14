@@ -116,7 +116,13 @@ Keep the paper frame, the title and the color palette. Each leg of the route is 
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **033 · Chuyến tàu đèo cao** dài 6 giây. Tàu đi xuyên dải mây trước hai đỉnh tuyết. Mặt trời và tia quạt giữ chất áp phích du lịch cổ.
+Mẫu **033 · Áp phích du lịch cổ điển** dài 6 giây (`960×540`, 16:9). Tàu hỏa kem-ngọc bích lao ra từ biển mây qua cầu giàn thép dưới mặt trời tỏa quạt 18 tia, núi tuyết ngọc lam nhiều lớp parallax, khói tàu cuộn tròn, ba thẻ hành lý đong đưa nảy số và hạt giấy in lụa cổ.
+
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
+
+- **Tỷ lệ 9:16 (1080×1920)**: Khung giấy kem viền mỏng; tiêu đề script ở 8–14%, phụ đề ở 21–24%, trời-núi-tàu ở 30–66%, 3 thẻ hành lý ở 70–82%, vé tập ở 82–92%.
+- **Tỷ lệ 16:9 (960×540)**: Bố cục ngang trải rộng 6 lớp chiều sâu (tia nắng, mặt trời halftone, núi tuyết xa, đồi cây gần, cầu giàn + tàu, mây tiền cảnh + 3 thẻ hành lý).
+- **Tính tất định (`timeTicks`)**: Góc xoay tia nắng, vị trí tàu, vòng khói, đong đưa thẻ và số đếm tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`; hạt giấy vẽ một lần khi `mount()`, có `dispose()`.
 
 Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
 

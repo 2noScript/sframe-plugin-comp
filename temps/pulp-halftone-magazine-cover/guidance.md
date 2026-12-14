@@ -118,12 +118,9 @@ Each "magazine issue" is a 6–8s screen with a different monster (ant, cockroac
 - Is the stamp tilted, with bleeding, holey ink?
 - Does the end frame have a yellow starburst badge with a red outline, with the brand name, trade and closing line?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **095 · Quái vật đêm** dài 6 giây. Quái vật bật vào bìa chấm tram lệch màu. Tem đỏ đóng vào góc trên các lớp giấy cũ.
-
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
-
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ tram lệch bản in bìa tạp chí. DOM đặt nhãn hoặc tiêu đề cùng tỷ lệ với cảnh. [Mã lớp đồ họa](preview/graphics.js)
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Centered 1950s pulp magazine cover (`x: 190..770`, `y: 14..526`) on `#241814` dark backing with Canvas2D halftone dot screen (`960x540`), red star header strip (`#C8262C`), misregistered `"SCREAMS"` masthead (`#F0C63A` + `#C8262C` offset), `"5¢"` price badge, jade kitchen wall (`#7FB3A2`), plum floor (`#6E4A6A`), giant ant monster (`#8A3A26`), trembling orange cat, yellow-suited exterminator, puffing spray cloud, `"...THE END."` stamp, and `"ACME PEST CONTROL"` starburst badge.
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` initializes `.halftone-canvas` (`960x540`) and returns `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` computes `t = timeTicks / ticksPerSecond` and deterministically animates ant menace/retreat, cat shiver, exterminator entry (`1.4–2.1s`), spray cloud (`2.1–3.7s`), `"...THE END."` stamp slam (`3.8–4.15s`), and starburst badge (`4.5–4.9s`).
+  - `dispose()` releases offscreen halftone canvas. No `requestAnimationFrame` or unseeded randomness.

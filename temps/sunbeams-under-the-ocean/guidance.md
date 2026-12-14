@@ -100,6 +100,36 @@ Keep the water background, sunbeams, bottom wave strip and subtitle style throug
 - Don't let the whale swim across the frame fast; it is nearly stationary.
 
 ## 12. Self-check
+- Run `sframe fingerprint preview` and `sframe validate-comp preview --json`.
+- Verify `renderFrame({ timeTicks })` is 100% deterministic across seeks and `dispose()` cleans up WebGL2 buffers and programs.
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: Serene underwater nature documentary combining a volumetric WebGL2 ocean shader with soft vector marine illustration and delicate poetic typography.
+- **Lighting & Texture**: Surface caustics ripple across the top 30% of the water column and along the whale's back; 12+ soft diagonal god rays fan down and fade by 75% depth; sparse marine snow particles drift upward/diagonally.
+- **Typography**: `Playfair Display` (or `Georgia, serif`) italic 400 for poetic subtitles without outlines or boxes; `JetBrains Mono` 600 for the `12 Hz` acoustic ring badge.
+
+### Color Palette
+- Ocean depth gradient: `#7FE3E8` (surface) → `#2E8FA6` (25%) → `#1A5C78` (58%) → `#06121E` (abyss)
+- Sunbeams & caustics: `#C8FAFF` / `#BFF4FF`
+- Hero whale: `#6C8291` → `#3C5261` (back), `#D9E4EA` → `#9CB2BF` (grooved belly), `#DCE8EE` (pectoral fin)
+- Distant pod: `#183446`
+- Acoustic rings & waveform: `#D8FBFF`, `#9FC7D2`
+- Subtitles: `#EAF4F7`
+
+### Layer & Composition Rules
+- **Background**: Full-bleed WebGL2 shader (`960×540` 16:9 preview; `1080×1920` 9:16 Comp) rendering depth gradient, surface caustics, god rays, and marine snow.
+- **Midground**: Distant pod silhouettes parallaxing slowly; hero whale centered horizontally (`~45%–57%`) with expanding glowing `12 Hz` acoustic rings radiating from its head.
+- **Foreground**: Poetic italic serif subtitles at `bottom: 11%` and a thin oscillating acoustic waveform strip along `y = 508` (`bottom: 6%`).
+
+### Motion & Timing Grammar
+- **Whale glide**: Smooth horizontal drift (`mix(548, 438, smooth(0, 6, s))`) + gentle vertical sine bobbing (`±9px`) and pitch (`±2.2°`).
+- **Acoustic rings**: 3 staggered rings cycling phase `(s * 0.42 + i / 3) % 1` from `r=18` to `r=143` with sinusoidal fade-in/out; `12 Hz` badge rides the lead ring.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }` with all shader uniforms, SVG transforms, waveform paths, and word opacities derived from `s = timeTicks / ticksPerSecond`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `nhan_vat_chinh` (marine creature), `nhan_vat_phu` (distant silhouettes), `nhan_song` (frequency/metric tag), and `cau_1`..`cau_ket` poetic lines.
+- **Invariants**: Maintain turquoise-to-abyss vertical gradient, volumetric sunbeams fading before bottom, wavy glowing acoustic rings, and outline-free italic serif subtitles.
 - Does the top of the frame have bright caustics and ≥ 8 vertical sunbeams?
 - Is the whale ≥ 70% of the frame wide, head facing right, sitting between 35–55% of the height?
 - From 1s on, is there at every moment at least 1 thin wave ring with a monospace label expanding?

@@ -1,141 +1,200 @@
 import * as THREE from "three";
 
-const clamp = (value) => THREE.MathUtils.clamp(value, 0, 1);
-const mix = THREE.MathUtils.lerp;
-const ease = (seconds, from, until) => {
-  const progress = clamp((seconds - from) / (until - from));
-  return progress * progress * (3 - 2 * progress);
-};
-const random = (index) => {
-  const value = Math.sin(index * 218.47 + 19.53) * 15731.743;
-  return value - Math.floor(value);
-};
+const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+const easeInOut = (t) => t * t * (3 - 2 * t);
 
 export function mount(root, { ticksPerSecond }) {
   const canvas = root.querySelector("[data-stage]");
+  const pillBefore = root.querySelector("[data-pill-before]");
+  const pillMid = root.querySelector("[data-pill-mid]");
+  const pillAfter = root.querySelector("[data-pill-after]");
+  const popEl = root.querySelector("[data-pop]");
+  const bottomEl = root.querySelector("[data-bottom]");
+  const fillEl = root.querySelector("[data-fill]");
   if (!canvas) throw new Error("Missing Three.js Comp canvas");
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: false, preserveDrawingBuffer: true });
-  renderer.setSize(canvas.width, canvas.height, false);
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color("#b68eb7");
-  const camera = new THREE.PerspectiveCamera(36, canvas.width / canvas.height, .05, 160);
-  const key = new THREE.DirectionalLight("#fff0dd", 2.55);
-  key.position.set(-5, 9, 6);
-  scene.add(key, new THREE.HemisphereLight("#eef2ff", "#6a546d", 1.45));
 
-  const materials = new Map();
-  const shaderMaterials = new Set();
-  function matte(color) {
-    if (!materials.has(color)) materials.set(color, new THREE.MeshLambertMaterial({ color }));
-    return materials.get(color);
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    alpha: false,
+    antialias: true,
+    preserveDrawingBuffer: true,
+  });
+  renderer.setSize(canvas.width, canvas.height, false);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color("#f9d5e5");
+
+  const camera = new THREE.PerspectiveCamera(35, canvas.width / canvas.height, 0.1, 60);
+  camera.position.set(0, 1.35, 8.8);
+  camera.lookAt(0, 0.45, 0);
+
+  const key = new THREE.DirectionalLight("#fff5fa", 1.8);
+  key.position.set(-4, 7, 6);
+  scene.add(key);
+  scene.add(new THREE.HemisphereLight("#ffe4f2", "#c4b5fd", 1.35));
+
+  const pastel = (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.68 });
+
+  // Pastel candy hills
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(24, 16), pastel("#fbcfe8"));
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -1.0;
+  scene.add(ground);
+
+  for (const [hx, hz, hr, col] of [
+    [-4.5, -4, 3.2, "#e9d5ff"],
+    [4.6, -4.5, 3.6, "#ddd6fe"],
+    [0, -5.5, 4.0, "#f5d0fe"],
+  ]) {
+    const hill = new THREE.Mesh(new THREE.SphereGeometry(hr, 24, 16), pastel(col));
+    hill.scale.set(1.4, 0.55, 0.8);
+    hill.position.set(hx, -1.0, hz);
+    scene.add(hill);
   }
-  function mesh(geometry, material, x = 0, y = 0, z = 0, parent = scene) {
-    const item = new THREE.Mesh(geometry, typeof material === "string" ? matte(material) : material);
-    item.position.set(x, y, z);
-    parent.add(item);
-    return item;
-  }
-  const box = (w, h, d, material, x, y, z, parent) => mesh(new THREE.BoxGeometry(w, h, d), material, x, y, z, parent);
-  const ball = (r, material, x, y, z, parent) => mesh(new THREE.SphereGeometry(r, 32, 18), material, x, y, z, parent);
-  const cylinder = (r1, r2, h, material, x, y, z, parent, segments = 32) => mesh(new THREE.CylinderGeometry(r1, r2, h, segments), material, x, y, z, parent);
-  const torus = (r, width, material, x, y, z, parent, arc = Math.PI * 2) => mesh(new THREE.TorusGeometry(r, width, 10, 48, arc), material, x, y, z, parent);
-  function group(x, y, z, parent = scene) {
-    const result = new THREE.Group();
-    result.position.set(x, y, z);
-    parent.add(result);
-    return result;
-  }
-  function view(x, y, z, targetX = 0, targetY = 0, targetZ = 0) {
-    camera.position.set(x, y, z);
-    camera.lookAt(targetX, targetY, targetZ);
-  }
-  function shader(fragment, color, accent, { transparent = false } = {}) {
-    const material = new THREE.ShaderMaterial({
+
+  // Mint Candy Grooming Van in center
+  const van = new THREE.Group();
+  van.position.set(0, 0.25, -0.4);
+  const vanBody = new THREE.Mesh(new THREE.BoxGeometry(2.8, 1.9, 1.8), pastel("#6ee7b7"));
+  vanBody.position.y = 0.2;
+  const vanRoof = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 2.8, 20), pastel("#a7f3d0"));
+  vanRoof.rotation.z = Math.PI / 2;
+  vanRoof.position.y = 1.15;
+  const vanDoor = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.4, 0.12), pastel("#2A1E3A"));
+  vanDoor.position.set(0, -0.05, 0.92);
+  van.add(vanBody, vanRoof, vanDoor);
+  scene.add(van);
+
+  // Shell-textured Fluffy Sphere Character (14 layers within 18-layer budget)
+  const fluffGroup = new THREE.Group();
+  const sphereGeo = new THREE.SphereGeometry(0.75, 24, 18);
+  const LAYERS = 14;
+  const furUniforms = {
+    uClean: { value: 0 },
+  };
+
+  for (let i = 0; i < LAYERS; i++) {
+    const layerRatio = i / (LAYERS - 1);
+    const furMat = new THREE.ShaderMaterial({
       uniforms: {
-        tint: { value: new THREE.Color(color) },
-        accent: { value: new THREE.Color(accent) },
-        seconds: { value: 0 },
+        uLayer: { value: layerRatio },
+        uClean: furUniforms.uClean,
       },
       vertexShader: `
-        varying vec2 vSurface;
-        varying vec3 vDirection;
+        uniform float uLayer;
+        uniform float uClean;
+        varying vec2 vUv;
+        varying vec3 vNormal;
         void main() {
-          vSurface = uv;
-          vDirection = normalize(normalMatrix * normal);
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          vUv = uv;
+          vNormal = normalize(normalMatrix * normal);
+          float len = mix(0.22, 0.16, uClean);
+          vec3 pos = position + normal * (uLayer * len);
+          pos.y -= (1.0 - uClean) * uLayer * 0.08;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
         }
       `,
       fragmentShader: `
-        uniform vec3 tint;
-        uniform vec3 accent;
-        uniform float seconds;
-        varying vec2 vSurface;
-        varying vec3 vDirection;
-        ${fragment}
+        uniform float uLayer;
+        uniform float uClean;
+        varying vec2 vUv;
+        varying vec3 vNormal;
+        float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        void main() {
+          float n = hash(floor(vUv * 150.0));
+          if (uLayer > 0.01 && n < uLayer * 0.92) discard;
+          vec3 dirtyCol = mix(vec3(0.32, 0.22, 0.16), vec3(0.58, 0.44, 0.34), uLayer);
+          vec3 cleanCol = mix(vec3(0.92, 0.94, 0.98), vec3(1.0, 1.0, 1.0), uLayer);
+          float rim = pow(1.0 - max(0.0, vNormal.z), 2.2) * uClean * 0.25;
+          gl_FragColor = vec4(mix(dirtyCol, cleanCol, uClean) + rim, 1.0);
+          #include <colorspace_fragment>
+        }
       `,
-      transparent,
-      side: THREE.DoubleSide,
-      depthWrite: !transparent,
     });
-    shaderMaterials.add(material);
-    return material;
+    const shell = new THREE.Mesh(sphereGeo, furMat);
+    fluffGroup.add(shell);
   }
+  scene.add(fluffGroup);
 
-  const enamel = shader(`void main(){
-    float edge = pow(1.-abs(normalize(vDirection).z),2.);
-    float moving = .5+.5*sin(vSurface.y*16.-seconds*3.);
-    gl_FragColor=vec4(mix(tint,accent,edge*.55+moving*.17),1.);
-    #include <colorspace_fragment>
-  }`,"#9871a2","#fbd2df");
-  box(14,.2,8,"#c18eb8",0,-.16,0);
-  box(3,2.47,2.01,enamel,0,1.25,-.55);
-  const opening = torus(.82,.12,"#efbfdb",0,1.25,.54);
-  ball(.78,"#63496e",0,1.25,.36).scale.z=.24;
-  for (let i=0;i<7;i++) ball(.09,i%2 ? "#eec7cd" : "#e4a47c",-.83+i*.28,2.40,.57);
-  function fluff(colors) {
-    const pile=group(0,.75,1.16);
-    for(let index=0;index<95;index++){
-      const angle=index*2.39996;
-      const y=.80*(2*random(index)-1);
-      const radius=Math.sqrt(.66-y*y);
-      ball(.12+random(index+140)*.10,colors[index%3],radius*Math.cos(angle),y,radius*Math.sin(angle),pile);
-    }
-    for (const x of [-.22,.23]) ball(.08,"#624763",x,.11,.80,pile);
-    return pile;
-  }
-  const dusty=fluff(["#97737c","#b7888f","#a47f96"]);
-  const clean=fluff(["#efcfde","#f9e7df","#fff1e1"]);
-  const foam=Array.from({length:24},(_,i)=>ball(.075+random(i+4)*.11,i%2?"#dde5ec":"#edc9e6"));
-  function pose(t){
-    dusty.position.x=mix(-4.0,-.12,ease(t,.2,2.8));
-    dusty.rotation.z=-2*ease(t,.2,2.8);
-    dusty.visible=t<2.80;
-    clean.visible=t>=2.67;
-    clean.position.x=mix(.12,3.45,ease(t,2.67,5.8));
-    clean.position.y=.82+.12*Math.sin(t*7.3);
-    opening.scale.setScalar(1+.05*Math.sin(t*6));
-    foam.forEach((bubble,i)=>{
-      const p=(t*.48+i/24)%1;
-      bubble.position.set(Math.sin(i*6.3)*1.55*p,p*2.9,.7+.7*p);
-      bubble.visible=t>1.55 && t<4.91;
-    });
-    view(4.5,3.55,12.5,.2,.9,0);
+  // Iridescent Fresnel Bubbles
+  const bubbles = [];
+  const bubbleMat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    uniforms: { uTime: { value: 0 } },
+    vertexShader: `varying vec3 vN; void main(){ vN=normalize(normalMatrix*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+    fragmentShader: `
+      uniform float uTime; varying vec3 vN;
+      void main() {
+        float fres = pow(1.0 - abs(vN.z), 2.5);
+        vec3 col = 0.5 + 0.5 * cos(vec3(0.0, 2.0, 4.0) + fres * 6.0 + uTime);
+        gl_FragColor = vec4(col, fres * 0.75 + 0.12);
+        #include <colorspace_fragment>
+      }
+    `,
+  });
+  for (let i = 0; i < 8; i++) {
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 12), bubbleMat);
+    scene.add(b);
+    bubbles.push({ mesh: b, x: (i - 3.5) * 1.1, phase: i * 0.65 });
   }
 
   return {
     renderFrame({ timeTicks }) {
-      const seconds = timeTicks / ticksPerSecond;
-      for (const material of shaderMaterials) material.uniforms.seconds.value = seconds;
-      pose(seconds);
+      const t = timeTicks / ticksPerSecond;
+      bubbleMat.uniforms.uTime.value = t;
+
+      // 0 - 1.8s: muddy ball rolls into van; 1.8 - 3.4s: van shakes; 3.4 - 6.0s: clean fluffy ball bounces out
+      const inVan = t >= 1.75 && t < 3.45;
+      const isClean = t >= 3.45;
+      furUniforms.uClean.value = isClean ? 1.0 : 0.0;
+
+      fluffGroup.visible = !inVan;
+      if (!inVan) {
+        if (!isClean) {
+          const p = easeInOut(clamp(t / 1.75));
+          fluffGroup.position.set(-3.6 + p * 3.6, -0.2 + Math.abs(Math.sin(t * 6)) * 0.18, 1.1 - p * 1.2);
+          fluffGroup.rotation.z = -p * 4;
+        } else {
+          const p = easeInOut(clamp((t - 3.45) / 0.9));
+          fluffGroup.position.set(p * 1.2, -0.15 + Math.abs(Math.sin(t * 7)) * 0.35, 1.3);
+          fluffGroup.rotation.z = Math.sin(t * 4) * 0.12;
+        }
+      }
+
+      // Van shake during wash
+      if (inVan) {
+        van.position.x = Math.sin(t * 55) * 0.12;
+        van.rotation.z = Math.sin(t * 45) * 0.04;
+      } else {
+        van.position.x = 0;
+        van.rotation.z = 0;
+      }
+
+      // Floating soap bubbles
+      for (const b of bubbles) {
+        const life = (t * 0.45 + b.phase) % 1;
+        b.mesh.position.set(b.x + Math.sin(t * 2 + b.phase) * 0.25, -0.8 + life * 3.8, 1.6);
+        b.mesh.visible = t >= 1.8;
+      }
+
+      // Pills & HUD
+      if (pillBefore) pillBefore.style.opacity = !inVan && !isClean ? "1" : "0.35";
+      if (pillMid) pillMid.style.opacity = inVan ? "1" : "0.35";
+      if (pillAfter) pillAfter.style.opacity = isClean ? "1" : "0.35";
+      if (popEl) popEl.style.opacity = inVan ? "1" : "0";
+      if (bottomEl) bottomEl.style.opacity = isClean ? "1" : "0";
+      if (fillEl) fillEl.style.width = `${Math.round(clamp((t - 3.45) / 1.4) * 100)}%`;
+
       renderer.render(scene, camera);
     },
     dispose() {
-      const usedMaterials = new Set();
-      scene.traverse(object => {
-        object.geometry?.dispose();
-        if (object.material) usedMaterials.add(object.material);
+      const used = new Set();
+      scene.traverse((obj) => {
+        obj.geometry?.dispose();
+        if (obj.material) used.add(obj.material);
       });
-      for (const material of usedMaterials) material.dispose();
+      for (const m of used) m.dispose?.();
       renderer.dispose();
     },
   };

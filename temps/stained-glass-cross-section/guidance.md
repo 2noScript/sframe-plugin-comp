@@ -107,6 +107,33 @@ Each object/item is one scan pass (6–8s): the scan line passes, making the old
 - Do the mono UI labels at the 4 corners still show and do the numbers change with the knob?
 - Does the 7.5s frame have a gold-outlined CTA card and the channel name, with the scan line still running?
 
+## 13. AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: High-contrast medical/axial CT scan HUD slicing through a luminous stained-glass specimen with gold-leaf lead lines on pure obsidian black.
+- **Glass & Lead Treatment**: Saturated translucent stained-glass segments (lotus pink `#FF2E7A`, emerald `#3FBF4A`, gold `#F4C542`, cream `#FFF3C4`) bordered by `#D4A017` gold-leaf lead outlines (`3–4px`) instead of black lead, plus curved white top-left glare streaks.
+- **Lighting & Mood**: Dark obsidian `#050505` stage with a deep plum-red radial halo (`#2A0812`) behind the specimen and crisp `#8A8A8A` viewfinder HUD brackets.
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Void & HUD Frame | `#050505`, `#2A0812`, `#3A3A3A`, `#8A8A8A` | Background, plum halo, viewfinder & ruler |
+| Stained Glass | `#FF2E7A`, `#3FBF4A`, `#F4C542`, `#FFF3C4` | Glass segments, gold-leaf lead (`#D4A017`), slider |
+| Typography | `#FFFDF2`, `#FF2E7A`, `#F4C542` | Lora serif title, italic accent, JetBrains Mono HUD |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Obsidian backdrop + plum radial halo, (2) Viewfinder brackets & left tick ruler, (3) Stained-glass specimen + fanning glass slices, (4) White axial scan plane, (5) DOM HUD header, Lora title, gold interactive slider, footer.
+- **9:16 Framing**: Header `4–8%`, title `14–30%`, viewfinder & specimen `33–73%`, slider `79–86%`, footer `91–94%`.
+- **16:9 Framing (960×540)**: Header `4.5%`, title `9%`, fanned slices centered at `(480, 262)`, slider at `bottom: 11%`, footer `bottom: 4.5%`.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Scan plane sweep, slice fan-out, and slider progress derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Easing**: `easeOut` (`1 - (1 - t)^3`) for the axial scan sweep (`0–2.6s`) followed by the 5-slice stained-glass fan-out (`2.6–4.4s`).
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: `tieu_de`, `dong_nho`, `vat_the` (stained-glass specimen), `nhan_slider`, `kenh`, `cta`.
+- **Invariants**: Pure black `#050505` backdrop with axial viewfinder HUD, gold-leaf `#D4A017` lead lines on stained-glass slices, horizontal scan plane + fanning cross-section slices.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **141 · Lát cắt qua kính màu** dài 6 giây. Vệt trắng mở các tấm kính có viền kim. Các lớp xòe quanh trục và con trượt đi theo lát cắt.

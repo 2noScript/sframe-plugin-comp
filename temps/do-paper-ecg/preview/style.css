@@ -1,32 +1,37 @@
-.comp-template-scene {
-  width: 100%;
-  height: 100%;
-  display: block;
+.ecg-stage {
+  position: relative;
+  width: 960px;
+  height: 540px;
   overflow: hidden;
+  background: #efe6d2;
 }
 
-.template-painted-layer,
-.template-shader-layer {
-  position: absolute;
-  inset: 0;
+.ecg-canvas {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
+}
+
+.ecg-header {
+  position: absolute;
+  left: 44px;
+  top: 28px;
   pointer-events: none;
 }
 
-.template-caption {
-  position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
-  pointer-events: none;
+.ecg-tag {
+  color: #5c462c;
+  font: 700 11px monospace;
+  letter-spacing: 0.16em;
+}
+
+.ecg-title {
+  margin-top: 4px;
+  color: #241a12;
+  font: 800 28px Georgia, serif;
+}
+
+.ecg-title em {
+  color: #b02c24;
+  font-style: italic;
 }

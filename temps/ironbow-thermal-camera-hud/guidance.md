@@ -121,10 +121,10 @@ Keep the HUD, the running timecode, the viewfinder corners and the heat scale th
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **043 · Dấu nhiệt** dài 6 giây. Vùng thân người từ nóng sang tím lạnh trong tâm ngắm. Thang đo nhiệt tách thành từng bậc màu.
+Mẫu **043 · HUD camera nhiệt ironbow** dài 6 giây (`960×540`, 16:9). Shader WebGL ánh xạ hình bóng nhiệt cơ thể qua dải màu ironbow (`#0e0436` tím đậm → `#8a1c6b` hồng tím → `#eb5e28` cam → `#fff685` vàng trắng) kèm nhiễu hạt động, phủ lớp HUD kính ngắm SVG trắng 2px, khung bám tay, timecode tăng dần và thanh đo 24 ô hạ nhiệt từ 94% xuống 32% (CALM).
 
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
 
-### Lớp đồ họa của preview
-
-Shader lấy trường nhiệt từ hình thân và đổi gradient vàng đỏ tím theo thời gian. DOM đặt nhãn hoặc tiêu đề cùng tỷ lệ với cảnh. [Mã lớp đồ họa](preview/graphics.js)
+- **Tỷ lệ 9:16 (1080×1920)**: REC + timecode ở góc trên trái, % và thanh 24 ô ở góc trên phải, hình bóng nhiệt ở giữa khung, chú thích ở đáy khung.
+- **Tỷ lệ 16:9 (960×540)**: Bố cục kính ngắm camera rộng 960×540 với 4 góc chữ L, tâm ngắm ở giữa và khối HUD neo hai góc trên.
+- **Tính tất định (`timeTicks`)**: Giá trị nhiệt `uHeat`, timecode `00:00:SS:FF`, độ sáng 24 ô thanh nhiệt và nhiễu hạt shader tính hoàn toàn từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.

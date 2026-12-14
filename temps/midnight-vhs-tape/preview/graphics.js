@@ -1,5 +1,5 @@
 export function mountShader(canvas) {
-  const gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: false, preserveDrawingBuffer: true });
+  const gl = canvas.getContext("webgl2", { alpha: false, premultipliedAlpha: false, preserveDrawingBuffer: true });
   if (!gl) throw new Error("WebGL2 is required for this Comp's shader layer");
 
   function compile(type, source) {
@@ -16,38 +16,51 @@ export function mountShader(canvas) {
 
   const vertex = compile(gl.VERTEX_SHADER, `#version 300 es
     in vec2 point;
-    out vec2 position;
+    out vec2 uv;
     void main() {
-      position = vec2(point.x + 1., 1. - point.y) / 2.;
-      gl_Position = vec4(point, 0., 1.);
+      uv = point * 0.5 + 0.5;
+      gl_Position = vec4(point, 0.0, 1.0);
     }
   `);
+
   const fragment = compile(gl.FRAGMENT_SHADER, `#version 300 es
     precision highp float;
-    in vec2 position;
+    in vec2 uv;
     uniform float seconds;
+    uniform float glitch;
     out vec4 outputColor;
+
     float hash(vec2 p) {
-      return fract(sin(dot(p, vec2(17.145, 83.18))) * 51832.913);
+      return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
     }
-    vec2 local(vec2 offset, float zoom) {
-      return (position - offset) * vec2(1.0, .5625) * zoom;
-    }
-    float falloff(float x) {
-      return smoothstep(.05,.23,x)*(1.-smoothstep(.72,.95,x));
-    }
-    float ease(float start,float end,float time) {
-      return smoothstep(start,end,time);
-    }
-    vec4 layer() {
-      float line=floor(position.y*140.); float frame=floor(seconds*18.);
-      float noise=hash(vec2(floor(position.x*170.),line+frame));
-      float gap=step(.96,hash(vec2(floor(line*.42),frame)));
-      float spikes=step(.86,noise)*(.26+gap*.74);
-      return vec4(vec3(.45,.61,.62)+gap*vec3(.32,-.14,.15),spikes*.36+gap*.16);
-    }
+
     void main() {
-      outputColor = layer();
+      // VHS horizontal tracking tear
+      float band = step(0.86, sin(uv.y * 22.0 + seconds * 18.0));
+      vec2 gUv = uv + vec2(band * glitch * 0.04 * sin(seconds * 43.0), 0.0);
+
+      vec3 skyTop = vec3(0.243, 0.290, 0.251);    // #3E4A40
+      vec3 skyBot = vec3(0.369, 0.416, 0.369);    // #5E6A5E
+      vec3 grass = vec3(0.173, 0.204, 0.173);     // #2C342C
+
+      vec3 col = gUv.y > 0.26
+        ? mix(skyBot, skyTop, smoothstep(0.26, 0.95, gUv.y))
+        : mix(vec3(0.082, 0.102, 0.086), grass, smoothstep(0.0, 0.26, gUv.y));
+
+      // VHS scanlines & tape grain
+      float scan = 0.88 + 0.12 * sin(uv.y * 540.0 * 3.14159);
+      float grain = (hash(floor(uv * vec2(320.0, 180.0)) + floor(seconds * 24.0)) - 0.5) * 0.14;
+      col = col * scan + grain;
+
+      // Tracking snow bar
+      float snowBar = exp(-pow((uv.y - fract(seconds * 0.7)) * 18.0, 2.0)) * glitch;
+      col += hash(uv * 400.0 + seconds) * snowBar * 0.55;
+
+      // Vignette
+      float vig = 1.0 - smoothstep(0.5, 1.25, length((uv - 0.5) * vec2(1.2, 1.0)));
+      col *= 0.6 + 0.4 * vig;
+
+      outputColor = vec4(clamp(col, 0.0, 1.0), 1.0);
     }
   `);
 
@@ -63,18 +76,22 @@ export function mountShader(canvas) {
     throw new Error(error);
   }
   gl.useProgram(program);
+
   const buffer = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const point = gl.getAttribLocation(program, "point");
   gl.enableVertexAttribArray(point);
   gl.vertexAttribPointer(point, 2, gl.FLOAT, false, 0, 0);
-  const clock = gl.getUniformLocation(program, "seconds");
+
+  const uSeconds = gl.getUniformLocation(program, "seconds");
+  const uGlitch = gl.getUniformLocation(program, "glitch");
 
   return {
-    render(seconds) {
+    render(seconds, glitch) {
       gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.uniform1f(clock, seconds);
+      gl.uniform1f(uSeconds, seconds);
+      gl.uniform1f(uGlitch, glitch);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
     dispose() {

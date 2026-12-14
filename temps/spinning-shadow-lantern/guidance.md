@@ -105,6 +105,34 @@ Each "lantern turn" is a 6–8s scene with a new set of shadows (week 1, week 2.
 - Is the title brown serif with a red italic line 2, all letters intact?
 - Does the 7.5s frame have the `cta` and the lantern still spinning?
 
+## 13. AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: Warm Vietnamese Mid-Autumn revolving shadow lantern (*đèn kéo quân*) casting storytelling silhouettes onto a glowing orange paper wall.
+- **Shadow & Lantern Treatment**: Flat dark brown-black `#2A0B04` silhouettes with zero interior detail (only cut-out emblems like `$`), rendered sharp when near (`alpha ~0.9`) and blurred/squished when on the far side of the ring (`alpha ~0.45`); red-paper hexagonal lantern with `#E0A02A` yellow bamboo ribs and hanging red tassels.
+- **Lighting & Mood**: Cozy candlelight radial glow (`#FFF2C9 → #F9CF86 → #D9763A → #5E1D0B`) with 7 fanning rib shadow bands.
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Paper Wall Glow | `#FFF2C9`, `#F9CF86`, `#D9763A`, `#5E1D0B` | Radial candlelight gradient on wall |
+| Silhouettes | `#2A0B04` | Near/far revolving shadows & rib rays |
+| Lantern Body | `#A3220F`, `#F0582A`, `#FFB36A`, `#E0A02A` | Red paper body, inner candle core, bamboo ribs |
+| Typography & Pills | `#2A0D04`, `#9E1D12`, `#5A1C08`, `#FFE7B5` | Lora serif title, italic red accent, milestone pills |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Radial candlelight paper wall + vignette, (2) Fanning rib shadow rays, (3) Far blurred & near crisp silhouette shadow ring, (4) Hexagonal red-paper lantern with swaying tassels, (5) DOM label, Lora title, and milestone pills.
+- **9:16 Framing**: Label & title at `13–26%`, upper/main shadow rings at `29–60%`, milestone pills at `60–63%`, lantern at `65–94%` (6% margin).
+- **16:9 Framing (960×540)**: Top label & title at `4.5–15%`, orbiting shadow ring around `y: 210`, lantern centered at `(480, 375)`, milestone pills at `bottom: 5.5%`.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Shadow orbit angles, depth-based blur/squish, and lantern sway derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Oscillation & Beat**: Lantern sways gently (`Math.sin(t * 1.6) * 0.04` rad); milestone pills light up sequentially every `1.45s`.
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: `nhan_tren`, `tieu_de`, `moc` (4 milestones), `bong` (4–7 silhouette subjects), `chu_bong`, `cau_chot`, `cta`.
+- **Invariants**: Warm candlelight radial paper wall, near-vs-far revolving silhouettes in `#2A0B04`, red-paper hexagonal lantern with yellow bamboo ribs.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **129 · Bóng trên đèn kéo quân** dài 6 giây. Lồng giấy đỏ đung đưa, bóng người xoay quanh vùng tường sáng và dải tre hiện theo cạnh.

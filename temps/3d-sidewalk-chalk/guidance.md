@@ -109,6 +109,33 @@ Each idea is a different chalk drawing on the same sidewalk (a pit, a staircase,
 - Is the title in hand-written chalk type, line 2 yellow, and complete?
 - Are there "STAND HERE" footprints and chalk sticks on the ground?
 
+## 13. AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: Outdoor concrete sidewalk anamorphic chalk illusion — flat-looking chalk bars that pop into a deep 3D recessed pit as the camera glides to the sweet-spot viewing angle.
+- **Chalk & Concrete Treatment**: Textured concrete `#7C7A76 → #A3A09A` with `500px` slab joints and subtle grain; pastel chalk bars with 3-tone shading (front/side/top) and 3-pass jittery white chalk outlines (`±1.5px`).
+- **Lighting & Mood**: Warm afternoon sun patch (`rgba(255,240,210,0.22)`) across textured pavement; dark gray-purple pit walls (`#3A3550 → #1D1A2C`) creating dramatic depth.
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Concrete & Pit | `#7C7A76`, `#A3A09A`, `#3A3550`, `#1D1A2C` | Sidewalk slabs and recessed anamorphic pit |
+| Chalk Bars | `#FF8FB1`, `#FFB36B`, `#FFE66B`, `#7BE0C3`, `#7CB7FF` | Pink, orange, yellow, jade, sky-blue 3D bars |
+| Chalk Outlines & HUD | `#FDFBF4`, `#FF4848`, `#3DDC84` | White chalk lines/footprints, REC dot, angle checkmark |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Textured concrete pavement with slab joints, footprints & chalk growth arrow, (2) Recessed 3D chalk pit, (3) 4 rising pastel chalk bars + scattered chalk sticks, (4) DOM camera REC / viewing-angle HUD & Patrick Hand title.
+- **9:16 Framing**: HUD at `7.5–11%`, title at `14–26%`, 3D pit & bars at `28–58%`, footprints & chalk sticks at `70–87%`.
+- **16:9 Framing (960×540)**: Three.js `PerspectiveCamera(36, 16/9)` gliding from `(7.22, 4.1, 9.95)` to `(2.28, 6.87, 9.95)` so the 4 chalk bars align and rise out of the pit.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Camera glide, bar heights, and HUD states derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Easing**: Smoothstep `p*p*(3-2*p)` for staggered bar growth (`0.72 + index * 0.42s`) and continuous camera perspective sweep (`0.31–5.66s`).
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: `tieu_de`, `nhan_rec`, `nhan_goc`, `nhan_dung`, `cot` (data bars), `cau_chot`, `cta`.
+- **Invariants**: Concrete slab pavement with footprints and chalk sticks, recessed 3D pit, camera gliding into the sweet-spot angle where flat chalk pops into 3D bars.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **132 · Đứng đây để nhìn** dài 6 giây. Khối màu nổi lên trong hố nhìn từ vỉa hè. Texture Canvas vẽ vạch phấn và dấu chân ở điểm đứng.

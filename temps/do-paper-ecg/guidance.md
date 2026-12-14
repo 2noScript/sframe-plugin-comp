@@ -112,12 +112,9 @@ Keep one sheet of do paper and one running pulse line throughout; the camera sli
 - Does the bold serif title have a red italic keyword, and do the number labels use mono type?
 - Does the last frame have the CTA and the channel name, with no text spilling past the 7% margin?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **116 · Nhịp tim trên giấy dó** dài 6 giây. Đường điện tâm đồ vẽ trên sợi giấy. Đỉnh cao mở vết rách vàng và kim chỉ đi qua đường vá.
-
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
-
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ xơ dó chạy theo nhịp mực. DOM đặt nhãn hoặc tiêu đề cùng tỷ lệ với cảnh. [Mã lớp đồ họa](preview/graphics.js)
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Ivory dó paper (`#EFE6D2`) with seeded short brown/white fibers, long indigo/vermilion vessel strands, and a faint red 36px ECG grid (`y: 160..480`) on Canvas2D (`960x540`); black ECG waveform drawing across 4 beats (`WEEK 1`, `WEEK 2`, `PEAK 98`, `RECOVER`), golden tear gap (`#F2C860`) stitched shut with red `#B02C24` thread, and top-left DOM title (`"Why so broke by month-end?"`).
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` initializes `.ecg-canvas` (`960x540`) and returns `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, draws the ECG trace (`0.2–4.6s`), opens the golden tear at the peak (`3.1–3.6s`), and stitches it shut (`4.0–5.2s`).
+  - `dispose()` releases offscreen paper canvas. No `requestAnimationFrame` or unseeded randomness.

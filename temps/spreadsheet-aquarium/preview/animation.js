@@ -1,51 +1,24 @@
 import { mountCanvas } from "./graphics.js";
 
-// The SVG owns the illustration, layers and timing. All values are source seconds.
-const motions = {
-  move: ([start, end, x, y, dx, dy], t, ease) =>
-    `translate(${x + dx * ease(start, end, t)} ${y + dy * ease(start, end, t)})`,
-  sway: ([x, y, degrees, period, phase], t) =>
-    `rotate(${Math.sin(t * Math.PI * 2 / period + phase) * degrees} ${x} ${y})`,
-  drift: ([x, y, period, phase], t) =>
-    `translate(${x * Math.sin(t * Math.PI * 2 / period + phase)} ${y * Math.sin(t * Math.PI * 2 / period + phase)})`,
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const smooth = (a, b, t) => {
+  const p = clamp01((t - a) / (b - a));
+  return p * p * (3 - 2 * p);
 };
 
-function ease(start, end, seconds) {
-  const p = Math.max(0, Math.min(1, (seconds - start) / (end - start)));
-  return p * p * (3 - 2 * p);
-}
-
-function mountIllustration(root, { ticksPerSecond }) {
-  const layers = Array.from(root.querySelectorAll("[data-motion]"), (element) => {
-    const [kind, ...args] = element.getAttribute("data-motion").split(" ");
-    return { element, kind, args: args.map(Number) };
-  });
+export function mount(root, { ticksPerSecond }) {
+  const paint = mountCanvas(root.querySelector(".aqua-canvas"));
+  const winner = root.querySelector("[data-winner]");
 
   return {
     renderFrame({ timeTicks }) {
-      const seconds = timeTicks / ticksPerSecond;
-      for (const { element, kind, args } of layers) {
-        if (kind === "fade") {
-          element.setAttribute("opacity", String(ease(args[0], args[1], seconds)));
-        } else {
-          element.setAttribute("transform", motions[kind](args, seconds, ease));
-        }
-      }
-    },
-  };
-}
-
-export function mount(root, options) {
-  const illustration = mountIllustration(root, options);
-  const paint = mountCanvas(root.querySelector(".template-painted-layer"));
-  return {
-    renderFrame(frame) {
-      const seconds = frame.timeTicks / options.ticksPerSecond;
-      paint.render(seconds);
-      return illustration.renderFrame(frame);
+      const t = timeTicks / ticksPerSecond;
+      const selectP = smooth(3.4, 4.3, t);
+      paint.render(t, selectP);
+      winner.style.transform = `translate(-50%, ${90 * (1 - smooth(3.8, 4.5, t))}px)`;
     },
     dispose() {
-      illustration.dispose?.();
+      paint.dispose();
     },
   };
 }

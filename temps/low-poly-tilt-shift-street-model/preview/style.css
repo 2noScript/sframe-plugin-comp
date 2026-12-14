@@ -2,28 +2,61 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
+  background: #bce2f7;
+  font-family: "Georgia", serif;
 }
+
 .three-stage canvas {
   display: block;
   width: 100%;
   height: 100%;
 }
-.scene-title {
+
+.tilt-blur-top,
+.tilt-blur-bottom {
   position: absolute;
-  left: 7%;
-  top: 9%;
-  display: grid;
-  gap: .35em;
-  max-width: 65%;
-  margin: 0;
-  color: #fff0da;
-  text-shadow: 0 1px 4px #201829;
-  font: 700 max(13px, 2.5vw) Georgia, serif;
+  left: 0;
+  right: 0;
+  height: 22%;
   pointer-events: none;
+  backdrop-filter: blur(4px);
 }
-.scene-title span:last-child {
-  color: #fbd7ad;
-  font: 600 .48em system-ui, sans-serif;
-  letter-spacing: .16em;
-  text-transform: uppercase;
+
+.tilt-blur-top {
+  top: 0;
+  mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+}
+
+.tilt-blur-bottom {
+  bottom: 0;
+  mask-image: linear-gradient(0deg, #000 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(0deg, #000 0%, transparent 100%);
+}
+
+.city-card {
+  position: absolute;
+  left: 6%;
+  bottom: 9%;
+  padding: 14px 24px;
+  background: #fff9ee;
+  border: 2px solid #e0d3bc;
+  border-radius: 8px;
+  box-shadow: 0 10px 26px rgba(27, 42, 74, 0.25);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.city-tag {
+  font: 700 10px/1.2 system-ui, sans-serif;
+  letter-spacing: 0.22em;
+  color: #d95d43;
+  margin-bottom: 4px;
+}
+
+.city-name {
+  font-size: clamp(20px, 2.8vw, 30px);
+  font-weight: 700;
+  color: #1b2a4a;
 }

@@ -109,12 +109,9 @@ Each song/class is a 3–4s "dance phrase" with a different main LED color (pink
 - Is the neon text drawn gradually from left to right by the glowing head?
 - Does the end frame have faint neon text behind, 2 glowing balls at the hands and a white name + a turquoise schedule line?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **103 · Vệt đèn phơi sáng** dài 6 giây. Bóng người giữ mờ để các đường sáng liên tục theo tay. Nét cuối viết thành một ký hiệu trong khung.
-
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
-
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ đường phơi sáng chạy trước bóng người. DOM hiển thị nhãn tên cảnh ở cạnh dưới. [Mã lớp đồ họa](preview/graphics.js)
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Near-black studio backdrop (`#0E121C`) with glass balcony frames (`#1A2030`), seeded city bokeh (`#E04A8A`, `#8A5AD8`, `#4AC8C0`, `#E8C86A`), blurry dancer silhouette (`#4A5490`), dual 3-layer neon LED trails (`#FF3AA0` pink & `#3AE8F0` turquoise with white cores), single-stroke neon `"DANCE"` polylines across the center, and bottom-center DOM studio card (`"LUMINA STUDIO / THURSDAY EVENING CLASS"`).
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` initializes `.light-canvas` (`960x540`) and returns `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, samples a deterministic 32-point trail window `[t - 1s .. t]` for pink/cyan LEDs, draws `"DANCE"` polylines (`2.1–4.1s`), dims trails (`4.3–5.2s`), and fades in `.studio-end` (`4.4–5.1s`).
+  - `dispose()` cleans up canvas state. No `requestAnimationFrame` or unseeded randomness.

@@ -1,56 +1,32 @@
 import { mountCanvas, mountShader } from "./graphics.js";
 
-// The SVG owns the illustration, layers and timing. All values are source seconds.
-const motions = {
-  turn: ([x, y, degrees], t) => `rotate(${degrees * t} ${x} ${y})`,
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const smooth = (a, b, t) => {
+  const p = clamp01((t - a) / (b - a));
+  return p * p * (3 - 2 * p);
 };
 
-function ease(start, end, seconds) {
-  const p = Math.max(0, Math.min(1, (seconds - start) / (end - start)));
-  return p * p * (3 - 2 * p);
-}
-
-function mountIllustration(root, { ticksPerSecond }) {
-  const layers = Array.from(root.querySelectorAll("[data-motion]"), (element) => {
-    const [kind, ...args] = element.getAttribute("data-motion").split(" ");
-    return { element, kind, args: args.map(Number) };
-  });
-  const strokes = Array.from(root.querySelectorAll("[data-draw]"), (element) => {
-    const [start, end, length] = element.getAttribute("data-draw").split(" ").map(Number);
-    return { element, start, end, length };
-  });
+export function mount(root, { ticksPerSecond }) {
+  const paint = mountCanvas(root.querySelector(".pin-canvas"));
+  const shader = mountShader(root.querySelector(".sonar-shader"));
+  const scoreEl = root.querySelector("[data-score]");
+  const targetsEl = root.querySelector("[data-targets]");
 
   return {
     renderFrame({ timeTicks }) {
-      const seconds = timeTicks / ticksPerSecond;
-      for (const { element, kind, args } of layers) {
-        if (kind === "fade") {
-          element.setAttribute("opacity", String(ease(args[0], args[1], seconds)));
-        } else {
-          element.setAttribute("transform", motions[kind](args, seconds, ease));
-        }
-      }
-      for (const { element, start, end, length } of strokes) {
-        element.setAttribute("stroke-dashoffset", String(length * (1 - ease(start, end, seconds))));
-      }
-    },
-  };
-}
+      const t = timeTicks / ticksPerSecond;
+      const sevenReveal = smooth(3.8, 4.7, t);
 
-export function mount(root, options) {
-  const illustration = mountIllustration(root, options);
-  const paint = mountCanvas(root.querySelector(".template-painted-layer"));
-  const shader = mountShader(root.querySelector(".template-shader-layer"));
-  return {
-    renderFrame(frame) {
-      const seconds = frame.timeTicks / options.ticksPerSecond;
-      paint.render(seconds);
-      shader.render(seconds);
-      return illustration.renderFrame(frame);
+      paint.render(t, sevenReveal);
+      shader.render(t);
+
+      const hits = Math.min(7, Math.floor(t / 0.55));
+      scoreEl.textContent = `SCORE ${String(hits * 500 + (sevenReveal > 0.5 ? 4000 : 0)).padStart(6, "0")}`;
+      targetsEl.textContent = `TARGETS ${hits}/7`;
     },
     dispose() {
-      illustration.dispose?.();
       shader.dispose();
+      paint.dispose();
     },
   };
 }

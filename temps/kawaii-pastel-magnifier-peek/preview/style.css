@@ -1,32 +1,88 @@
-.comp-template-scene {
+.kawaii-stage {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: block;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
+  background: #bff0dc;
+  font-family: "Baloo 2", "Nunito", "Montserrat", system-ui, sans-serif;
+  user-select: none;
 }
 
-.template-painted-layer,
-.template-shader-layer {
+.kawaii-svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
+}
+
+.kawaii-hud {
+  position: absolute;
+  top: 4.5%;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   pointer-events: none;
 }
 
-.template-caption {
-  position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
+.kawaii-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #6a4bd8;
+  border: 3px solid #3b2a3a;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.kawaii-star {
+  color: #ffd23f;
+}
+
+.kawaii-title {
   margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: rgba(255, 248, 238, 0.92);
+  border: 3px solid #3b2a3a;
+  color: #3b2a3a;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.kawaii-pink {
+  color: #e0347a;
+}
+
+.kawaii-subs {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  transform: translateX(-50%);
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: #fff8ee;
+  border: 3.5px solid #3b2a3a;
+  color: #3b2a3a;
+  font-size: 19px;
+  font-weight: 800;
   white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
   pointer-events: none;
+}
+
+.kawaii-word {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 6px;
+}
+
+.kawaii-word.is-active {
+  background: #f8c6da;
 }

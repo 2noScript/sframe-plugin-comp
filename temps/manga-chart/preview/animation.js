@@ -1,57 +1,48 @@
 import { mountCanvas } from "./graphics.js";
 
-// The SVG owns the illustration, layers and timing. All values are source seconds.
-const motions = {
-  drop: ([start, end, x, y, dx, dy], t, ease) => {
-    const p = ease(start, end, t);
-    const bounce = Math.sin(Math.PI * p) * 12;
-    return `translate(${x + dx * p} ${y + dy * p - bounce})`;
-  },
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const smooth = (a, b, t) => {
+  const p = clamp01((t - a) / (b - a));
+  return p * p * (3 - 2 * p);
 };
 
-function ease(start, end, seconds) {
-  const p = Math.max(0, Math.min(1, (seconds - start) / (end - start)));
-  return p * p * (3 - 2 * p);
-}
-
-function mountIllustration(root, { ticksPerSecond }) {
-  const layers = Array.from(root.querySelectorAll("[data-motion]"), (element) => {
-    const [kind, ...args] = element.getAttribute("data-motion").split(" ");
-    return { element, kind, args: args.map(Number) };
-  });
-  const reveals = Array.from(root.querySelectorAll("[data-reveal]"), (element) => {
-    const [start, end, width] = element.getAttribute("data-reveal").split(" ").map(Number);
-    return { element, start, end, width };
-  });
+export function mount(root, { ticksPerSecond }) {
+  const screen = mountCanvas(root.querySelector(".screentone-canvas"));
+  const candles = [1, 2, 3, 4, 5, 6].map((n) => root.querySelector(`.c-${n}`));
+  const rocket = root.querySelector(".green-rocket");
+  const shards = root.querySelector(".shards");
+  const boom = root.querySelector(".boom-star");
+  const bubble = root.querySelector(".speech-bubble");
 
   return {
     renderFrame({ timeTicks }) {
-      const seconds = timeTicks / ticksPerSecond;
-      for (const { element, kind, args } of layers) {
-        if (kind === "fade") {
-          element.setAttribute("opacity", String(ease(args[0], args[1], seconds)));
-        } else {
-          element.setAttribute("transform", motions[kind](args, seconds, ease));
-        }
-      }
-      for (const { element, start, end, width } of reveals) {
-        element.setAttribute("width", String(width * ease(start, end, seconds)));
-      }
-    },
-  };
-}
+      const t = timeTicks / ticksPerSecond;
 
-export function mount(root, options) {
-  const illustration = mountIllustration(root, options);
-  const paint = mountCanvas(root.querySelector(".template-painted-layer"));
-  return {
-    renderFrame(frame) {
-      const seconds = frame.timeTicks / options.ticksPerSecond;
-      paint.render(seconds);
-      return illustration.renderFrame(frame);
+      // Candlesticks appear 0.2s - 2.2s
+      candles.forEach((c, i) => {
+        const p = smooth(0.2 + i * 0.3, 0.45 + i * 0.3, t);
+        c.setAttribute("opacity", String(p));
+      });
+
+      // Giant green candlestick shoots up & breaks top border (2.4s - 3.0s)
+      const rp = smooth(2.4, 2.95, t);
+      rocket.setAttribute("transform", `translate(770 330) scale(1 ${rp})`);
+
+      // Shards + BOOM! star + speed lines
+      const burst = smooth(2.75, 3.15, t);
+      shards.setAttribute("opacity", burst > 0.02 ? "1" : "0");
+      shards.setAttribute("transform", `translate(0 ${-burst * 14})`);
+
+      boom.setAttribute("opacity", burst > 0.02 ? "1" : "0");
+      boom.setAttribute("transform", `translate(595 140) rotate(-8) scale(${burst > 0 ? 1.25 - 0.25 * burst : 0})`);
+
+      screen.render(t, burst);
+
+      // Speech bubble pops in (3.8s - 4.4s)
+      bubble.setAttribute("opacity", String(smooth(3.8, 4.4, t)));
     },
     dispose() {
-      illustration.dispose?.();
+      screen.dispose();
     },
   };
 }

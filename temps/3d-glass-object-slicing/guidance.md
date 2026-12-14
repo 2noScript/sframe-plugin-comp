@@ -109,6 +109,10 @@ Each object is a 3–4s scene on the same beat: object appears → the cut → a
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **058 · Lát cam thủy tinh** dài 6 giây. Một quả cam có khối trong suốt nằm trên thớ gỗ. Dao tách làm đôi, lát trước nghiêng và quầng ánh sáng gợn trên bàn.
+Mẫu **058 · Cắt vật thể thủy tinh 3D** dài 6 giây (`960×540`, 16:9). Trên mặt bàn gỗ tối trong phòng ASMR tối ánh sáng tập trung, lưỡi dao thép sáng bóng cắt thẳng xuống quả cam thủy tinh trong suốt (`MeshPhysicalMaterial`), tách đôi để lộ mặt cắt múi cam phát sáng và quầng ánh sáng caustics cam gợn sóng shader trên mặt gỗ, kèm nhãn kênh góc trái trên và 3 từ serif kem có dấu chấm cam.
 
-[HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Shader GLSL tạo một lớp hoặc vật liệu có thể thấy trong cảnh. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
+
+- **Tỷ lệ 9:16 (1080×1920)**: Nhãn kênh tối ở góc trên trái, quả cam thủy tinh và dao cắt ở giữa khung, chú thích 3 từ xếp dọc ở góc dưới trái.
+- **Tỷ lệ 16:9 (960×540)**: Mở rộng mặt bàn gỗ và quầng caustics sang hai bên; giữ nhãn kênh trên trái và chú thích 3 dòng dưới trái không che lát cam.
+- **Tính tất định (`timeTicks`)**: Vị trí dao cắt, góc nghiêng nửa quả cam tách ra, gợn sóng caustics shader `uTime` và camera đẩy nhẹ tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.

@@ -101,6 +101,34 @@ Keep the room, character, question title and subtitle box throughout the video. 
 - Don't use real anatomical drawings; the inner part must be a cute object with a smiley face.
 
 ## 12. Self-check
+- Run `sframe fingerprint preview` and `sframe validate-comp preview --json`.
+- Verify petting hand, cat purr-squint, clipped magnifying lens (`JOY BOX`), lightbulb pop, and word-highlighted subtitle pill are deterministic from `timeTicks`.
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: Soft kawaii pastel vector illustration with uniform thick rounded `#3B2A3A` (`4.5px`) outlines, flat pastel fills, and zero grunge texture.
+- **Lighting & Texture**: Clean flat fills except for a single warm radial `#FFD23F` glow inside the magnifying lens (`#lens-clip`) and soft polka-dot wallpaper.
+- **Typography**: `Baloo 2` / `Nunito` 800 chubby rounded sans for channel pill, question title, onomatopoeia, and word-highlighted subtitle pill.
+
+### Color Palette
+- Room & rug: `#BFF0DC` (mint wall), `#F2C9D9` (polka dots), `#F7C9DA` (pink floor), `#F8EFE4` (cream rug), `#E58BAA` (dashed rug trim)
+- Cushion & hand: `#B9A3F0` / `#8C6FE0` (purple cushion), `#F2C6A8` (skin), `#B79CF5` (sleeve)
+- Cat & outlines: `#FBF1E1` (cream fur), `#E8B48A` (stripes), `#F6A8C0` (inner ears/cheeks), `#3B2A3A` (all outlines & text)
+- Accents: `#E0347A` (title keyword & `purr~`), `#6A4BD8` (channel pill), `#FFD23F` (star, Joy Box, lightbulb), `#FFF8EE` (subtitle pill), `#F8C6DA` (active word highlight)
+
+### Layer & Composition Rules
+- **Background**: Mint polka-dot wall (`y: 0..372`) with arched window + framed paw art, and powder-pink floor (`y: 372..540`) with dashed cream rug.
+- **Midground**: Two-tier purple cushion + kawaii cat centered at `(480, 326)` + petting hand entering from right.
+- **Foreground**: Clipped magnifying glass revealing smiling `JOY BOX`, floating lightbulb, top HUD (`KIDS SCIENCE` + `Why do cats purr?`), and bottom subtitle pill.
+
+### Motion & Timing Grammar
+- **Petting & purr (`0.4s → 1.8s`)**: Hand glides onto cat's head, eyes switch from open to `^ ^` squint (`1.05s–1.35s`), body vibrates (`sin(s * 34) * 1.4px`), and `purr~` floats upward.
+- **Magnifier & idea (`2.1s → 4.8s`)**: Lens scales in over the chest (`2.1s–2.7s`), then lightbulb pops at `4.3s`.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `nhan_kenh`, `cau_hoi`, `nhan_vat`, `tac_nhan`, `bo_phan_soi` inside lens, `bieu_tuong_y`, and `phu_de`.
+- **Invariants**: Keep uniform thick `#3B2A3A` rounded outlines, mint/pink/cream pastel palette, clipped magnifying glass reveal, and word-highlighted cream subtitle pill.
 - Does the 0s frame have the question appearing and the cat in the middle of the frame?
 - Does the mint wall have polka dots, the floor pink, and does every shape have a thick brown outline?
 - From 1s on, are hearts/onomatopoeia continuously floating around the character?

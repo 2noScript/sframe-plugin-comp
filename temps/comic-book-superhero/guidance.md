@@ -111,6 +111,34 @@ Keep the sky, gums, foam strip and brand tag throughout. Scale up by the number 
 - Don't add colors outside the palette (teal, pink, yellow, blue, cape red).
 
 ## 12. Self-check
+- Run `sframe fingerprint preview` and `sframe validate-comp preview --json`.
+- Verify rotating sunburst rays, scared-to-happy tooth transition, toothbrush hero swoop, germ knockouts, SFX bursts, and closing CTA are deterministic from `timeTicks`.
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: High-energy Saturday-morning comic-book vector ad with thick dark navy `#1E2340` outlines (`4.5px–5px`), hard `4px–5px` offset drop shadows on UI panels, and punchy action starbursts.
+- **Lighting & Texture**: Flat vector cel fills with subtle inner rim highlights (`#DDF3F7` on tooth, `#F79BBE` on gums) and rotating radial sunburst rays.
+- **Typography**: `Montserrat` 800–900 uppercase italic for comic banners and SFX bursts (`POW!`, `SCRUB!`, `DING!`).
+
+### Color Palette
+- Sky & rays: `#4FD6D9` → `#9BEFF0`, `#7FE4E5` (rotating rays)
+- Outlines & text: `#1E2340`
+- Characters: `#FFFFFF` / `#DDF3F7` (tooth), `#F27BA5` (gums), `#2F55D4` / `#41C9B8` (toothbrush), `#E0234E` (cape, mask, accent)
+- Germs & SFX: `#F06BB0`, `#A98BE8`, `#F7DE45`, `#FFE34D` (yellow burst & banner)
+
+### Layer & Composition Rules
+- **Background**: Teal sunburst sky (`960×540` 16:9; `1080×1920` 9:16), outlined clouds, pink curved gum horizon, and toothpaste foam bubbles along bottom.
+- **Midground**: Hero tooth (`480, 315`) flanked by 3 scowling germ cubes, swooping electric toothbrush hero, and comic SFX starbursts.
+- **Foreground**: Top brand + `MEANWHILE, IN THE MOUTH…` comic banner and bottom `Clean teeth, big smiles.` + `Book a trial visit →` card.
+
+### Motion & Timing Grammar
+- **Scared beat (`0s → 2.1s`)**: Tooth trembles (`sin(s * 36) * 4px`) surrounded by germs.
+- **Hero swoop & knockouts (`1.6s → 3.6s`)**: Toothbrush arcs across frame, knocking germs off-screen while `POW!`, `SCRUB!`, and `DING!` starbursts pop.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `ten_thuong_hieu`, `bang_mo_dau`, `nan_nhan`, `ke_xau`, `anh_hung`, `tu_tuong_thanh`, `cau_chot`, and `cta`.
+- **Invariants**: Keep thick `#1E2340` outlines, rotating sunburst background, 3-beat scare-to-rescue choreography, and hard-shadowed comic UI boxes.
 - Does the 0.0s frame already have the scared main character, the bad guys and the yellow banner?
 - Are there at least 4 different sound-effect words, tilted, black-outlined, with a hard shadow?
 - Does the climax scene have a frame shake, a shock ring and a burst of stars?

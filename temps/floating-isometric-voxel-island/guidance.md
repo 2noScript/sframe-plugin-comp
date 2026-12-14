@@ -113,6 +113,10 @@ Keep the floating voxel island, the isometric camera, the set of pill labels. Ea
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **049 · Đảo lắp ghép** dài 6 giây. Đảo bằng các khối lập phương tách ra rồi ghép lại, để lộ sườn nhiều tầng đất và lớp cỏ trên đỉnh.
+Mẫu **049 · Đảo voxel isometric lơ lửng** dài 6 giây (`960×540`, 16:9). Hòn đảo lập phương lơ lửng dưới góc nhìn isometric `OrthographicCamera`: khởi đầu u ám rồi các khối bề mặt nổ tung lên không trung và tự lắp lại thành khu vườn xanh bàn cờ, sàn gỗ tuyết tùng, cây khối vuông và tường trắng; bầu trời chuyển từ xanh trong sang đêm tím với dây đèn vàng và nút CTA trắng.
 
-[HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
+
+- **Tỷ lệ 9:16 (1080×1920)**: Đảo voxel nổi ở giữa khung, nhãn Before/After ở mép trên, 3 nhãn tính năng quanh đảo và nút CTA trắng chữ xanh ở đáy.
+- **Tỷ lệ 16:9 (960×540)**: Bố cục isometric rộng 960×540 với khoảng trời thoáng hai bên để các khối voxel bay tỏa không chạm mép khung.
+- **Tính tất định (`timeTicks`)**: Dao động nổi `island.position.y`, biên độ nổ/lắp khối `expAmt`, chuyển sắc trời và độ hiện nhãn tính năng tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.

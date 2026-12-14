@@ -103,6 +103,33 @@ Keep the background frame, channel label and ticker throughout. Each calculation
 - Don't let the two end numbers fail to add up exactly to the big number.
 
 ## 12. Self-check
+- Run `sframe fingerprint preview` and `sframe validate-comp preview --json`.
+- Verify live compound counter, exponential SVG curve, linear baseline, and split bar are deterministic from `timeTicks`.
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: Dark OLED financial terminal dashboard with glowing phosphor-green `#22E584` data curves, subtle `32px` grid lines, and crisp tabular numbers.
+- **Lighting & Texture**: Subtle `#22E584` SVG Gaussian neon glow on the active curve and KPI text shadow; clean dark card panels with `1px` emerald-tinted borders.
+- **Typography**: `JetBrains Mono` 700–800 `tabular-nums` throughout for terminal prompts, `$` counters, and axis labels.
+
+### Color Palette
+- Background & panels: `#060A08` (OLED black), `#0C1812` at 72% (chart card), `#143020` (grid lines)
+- Primary & accent: `#22E584` (phosphor green curve/interest), `#F5C542` (amber duration & tracking dot), `#64748B` (principal baseline)
+- Text: `#FFFFFF` (big KPI), `#E2F5EA` (primary), `#7CA38E` / `#5B826D` (muted labels)
+
+### Layer & Composition Rules
+- **Background**: Full-bleed `#060A08` with `32px` phosphor grid lines (`5%` alpha).
+- **Midground**: Top terminal bar (`> COMPOUND · CALC` + ticker); two-column 16:9 split (stacked in 9:16) with left KPI/comparison bar and right SVG exponential chart.
+- **Foreground**: Animated glowing curve, area fill, and `#F5C542` tracking dot.
+
+### Motion & Timing Grammar
+- **Counter & curve draw (`0.3s → 4.9s`)**: Smoothstep progress `prog` drives `currentYear = prog * 25`, computing exact compound value `100 * (((1 + r)^n - 1) / r)` and drawing the SVG path + area.
+- **Comparison bar reveal (`4.5s → 5.2s`)**: Split bar (`31.5%` principal vs `68.5%` interest) fades to full brightness at payoff.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `tieu_de_dong_1`/`2`, `nhan_so_lon`, formula parameters (`chuoi_gia_tri`, `chuoi_nen`), `ket_trai`/`ket_phai`, and `bang_chay`.
+- **Invariants**: Keep OLED black + phosphor green palette, `tabular-nums` monospace typography, exact formula-backed math where principal + interest = total, and dual exponential-vs-linear curve.
 - Does the 0.0s frame already have big text (the first numeric phrase of the title)?
 - Does the title have exactly 1 green phrase and 1 yellow phrase?
 - At second 3, are the big number and year marker running, and is the curve half-drawn?

@@ -147,3 +147,28 @@ Comp mẫu dài 6 giây. Các mốc dựng trong hướng dẫn trên dùng kị
 ### Lớp đồ họa của preview
 
 Canvas 2D vẽ thớ gỗ và vệt nắng bàn. [Mã lớp đồ họa](preview/graphics.js)
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: Warm overhead flat-lay cafe photography rendered in Canvas2D + SVG — rich walnut wood grain, morning window sunlight streak, ceramic latte cup, and flaky pastry.
+- **Lighting & Texture**: Diagonal warm window light across wood grain, soft cup drop shadow, translucent rising steam wisps, and glossy crema-white microfoam ripples.
+- **Typography**: Editorial serif (`Playfair Display`) with thin gold border accents for cafe nameplate and closing menu strip.
+
+### Color Palette
+- Wood & sunlight: `#6E472B` / `#4A2E1A` (oak/walnut grain), `#FFF0C8` (warm sun streak)
+- Latte & foam: `#B57C4A` (crema), `#FBF7F0` (steamed milk foam), `#EAE3D7` (ceramic cup)
+- Accents: `#C99E3F` (gold trim), `#2B1D14` (espresso beans & text)
+
+### Layer & Composition Rules
+- **Background**: Canvas2D (`960×540` 16:9; `1080×1920` 9:16) rendering wood planks, diagonal sunlight, and scattered coffee beans.
+- **Midground**: Overhead ceramic cup with live procedural milk-foam pouring (heart → rosetta leaf) and sliding pastry on parchment liner.
+- **Foreground**: Rising SVG/Canvas steam, top cafe nameplate, and bottom gold-bordered closing strip.
+
+### Motion & Timing Grammar
+- **Latte art pour**: Pitcher tilts in, pours white foam heart (`~2.5s`), then pulls through into a multi-ripple rosetta (`~5.0s`); steam rises continuously.
+- **Plating shift**: Cup shifts slightly to make room as pastry slides in for the final composition.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `ten_quan`, `hinh_ve_bot` (foam motif), `mon_kem` (side pastry), and closing menu/CTA.
+- **Invariants**: Keep strict 90° top-down flat-lay perspective, warm wood grain with diagonal morning sun, live-drawn milk foam, and continuous steam.

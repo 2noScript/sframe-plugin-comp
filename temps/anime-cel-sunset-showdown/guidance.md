@@ -117,12 +117,9 @@ Each message (kids' class, evening class, belt exam) is a 2–3s "technique": wi
 - Does the end frame have a slanted navy name plate with an orange shadow, a blue schedule strip and a red seal?
 - Is the symbol character on the flag the same as on the seal?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **097 · Đối đầu hoàng hôn** dài 6 giây. Hai nhân vật cel cùng tiến về trung tâm. Vòng xung kích và tia tốc độ phóng ra đúng khi gặp nhau.
-
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
-
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ vệt tốc độ quanh điểm va chạm. DOM đặt nhãn hoặc tiêu đề cùng tỷ lệ với cảnh. [Mã lớp đồ họa](preview/graphics.js)
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Sunset sky (`#5FA6E0` → `#F6E3A8` → `#F2C27A`), glowing sun + `#FFF6D8` rays, lilac clouds (`#C8B8E8`), flat purple skyline (`#7A72B8`), rooftop perspective tiles (`#E8C9A0`), vertical navy banner (`#22287A`) at right, cel-shaded martial artist (`#1E2440` outlines, `#4AA8E8` belt/headband) centered at `x: 460`, Canvas2D speed lines (`960x540`), and slanted navy/orange dojo name plate sliding in bottom-left.
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` initializes `.speed-canvas` (`960x540`) and returns `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond` and deterministically drives punch zoom (`0.3–1.6s`), impact star + shockwave (`0.8–1.55s`), jump/high-kick arc (`1.8–3.7s`), landing dust (`3.45–4.3s`), quantized `12fps` speed lines, and dojo plate slide-in (`4.1–4.65s`).
+  - `dispose()` releases canvas resources. No `requestAnimationFrame` or unseeded randomness.

@@ -1,61 +1,36 @@
 import { mountCanvas } from "./graphics.js";
 
-// The SVG owns the illustration, layers and timing. All values are source seconds.
-const motions = {
-  move: ([start, end, x, y, dx, dy], t, ease) =>
-    `translate(${x + dx * ease(start, end, t)} ${y + dy * ease(start, end, t)})`,
-  drop: ([start, end, x, y, dx, dy], t, ease) => {
-    const p = ease(start, end, t);
-    const bounce = Math.sin(Math.PI * p) * 12;
-    return `translate(${x + dx * p} ${y + dy * p - bounce})`;
-  },
-  sway: ([x, y, degrees, period, phase], t) =>
-    `rotate(${Math.sin(t * Math.PI * 2 / period + phase) * degrees} ${x} ${y})`,
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const smooth = (a, b, t) => {
+  const p = clamp01((t - a) / (b - a));
+  return p * p * (3 - 2 * p);
 };
 
-function ease(start, end, seconds) {
-  const p = Math.max(0, Math.min(1, (seconds - start) / (end - start)));
-  return p * p * (3 - 2 * p);
-}
-
-function mountIllustration(root, { ticksPerSecond }) {
-  const layers = Array.from(root.querySelectorAll("[data-motion]"), (element) => {
-    const [kind, ...args] = element.getAttribute("data-motion").split(" ");
-    return { element, kind, args: args.map(Number) };
-  });
-  const strokes = Array.from(root.querySelectorAll("[data-draw]"), (element) => {
-    const [start, end, length] = element.getAttribute("data-draw").split(" ").map(Number);
-    return { element, start, end, length };
-  });
+export function mount(root, { ticksPerSecond }) {
+  const paint = mountCanvas(root.querySelector(".kite-canvas"));
+  const kite = root.querySelector(".bamboo-kite");
+  const burst = root.querySelector(".zoom-burst");
+  const bubble = root.querySelector(".kite-bubble");
 
   return {
     renderFrame({ timeTicks }) {
-      const seconds = timeTicks / ticksPerSecond;
-      for (const { element, kind, args } of layers) {
-        if (kind === "fade") {
-          element.setAttribute("opacity", String(ease(args[0], args[1], seconds)));
-        } else {
-          element.setAttribute("transform", motions[kind](args, seconds, ease));
-        }
-      }
-      for (const { element, start, end, length } of strokes) {
-        element.setAttribute("stroke-dashoffset", String(length * (1 - ease(start, end, seconds))));
-      }
-    },
-  };
-}
+      const t = timeTicks / ticksPerSecond;
+      const fly = smooth(0.25, 4.4, t);
+      const kx = 145 + fly * 635;
+      const ky = 360 - fly * 135 + Math.sin(t * 4.2) * 14;
+      const rot = 22 - fly * 10 + Math.sin(t * 3.5) * 4;
 
-export function mount(root, options) {
-  const illustration = mountIllustration(root, options);
-  const paint = mountCanvas(root.querySelector(".template-painted-layer"));
-  return {
-    renderFrame(frame) {
-      const seconds = frame.timeTicks / options.ticksPerSecond;
-      paint.render(seconds);
-      return illustration.renderFrame(frame);
+      kite.setAttribute("transform", `translate(${kx} ${ky}) rotate(${rot})`);
+      paint.render(t, kx, ky);
+
+      const bp = smooth(3.35, 3.85, t);
+      burst.setAttribute("opacity", bp > 0.02 ? "1" : "0");
+      burst.setAttribute("transform", `translate(638 245) rotate(-10) scale(${bp > 0 ? 1.25 - 0.25 * bp : 0})`);
+
+      bubble.setAttribute("opacity", String(smooth(4.0, 4.55, t)));
     },
     dispose() {
-      illustration.dispose?.();
+      paint.dispose();
     },
   };
 }

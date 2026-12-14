@@ -107,6 +107,34 @@ Each step is a different to he figurine on a new stick (the old stick slides out
 - Is the round, chunky white title with a pink-purple shadow, a yellow phrase, all letters intact?
 - Does the 7.5s frame have the bottom chip/`cta` and the finished animal?
 
+## 13. AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: Glossy, candy-coated Vietnamese folk *tò he* rice-dough figurine sculpted on a spinning bamboo stick in a pastel studio.
+- **Material & Glitter Treatment**: Toy-like clearcoat dough (`MeshPhongMaterial` / `MeshPhysicalMaterial`, `shininess: 64`, `clearcoat: 1`) with crisp white specular highlights, 5-strand rainbow tail feathers tipped with beads, and metallic octahedron glitter flakes.
+- **Lighting & Mood**: Cheerful pastel gradient (`#FFF6EA → #FFD9E4 → #C9B8FF`) lit by a bright top-right white key light and a pink `#FF9AD0` rim light.
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Pastel Backdrop | `#FFF6EA`, `#FFD9E4`, `#C9B8FF` | Cream-pink-lavender studio gradient |
+| Dough Figurine | `#FF5A4E`, `#FFD35A`, `#4F8CFF`, `#FFE7D1` | Red body, yellow belly, blue wings, cream face |
+| Tail & Ribbon | `#3CCF7A`, `#B36BFF`, `#FF5FA8`, `#8BE0C6` | 5-strand tail, pink spiral ribbon, jade dough base |
+| Bamboo & Typography | `#D9B27A`, `#B88A4F`, `#7A3FD1`, `#FFE14D` | Bamboo stick, Baloo 2 title, purple badge & pill |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Pastel studio backdrop + soft purple ground shadow, (2) Jade dough base + ringed bamboo stick, (3) Sculpting glossy dough animal + 5-strand fanned tail, (4) Metallic octahedron glitter & 4-point sparkles, (5) DOM Baloo 2 title, `done!` badge, bottom chip.
+- **9:16 Framing**: Title at `14–26%`, animal at `28–66%`, spiral ribbon & bamboo stick at `60–100%`, `done!` badge at `61–65%`, bottom chip at `85–89%`.
+- **16:9 Framing (960×540)**: Three.js `PerspectiveCamera(36, 16/9)` at `(3.51, 3.32, 9.67)` framing the spinning figurine on its bamboo stick, DOM title top-left.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Figurine scale-in, continuous Y-rotation (`0.24 + t * 0.45`), staggered tail-fin fanning, and glitter confetti fall derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Easing**: Smoothstep `p*p*(3-2*p)` for figurine assembly (`0.38–4.73s`) and staggered fin fanning (`1.4 + i * 0.30s`).
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: `tieu_de`, `nhan_xong`, `chip_duoi`, `cta`, figurine animal theme.
+- **Invariants**: Pastel pink/lavender backdrop, ringed bamboo stick planted in dough base, glossy clearcoat *tò he* figurine with 5-strand tail and metallic glitter.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **134 · Cá tò he** dài 6 giây. Mặt cá có đuôi nhiều màu dựng từng cụm quanh que. Canvas 2D vẽ chấm trang trí trên phần bột tạo thành bụng.

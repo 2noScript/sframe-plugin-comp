@@ -105,12 +105,9 @@ Each area/service is a low-camera scene following a bike drawing one new colored
 - Are there small bikes running along the lines in every frame after 3s?
 - Does the black name plate have a 5-color stripe at the bottom, a red circle holding the glyph and a black-outlined sub-line box?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **104 · Mạng lưới thành phố** dài 6 giây. Các đường tàu màu tự vẽ lên lưới. Ga mở dần, từ sơ đồ nhỏ thành một ký tự nối tuyến lớn.
-
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
-
-### Lớp đồ họa của preview
-
-DOM đặt nhãn hoặc tiêu đề cùng tỷ lệ với cảnh.
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Light-gray city transit map (`#EEF0EC`, blocks `#F6F7F4`, mint park `#D2E8CC`, blue river `#C8DCE4`) with 5 color-coded transit lines (`#E0202A`, `#F08020`, `#22B04A`, `#1E6ED0`, `#F2C81A`) forming a giant `"6"` glyph, white station dots & interchange pills with labels, a cargo-bicycle cursor, and a black station-sign end plate (`"METRO COURIER"` + `"Citywide delivery in 45 min"`).
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` binds the SVG camera rig, line paths, bike cursor, and `.station-sign`, returning `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, draws the 5 lines sequentially (`0.2–4.1s`) via `stroke-dashoffset`, interpolates `.bike-cursor` along the `"6"` waypoints, zooms out from close-up to wide top-down (`1.8–3.6s`), and slides up `.station-sign` (`4.1–4.7s`).
+  - `dispose()` is a clean no-op. No `requestAnimationFrame` or unseeded randomness.

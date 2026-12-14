@@ -90,18 +90,40 @@ export function mount(root, { ticksPerSecond }) {
   const texture=new THREE.CanvasTexture(timber);texture.colorSpace=THREE.SRGBColorSpace;
   box(15,.20,8,new THREE.MeshLambertMaterial({map:texture}),0,-.15,0);
   cylinder(1.77,1.77,.19,"#91695a",0,.09,0);
-  cylinder(1.26,1.17,.37,"#d7a072",0,.33,0,scene,64);
+  const cakeCanvas = document.createElement("canvas");
+  cakeCanvas.width = 512;
+  cakeCanvas.height = 512;
+  const cctx = cakeCanvas.getContext("2d");
+  const cg = cctx.createRadialGradient(256, 256, 20, 256, 256, 250);
+  cg.addColorStop(0, "#ffd58e");
+  cg.addColorStop(0.65, "#eab060");
+  cg.addColorStop(1, "#c97a2e");
+  cctx.fillStyle = cg;
+  cctx.fillRect(0, 0, 512, 512);
+  cctx.strokeStyle = "#ffe2a8";
+  cctx.lineWidth = 8;
+  cctx.beginPath();
+  cctx.arc(256, 256, 206, 0, Math.PI * 2);
+  cctx.stroke();
+  cctx.fillStyle = "#5a2408";
+  cctx.font = "900 104px Georgia, serif";
+  cctx.textAlign = "center";
+  cctx.textBaseline = "middle";
+  cctx.fillText("TÀI", 260, 206);
+  cctx.fillText("LỘC", 260, 316);
+  cctx.fillStyle = "#ffe6b3";
+  cctx.fillText("TÀI", 256, 202);
+  cctx.fillText("LỘC", 256, 312);
+  const cakeTex = new THREE.CanvasTexture(cakeCanvas);
+  cakeTex.colorSpace = THREE.SRGBColorSpace;
+  const cakeTopMat = new THREE.MeshLambertMaterial({ map: cakeTex });
+
+  cylinder(1.26,1.17,.37,[matte("#b4672a"), cakeTopMat, matte("#6b300c")],0,.33,0,scene,64);
   for(let i=0;i<36;i++)cylinder(.065,.065,.29,"#d19a71",1.16*Math.cos(i*.1745),.29,1.16*Math.sin(i*.1745),scene,14);
-  for(let i=0;i<8;i++){
-    const x=.57*Math.cos(i*Math.PI/4),z=.57*Math.sin(i*Math.PI/4);
-    const petal=ball(.25,"#f4c08a",x,.522,z);
-    petal.scale.set(1.45,.13,.75);petal.rotation.y=-i*Math.PI/4;
-  }
-  cylinder(.26,.26,.031,"#e3ad77",0,.532,0);
   const mold=group(0,.52,0);
   cylinder(1.31,1.25,.43,"#98664d",0,.23,0,mold);
   cylinder(.21,.30,1.2,"#986950",0,.93,0,mold);
-  const flour=Array.from({length:35},(_,i)=>ball(.022+random(i)*.024,"#eed2a9"));
+  const flour=Array.from({length:75},(_,i)=>ball(.02+random(i)*.024,"#f5ebdc"));
   function pose(t){
     const lift=ease(t,1.10,4.80);
     mold.position.set(1.21*lift,.52+2.3*lift,0);

@@ -110,3 +110,28 @@ Keep the HUD, diorama and day–night cycle throughout. Each stage can stretch i
 Mẫu **015 · Xây trên mây** dài 6 giây. Khối đất isometric nổi qua mây. Các trụ, dầm và mái hạ lần lượt dưới cần cẩu trong lúc trời đổi màu.
 
 [HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Khung ảnh đại diện lấy tại 4,5 giây.
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: Isometric 3D architectural time-lapse diorama floating above a sea of clouds (`Three.js`), with construction-yellow UI accents.
+- **Lighting & Texture**: Smooth day-to-sunset-to-night sky transition; warm golden interior lights switching on inside the finished building at dusk.
+- **Typography**: Bold condensed sans + `tabular-nums` monospace for `DAY 001` counter and stage checklist.
+
+### Color Palette
+- Sky progression: `#6EB6F5` (day) → `#F28C5E` (sunset) → `#172137` (night)
+- Diorama & structure: `#7A5A3A` (earth block), `#E8E2D5` (concrete), `#D96B43` (roof/brick), `#FFE4A6` (warm night windows)
+- Accent: `#F5C542` (construction yellow crane, HUD stripes, CTA)
+
+### Layer & Composition Rules
+- **Background**: Dynamic sky gradient + floating cloud bank (`Three.js`).
+- **Midground**: Isometric earth island, rotating tower crane, and modular building parts (columns, beams, roof) dropping into place.
+- **Foreground**: Construction-yellow HUD (`DAY 001` counter + stage cells) and closing promise + CTA.
+
+### Motion & Timing Grammar
+- **Sequential build**: Foundation → columns → beams → roof descend in strict construction order while crane slews overhead.
+- **Time-lapse sky**: Sky, sun/moon, and window emissives interpolate smoothly from `timeTicks`.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `nhan_du_an`, `ngay_bat_dau`/`ket_thuc`, build stage labels, and closing promise/CTA.
+- **Invariants**: Keep isometric floating island, strict build-order assembly, day-to-night sky shift with warm window lights, and construction-yellow accent.

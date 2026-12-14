@@ -1,29 +1,41 @@
+const seeded = (i) => {
+  const v = Math.sin(i * 173.13 + 31.7) * 43758.5453;
+  return v - Math.floor(v);
+};
+
 export function mountCanvas(canvas) {
   const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("Canvas 2D is required for this Comp's painted layer");
-
-  const random = index => {
-    const wave = Math.sin(index * 259.831 + 19.35) * 56168.31;
-    return wave - Math.floor(wave);
-  };
+  if (!ctx) throw new Error("Canvas 2D is required");
 
   return {
-    render(seconds) {
+    render(seconds, intensity) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.strokeStyle = "#fde2c4";
-      ctx.fillStyle = "#fde2c4";
-      ctx.lineWidth = 0.78;
-      ctx.globalAlpha = 1;
-      for(let index=0;index<44;index++){
-        const x=(random(index+881)*480+38*seconds)%480;
-        const y=random(index+582)*248;
-        ctx.globalAlpha=.08+random(index)*.33;
+
+      // Subtle paper grain
+      ctx.fillStyle = "rgba(30, 36, 64, 0.04)";
+      for (let i = 0; i < 180; i++) {
+        ctx.fillRect(seeded(i) * canvas.width, seeded(i + 500) * canvas.height, 2, 2);
+      }
+
+      if (intensity <= 0.02) return;
+
+      // Radial anime speed lines converging near punch center (560, 310)
+      const cx = 560;
+      const cy = 310;
+      ctx.save();
+      ctx.strokeStyle = `rgba(30, 36, 64, ${0.55 * intensity})`;
+      for (let i = 0; i < 42; i++) {
+        const angle = (i / 42) * Math.PI * 2 + Math.floor(seconds * 12) * 0.07;
+        const inner = 135 + seeded(i + 90) * 65;
+        const outer = 620;
+        ctx.lineWidth = 1.5 + seeded(i + 20) * 2.5;
         ctx.beginPath();
-        ctx.moveTo(x,y);
-        ctx.quadraticCurveTo(x+18,y-8,x+23+30*random(index+3),y-8.4);
+        ctx.moveTo(cx + Math.cos(angle) * inner, cy + Math.sin(angle) * inner);
+        ctx.lineTo(cx + Math.cos(angle) * outer, cy + Math.sin(angle) * outer);
         ctx.stroke();
       }
-      ctx.globalAlpha = 1;
+      ctx.restore();
     },
+    dispose() {},
   };
 }

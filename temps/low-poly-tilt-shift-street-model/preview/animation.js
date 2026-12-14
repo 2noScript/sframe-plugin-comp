@@ -1,137 +1,191 @@
 import * as THREE from "three";
 
-const clamp = (value) => THREE.MathUtils.clamp(value, 0, 1);
-const mix = THREE.MathUtils.lerp;
-const ease = (seconds, from, until) => {
-  const progress = clamp((seconds - from) / (until - from));
-  return progress * progress * (3 - 2 * progress);
-};
-const random = (index) => {
-  const value = Math.sin(index * 218.47 + 19.53) * 15731.743;
-  return value - Math.floor(value);
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const smoothstep = (a, b, x) => {
+  const t = clamp01((x - a) / (b - a));
+  return t * t * (3 - 2 * t);
 };
 
 export function mount(root, { ticksPerSecond }) {
   const canvas = root.querySelector("[data-stage]");
-  if (!canvas) throw new Error("Missing Three.js Comp canvas");
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: false, preserveDrawingBuffer: true });
-  renderer.setSize(canvas.width, canvas.height, false);
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color("#aeb7bc");
-  const camera = new THREE.PerspectiveCamera(36, canvas.width / canvas.height, .05, 160);
-  const key = new THREE.DirectionalLight("#fff0dd", 2.55);
-  key.position.set(-5, 9, 6);
-  scene.add(key, new THREE.HemisphereLight("#eef2ff", "#6a546d", 1.45));
+  const card = root.querySelector(".city-card");
 
-  const materials = new Map();
-  const shaderMaterials = new Set();
-  function matte(color) {
-    if (!materials.has(color)) materials.set(color, new THREE.MeshLambertMaterial({ color }));
-    return materials.get(color);
-  }
-  function mesh(geometry, material, x = 0, y = 0, z = 0, parent = scene) {
-    const item = new THREE.Mesh(geometry, typeof material === "string" ? matte(material) : material);
-    item.position.set(x, y, z);
-    parent.add(item);
-    return item;
-  }
-  const box = (w, h, d, material, x, y, z, parent) => mesh(new THREE.BoxGeometry(w, h, d), material, x, y, z, parent);
-  const ball = (r, material, x, y, z, parent) => mesh(new THREE.SphereGeometry(r, 32, 18), material, x, y, z, parent);
-  const cylinder = (r1, r2, h, material, x, y, z, parent, segments = 32) => mesh(new THREE.CylinderGeometry(r1, r2, h, segments), material, x, y, z, parent);
-  const torus = (r, width, material, x, y, z, parent, arc = Math.PI * 2) => mesh(new THREE.TorusGeometry(r, width, 10, 48, arc), material, x, y, z, parent);
-  function group(x, y, z, parent = scene) {
-    const result = new THREE.Group();
-    result.position.set(x, y, z);
-    parent.add(result);
-    return result;
-  }
-  function view(x, y, z, targetX = 0, targetY = 0, targetZ = 0) {
-    camera.position.set(x, y, z);
-    camera.lookAt(targetX, targetY, targetZ);
-  }
-  function shader(fragment, color, accent, { transparent = false } = {}) {
-    const material = new THREE.ShaderMaterial({
-      uniforms: {
-        tint: { value: new THREE.Color(color) },
-        accent: { value: new THREE.Color(accent) },
-        seconds: { value: 0 },
-      },
-      vertexShader: `
-        varying vec2 vSurface;
-        varying vec3 vDirection;
-        void main() {
-          vSurface = uv;
-          vDirection = normalize(normalMatrix * normal);
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `,
-      fragmentShader: `
-        uniform vec3 tint;
-        uniform vec3 accent;
-        uniform float seconds;
-        varying vec2 vSurface;
-        varying vec3 vDirection;
-        ${fragment}
-      `,
-      transparent,
-      side: THREE.DoubleSide,
-      depthWrite: !transparent,
-    });
-    shaderMaterials.add(material);
-    return material;
-  }
-
-  const ground=shader(`void main(){
-    float lane=exp(-pow((vSurface.y-.50)*5.,2.));
-    float cells=.5+.5*sin(vSurface.x*145.)*sin(vSurface.y*95.);
-    gl_FragColor=vec4(mix(tint,accent,(1.-lane)*.78+cells*.06),1.);
-    #include <colorspace_fragment>
-  }`,"#7caa86","#bdadab");
-  box(17,.25,11,ground,0,-.16,0);
-  const road=cylinder(3.25,3.25,.06,"#677581",0,0,.65);
-  road.scale.z=.76;
-  const island=cylinder(2.38,2.38,.07,"#a2ad73",0,.035,.65);
-  island.scale.z=.76;
-  for(let i=0;i<17;i++){
-    const angle=i*Math.PI*2/17;
-    const x=5.6*Math.cos(angle), z=.13+4.26*Math.sin(angle);
-    const h=.45+random(i)*2.22;
-    box(.87,h,.66,["#c47c6d","#e3ac81","#8a9ea8","#9fac86"][i%4],x,h/2,z);
-    box(.99,.15,.77,"#725f78",x,h+.08,z);
-    for(let level=.36;level<h-.1;level+=.35){
-      box(.43,.16,.04,"#f0bd82",x,level,z+.345);
-    }
-  }
-  const cars=Array.from({length:4},(_,i)=>{
-    const car=group(0,0,0);
-    box(.61,.23,.30,["#faac75","#e4d19d","#784b72","#91b9ba"][i],0,.16,0,car);
-    box(.33,.13,.24,"#e9c1a4",-.02,.30,0,car);
-    return car;
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: true,
+    preserveDrawingBuffer: true,
   });
-  function pose(t){
-    cars.forEach((c,i)=>{
-      const angle=t*(.87+i*.04)+i*1.49;
-      c.position.set(2.83*Math.cos(angle),.01,.65+2.17*Math.sin(angle));
-      c.rotation.y=-(angle+Math.PI/2);
-    });
-    const track=ease(t,.2,5.9);
-    view(5.65-2.08*track,7.95-1.57*track,10.5,0,.49,.26);
+  renderer.setSize(canvas.width, canvas.height, false);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color("#bce2f7");
+
+  const camera = new THREE.PerspectiveCamera(34, canvas.width / canvas.height, 0.1, 60);
+
+  const sun = new THREE.DirectionalLight("#fff5e0", 2.3);
+  sun.position.set(6, 11, 5);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  scene.add(sun, new THREE.HemisphereLight("#e6f6ff", "#8a7e6e", 1.15));
+
+  // Ground & roundabout
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(24, 24),
+    new THREE.MeshLambertMaterial({ color: "#b6d99c" })
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  const roadRing = new THREE.Mesh(
+    new THREE.RingGeometry(1.4, 2.35, 36),
+    new THREE.MeshLambertMaterial({ color: "#5e6573" })
+  );
+  roadRing.rotation.x = -Math.PI / 2;
+  roadRing.position.y = 0.01;
+  roadRing.receiveShadow = true;
+  scene.add(roadRing);
+
+  // Radial avenues
+  for (const rot of [0, Math.PI / 2]) {
+    const ave = new THREE.Mesh(
+      new THREE.PlaneGeometry(18, 0.9),
+      new THREE.MeshLambertMaterial({ color: "#5e6573" })
+    );
+    ave.rotation.x = -Math.PI / 2;
+    ave.rotation.z = rot;
+    ave.position.y = 0.008;
+    ave.receiveShadow = true;
+    scene.add(ave);
   }
+
+  // Central plaza & fountain
+  const plaza = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.38, 1.38, 0.08, 32),
+    new THREE.MeshLambertMaterial({ color: "#e6dec8" })
+  );
+  plaza.position.y = 0.04;
+  plaza.receiveShadow = true;
+  const basin = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.68, 0.74, 0.18, 20),
+    new THREE.MeshLambertMaterial({ color: "#f5efe2" })
+  );
+  basin.position.y = 0.16;
+  const water = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.58, 0.58, 0.06, 20),
+    new THREE.MeshStandardMaterial({ color: "#5bc4e6", roughness: 0.15 })
+  );
+  water.position.y = 0.24;
+  const spire = new THREE.Mesh(
+    new THREE.ConeGeometry(0.18, 0.55, 8),
+    new THREE.MeshLambertMaterial({ color: "#f5efe2" })
+  );
+  spire.position.y = 0.5;
+  scene.add(plaza, basin, water, spire);
+
+  // Candy-colored low-poly townhouses
+  const walls = ["#f5a68c", "#98d4bb", "#f7d788", "#b6b2e8", "#f7b5ca"];
+  const roofs = ["#d95d43", "#3a7d6c", "#c9862c", "#5d5a9e"];
+  const blocks = [
+    [-2.8, -2.5, 1.1, 1.35, 1.0, 0],
+    [-4.1, -2.2, 1.0, 1.05, 1.1, 1],
+    [-2.5, -3.9, 1.2, 1.6, 0.95, 2],
+    [2.8, -2.5, 1.15, 1.45, 1.0, 3],
+    [4.1, -2.1, 0.95, 1.15, 1.0, 4],
+    [2.6, -3.9, 1.1, 1.25, 1.0, 0],
+    [-2.9, 2.7, 1.1, 1.5, 1.05, 1],
+    [-4.2, 2.4, 1.0, 1.1, 0.95, 2],
+    [2.8, 2.7, 1.15, 1.35, 1.0, 4],
+    [4.2, 2.5, 1.0, 1.65, 1.05, 3],
+  ];
+  for (const [bx, bz, bw, bh, bd, idx] of blocks) {
+    const bldg = new THREE.Mesh(
+      new THREE.BoxGeometry(bw, bh, bd),
+      new THREE.MeshLambertMaterial({ color: walls[idx % walls.length] })
+    );
+    bldg.position.set(bx, bh / 2, bz);
+    bldg.castShadow = true;
+    bldg.receiveShadow = true;
+    const roof = new THREE.Mesh(
+      new THREE.ConeGeometry(Math.max(bw, bd) * 0.78, 0.65, 4),
+      new THREE.MeshLambertMaterial({ color: roofs[idx % roofs.length] })
+    );
+    roof.position.set(bx, bh + 0.32, bz);
+    roof.rotation.y = Math.PI / 4;
+    roof.castShadow = true;
+    scene.add(bldg, roof);
+  }
+
+  // Low-poly trees
+  for (const [tx, tz] of [
+    [-1.6, -1.9],
+    [1.8, -1.8],
+    [-1.7, 1.8],
+    [1.7, 1.9],
+    [-3.4, 1.4],
+    [3.5, -1.3],
+  ]) {
+    const trunk = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.06, 0.08, 0.28, 6),
+      new THREE.MeshLambertMaterial({ color: "#7a5438" })
+    );
+    trunk.position.set(tx, 0.14, tz);
+    const foliage = new THREE.Mesh(
+      new THREE.ConeGeometry(0.28, 0.65, 6),
+      new THREE.MeshLambertMaterial({ color: "#5ba85a" })
+    );
+    foliage.position.set(tx, 0.52, tz);
+    foliage.castShadow = true;
+    scene.add(trunk, foliage);
+  }
+
+  // Time-lapse miniature cars orbiting roundabout
+  const carColors = ["#e84855", "#f9c80e", "#3a86ff", "#ffffff", "#ff6b35"];
+  const cars = carColors.map((c, i) => {
+    const car = new THREE.Mesh(
+      new THREE.BoxGeometry(0.22, 0.14, 0.38),
+      new THREE.MeshLambertMaterial({ color: c })
+    );
+    car.castShadow = true;
+    scene.add(car);
+    return { mesh: car, offset: (i / carColors.length) * Math.PI * 2, radius: i % 2 === 0 ? 1.72 : 2.04 };
+  });
 
   return {
     renderFrame({ timeTicks }) {
-      const seconds = timeTicks / ticksPerSecond;
-      for (const material of shaderMaterials) material.uniforms.seconds.value = seconds;
-      pose(seconds);
+      const s = timeTicks / ticksPerSecond;
+
+      // Camera swoop from 3/4 isometric to overhead
+      const swoop = smoothstep(1.2, 4.4, s);
+      camera.position.set(
+        THREE.MathUtils.lerp(0.6, 0.0, swoop),
+        THREE.MathUtils.lerp(4.8, 9.2, swoop),
+        THREE.MathUtils.lerp(7.6, 2.8, swoop)
+      );
+      camera.lookAt(0, 0.2, 0);
+
+      // Brisk time-lapse car orbits
+      for (const c of cars) {
+        const ang = c.offset + s * 1.45;
+        c.mesh.position.set(Math.cos(ang) * c.radius, 0.1, Math.sin(ang) * c.radius);
+        c.mesh.rotation.y = -ang;
+      }
+
+      // DOM tourism card
+      const cardIn = smoothstep(4.0, 4.9, s);
+      card.style.opacity = String(cardIn);
+      card.style.transform = `translateY(${(1 - cardIn) * 14}px)`;
+
       renderer.render(scene, camera);
     },
     dispose() {
-      const usedMaterials = new Set();
-      scene.traverse(object => {
-        object.geometry?.dispose();
-        if (object.material) usedMaterials.add(object.material);
+      scene.traverse((obj) => {
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) obj.material.dispose();
       });
-      for (const material of usedMaterials) material.dispose();
       renderer.dispose();
     },
   };

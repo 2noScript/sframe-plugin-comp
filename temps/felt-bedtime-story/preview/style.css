@@ -1,12 +1,16 @@
-.comp-template-scene {
+.felt-stage {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: block;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
+  background: #1e2758;
+  font-family: "Nunito", "Baloo 2", system-ui, sans-serif;
+  user-select: none;
 }
 
-.template-painted-layer,
-.template-shader-layer {
+.felt-canvas,
+.felt-svg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -15,24 +19,20 @@
   pointer-events: none;
 }
 
-.template-caption {
+.felt-subs {
   position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
+  left: 10%;
+  right: 10%;
+  bottom: 6.5%;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #f2ead8;
+  text-shadow: 0 3px 12px rgba(14, 18, 46, 0.85);
   pointer-events: none;
 }
 
-.template-caption-note {
-  padding: .25em .6em;
-  border-left: .18em solid #d3a381;
-  background: rgb(66 47 64 / 77%);
+.felt-yellow {
+  color: #f2d27a;
 }

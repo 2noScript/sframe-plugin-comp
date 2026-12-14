@@ -1,32 +1,96 @@
-.comp-template-scene {
-  width: 100%;
-  height: 100%;
-  display: block;
+.flash-stage {
+  position: relative;
+  width: 960px;
+  height: 540px;
   overflow: hidden;
+  background: #2a1a10;
+  font-family: "Arial Narrow", Impact, system-ui, sans-serif;
 }
 
-.template-painted-layer,
-.template-shader-layer {
+.bg-canvas,
+.scene-svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
+}
+
+.name-sign {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  width: 520px;
+  transform: translate(-50%, 190px);
   pointer-events: none;
 }
 
-.template-caption {
+.sign-inner {
+  position: relative;
+  overflow: hidden;
+  padding: 16px 28px 14px;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 4px),
+    #141414;
+  border: 4px solid #c8242a;
+  outline: 2px solid #e8dcc0;
+  outline-offset: -8px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+  text-align: center;
+}
+
+.screw {
   position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
-  pointer-events: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c8b08a;
+  border: 1.5px solid #2a1a10;
+}
+.screw.tl { top: 10px; left: 10px; }
+.screw.tr { top: 10px; right: 10px; }
+.screw.bl { bottom: 10px; left: 10px; }
+.screw.br { bottom: 10px; right: 10px; }
+
+.sign-title {
+  min-height: 44px;
+  color: #f2c42a;
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.sign-offer {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 22px;
+  background: #c8242a;
+  color: #fdfaf0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%);
+  transform: scale(0);
+}
+
+.sign-sub {
+  margin-top: 6px;
+  color: #e8dcc0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  opacity: 0;
+}
+
+.gloss-streak {
+  position: absolute;
+  top: -20%;
+  left: -30%;
+  width: 90px;
+  height: 150%;
+  background: linear-gradient(90deg, transparent, rgba(255, 250, 235, 0.28), transparent);
+  transform: translateX(-120px) skewX(-22deg);
 }

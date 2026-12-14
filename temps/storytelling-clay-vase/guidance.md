@@ -117,3 +117,28 @@ Keep the vase, pedestal, spotlight, dust and narration text style throughout. Ad
 Mẫu **023 · Chim qua bình gốm** dài 6 giây. Bình amphora có độ dày thật. Mảng chim trên thân được Canvas 2D vẽ lại theo tick lên texture, rồi xoay theo bình.
 
 [HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Canvas 2D vẽ texture hoặc lớp chuyển động theo thời gian nguồn. Khung ảnh đại diện lấy tại 4,5 giây.
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: Museum-lit Greek black-figure/terracotta amphora 3D storytelling (`Three.js` lathe/mesh + dynamic `CanvasTexture` frieze) under a dramatic overhead spotlight.
+- **Lighting & Texture**: Warm terracotta clay (`#C86D44`) vs deep charcoal-black silhouettes (`#1C1715`) painted onto a wraparound `CanvasTexture`, illuminated by a warm museum spot in a dark gallery void with drifting dust motes.
+- **Typography**: Wide-tracked classical serif (`Playfair Display`) for story title & artifact plate, with peach-orange `#F29B7E` keyword emphasis in captions.
+
+### Color Palette
+- Gallery void: `#0E0B0A` (background), `#FFE4B8` (spotlight & dust)
+- Amphora clay: `#C86D44` (terracotta), `#9C4A28` (shaded rim), `#1C1715` (black-figure silhouettes)
+- Captions & UI: `#F4ECE1` (ivory text), `#F29B7E` (peach-orange highlight)
+
+### Layer & Composition Rules
+- **Background**: Dark gallery void (`Three.js` scene) with subtle warm rim/spot gradient.
+- **Midground**: Rotating 3D amphora with thick modeled handles and live-animated `CanvasTexture` story frieze wrapping around its belly.
+- **Foreground**: Artifact label plate, wide-tracked serif story title, and 1-highlight-word narration captions.
+
+### Motion & Timing Grammar
+- **Vase rotation & frieze**: Amphora rotates smoothly around Y-axis while Canvas2D redraws animated figures (flying, falling, feathers) onto the texture per `timeTicks`.
+- **No scene cuts**: Single continuous museum-spotlight shot.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `ten_truyen`, `nhan_hien_vat`, animated myth figures on the frieze, and narration lines.
+- **Invariants**: Keep 3D rotating terracotta amphora under single museum spotlight, curved black-figure CanvasTexture art, and peach-orange single-word caption highlights.

@@ -1,32 +1,41 @@
-.comp-template-scene {
-  width: 100%;
-  height: 100%;
-  display: block;
-  overflow: hidden;
-}
-
-.template-painted-layer,
-.template-shader-layer {
+.imp-stage {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  pointer-events: none;
+  overflow: hidden;
+  background: #9ecae8;
+  font-family: "Georgia", "Times New Roman", serif;
 }
 
-.template-caption {
+.imp-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.imp-sign {
   position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
+  right: 5%;
+  bottom: 8%;
+  padding: 10px 24px;
+  background: #234730;
+  border: 2px solid #ffe894;
+  box-shadow: 0 8px 22px rgba(14, 28, 18, 0.35);
+  text-align: center;
   pointer-events: none;
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.imp-name {
+  font-size: clamp(16px, 2.2vw, 22px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #faf5e8;
+}
+
+.imp-sub {
+  font: 700 9px/1.2 system-ui, sans-serif;
+  letter-spacing: 0.2em;
+  color: #ffe894;
+  margin-top: 3px;
 }

@@ -104,6 +104,36 @@ Each idea = a different ceramic piece (a plate, a bowl seen from above, a vase s
 - Is the center text still readable, all letters intact, not touching the pattern ring?
 - Does the end frame have the italic subtitle, CTA and channel name, with no text spilling past the 7% margin?
 
+## 13. AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: Serene, tactile Vietnamese Bát Tràng cobalt-on-porcelain ceramic craft on woven ivory linen.
+- **Glaze & Porcelain Treatment**: White porcelain plate with radial glaze shading (`#FFFFFF → #F4F6F8 → #E3E8EE → #C9D1DA`), curved top-left specular rim highlight, and 4-layer wet cobalt bleed (`#7F9BE0` wide halo → `#4D6FC8` → `#2A4BB0` → `#163A96` sharp core).
+- **Lighting & Mood**: Soft diffused studio daylight casting a warm-gray drop shadow beneath the plate; calm, unhurried rhythm with zero bounce or camera shake.
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Background / Linen | `#E7E2D6`, `#F2EEE4` | Woven ivory cloth background |
+| Porcelain Plate | `#FFFFFF`, `#F4F6F8`, `#C9D1DA` | Glossy plate face, well shadow, rim shading |
+| Cobalt Glaze | `#163A96`, `#2A4BB0`, `#4D6FC8`, `#7F9BE0` | Core stroke, soft bleed, outer water halo |
+| Bamboo Brush | `#D8B07A`, `#A37A4C`, `#2A2A2A` | Brush handle, shading, black ferrule |
+| Typography | `#1D3F9E`, `#3B4A6B` | Be Vietnam Pro label, Lora italic subtitle |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Woven ivory cloth canvas, (2) Soft plate drop shadow, (3) Porcelain plate + inner well ring, (4) Cobalt rim rings + swappable rim motif (`swirling clouds` → `bodhi leaves`), (5) Static center Lora italic cobalt calligraphy, (6) Bamboo brush + DOM label/subtitle.
+- **9:16 Framing**: Label at `14.5%`, centered plate (`r ~42%` width) at `(50%, 47.5%)`, italic subtitle & CTA at `81–93%` (7% safe margin).
+- **16:9 Framing (960×540)**: Centered plate (`r = 192px`) at `(480, 270)`, top label at `5.5%`, bottom italic subtitle at `4.5%` from bottom.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. All brush sweeps, rim rotation, and bleed breathing derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Easing**: `easeOut` (`1 - (1 - t)^3`) for initial camera descent (`1.12 → 1.0`) and calligraphy sweep; `easeInOut` (`t*t*(3-2*t)`) for the signature 360° plate spin (`3.4–4.55s`).
+- **Invariance During Spin**: Only the rim and its cobalt motifs rotate (`spinAngle`) with curved drag streaks; the center calligraphy remains stationary and readable.
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: `nhan` (uppercase label), `chu_dia` (2-line italic plate text), `hoa_van_1` (initial rim motif), `hoa_van_2` (revealed rim motif), `phu_de` & `ket` (subtitle + CTA).
+- **Invariants**: Cobalt-blue-only palette on white porcelain over ivory cloth, wet multi-layer glaze bleed, center text remaining stationary while the rim spins to swap motifs.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **125 · Men lam Bát Tràng** dài 6 giây. Cọ chạm men trắng, các nhánh cobalt loang. Vành hoa xoay quanh chữ hiện giữa đĩa.

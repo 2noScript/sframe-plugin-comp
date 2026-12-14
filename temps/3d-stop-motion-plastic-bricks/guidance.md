@@ -106,8 +106,9 @@ Keep the wooden table, the green baseplate, the bokeh and the stop-motion feel t
 - At 4.0s, is there orange flame spitting under the engines, and the firelight printed on the baseplate?
 - Does the end frame have the red brick-shaped sign with 4 studs on top, a white name, a yellow–white sub line?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **093 · Gạch nhựa ráp rô-bốt** dài 6 giây. Các viên nhựa có chốt đáp xuống đế. Mảng nhiễu ánh sáng nằm phía sau, còn bóng nhựa chạy theo các mặt gạch.
-
-[HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Shader GLSL tạo một lớp hoặc vật liệu có thể thấy trong cảnh. Khung ảnh đại diện lấy tại 4,5 giây.
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Three.js `PerspectiveCamera(36, 960/540)` frames the studded green baseplate (`#2EA82E`) on the wooden table (`#9A5A2A`), the upright black stud board (`#1A1A1A`) behind right, colorful background bokeh spheres, the assembling ABS robot (`#D0201C`, `#1E5AC8`, `#F2B81C`, `#F2F0EA`), and the red 4-stud brick sign sliding up bottom-center.
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`960x540`, `PCFSoftShadowMap`), scene lights, ABS `MeshPhysicalMaterial` bricks, and returns `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` quantizes brick assembly to `12fps` (`Math.floor(12 * t) / 12`), smoothly dollies the camera, snaps board studs (`2.2–3.5s`), ignites rocket flames + hover (`3.8–6.0s`), and slides up `.brick-sign` (`4.5–5.05s`).
+  - `dispose()` traverses the scene to dispose geometries, materials, and renderer. No `requestAnimationFrame` or unseeded randomness.

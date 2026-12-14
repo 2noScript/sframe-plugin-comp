@@ -103,6 +103,33 @@ Keep the brick wall, grid floor, neon sign and counter throughout; the counter k
 - Don't use a bright background or a plain background without bricks.
 
 ## 12. Self-check
+- Run `sframe fingerprint preview` and `sframe validate-comp preview --json`.
+- Verify brick wall + synthwave perspective floor, neon sign flicker, continuous kettlebell swing arc, rep counter, and ECG pulse are deterministic from `timeTicks`.
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: High-contrast electric neon signage over a dark brick gym wall and synthwave perspective grid floor.
+- **Lighting & Texture**: SVG `feGaussianBlur` neon bloom (`#3FE7F2` teal and `#FF4FA3` hot pink with bright `#E8FDFF`/`#FFE3F1` cores), radial neon wall spill, and dim purple/crimson gym props in the background.
+- **Typography**: `Oswald` 700 condensed uppercase for the overhead neon sign; `JetBrains Mono` 800 `tabular-nums` for the glowing rep counter; `Montserrat` 800 wide-tracked for HUD labels and challenge offer.
+
+### Color Palette
+- Brick wall & floor: `#16131C` (bricks), `#0C0A10` (mortar), `#120A1E` → `#220C2C` (synthwave floor)
+- Primary neon: `#3FE7F2` (teal sign border, figure, horizon, reps), `#E8FDFF` (teal core)
+- Secondary neon: `#FF4FA3` (pink `NOW.`, kettlebell, floor ring, ECG, offer frame), `#FFE3F1` (pink core)
+
+### Layer & Composition Rules
+- **Background**: Canvas2D (`960×540` 16:9; `1080×1920` 9:16) rendering dark brick wall, wall glow, weight props, and perspective floor grid below `y = 394`.
+- **Midground**: SVG neon sign (`LIFT NOW.`), neon-outline athlete swinging a kettlebell with arc trail, `REPS` counter box (left), and `150 BPM` ECG box (right).
+- **Foreground**: Top-left brand mark + bottom-center `21-DAY CHALLENGE · First session $0` neon strip.
+
+### Motion & Timing Grammar
+- **Kettlebell swing (`1.5s` cycle)**: `swing = 0.5 - 0.5 * cos(phase)` drives hip, spine, arm, ponytail, and kettlebell along a smooth arc; rep counter increments at each lockout.
+- **Flicker & pulse**: Deterministic dual-sine sign flicker and `150 BPM` ECG vertical pulse.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `ten_thuong_hieu`, `bien_dong_1`/`2`, `dong_tac` exercise pose, `so_bat_dau`/`ket_thuc`, `nhan_nhip_tim`, and `uu_dai_dong_1`/`2`.
+- **Invariants**: Keep dark brick + synthwave perspective floor, strict dual teal/pink neon palette, unfilled neon-outline athlete silhouette, and rhythmic rep counter.
 - Does the 0.0s frame have a 2-line neon sign (line 1 teal, line 2 pink) and a moving figure?
 - Does every stroke have a bright core + a colored glow?
 - Does the weight drag a 2-color light arc trail?

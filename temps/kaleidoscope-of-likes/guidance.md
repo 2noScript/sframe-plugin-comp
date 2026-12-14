@@ -104,12 +104,9 @@ Keep the pink background, lens and pill throughout. Each 6–8s scene changes th
 - Does the white pill have a heart + the number counting to exactly the target, with thousands separators?
 - Do the text, pop and chip stay within the margins?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **111 · Một lượt thích** dài 6 giây. Mảnh tim, cánh vàng và tam giác phản chiếu theo 12 nhánh. Tim trung tâm nở trước bộ đếm.
-
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
-
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ điểm lóe ở rìa kính nhiều múi. Shader chia gương của kính thành 12 múi và tăng lóa ở viền thấu kính. DOM đặt nhãn hoặc tiêu đề cùng tỷ lệ với cảnh. [Mã lớp đồ họa](preview/graphics.js)
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Powder-pink backdrop (`#FFE6EE`) with floating seeded hearts, centered `420px`-diameter kaleidoscope lens (`#FFC2D6` rim, WebGL2 12-segment radial shader `#FF5C93` → `#5A1A7A` → `#2A0B45` + `#FFD166`/`#7EE0FF`), Canvas2D 12-fold mirrored heart rings & center pulsing `#FF2E74` heart, top DOM title (`"365 days saving daily"`), and bottom-center white counter pill (`3,650,000`).
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` initializes `.kaleido-shader` (WebGL2 `960x540`) and `.kaleido-canvas` (Canvas2D `960x540`), returning `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, rotates the 12-fold mirror pattern, blooms the heart rings (`2.8–4.2s`), slides up `.kaleido-pill` (`3.4–4.0s`), and counts up `3,650,000` (`3.6–5.4s`).
+  - `dispose()` frees WebGL buffer/program and canvas state. No `requestAnimationFrame` or unseeded randomness.

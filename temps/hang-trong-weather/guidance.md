@@ -109,12 +109,9 @@ Keep the paper, double border, clouds and isobar lines throughout. Each 6–8s s
 - Does the 5.2–5.8s frame show a map ripple spreading from where the raindrop hit?
 - Is the red seal at the bottom-right corner, with text complete and not overflowing the print frame?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **107 · Dự báo theo tranh làng** dài 6 giây. Mây và dải lụa trôi trên nền giấy dó, bốn thẻ thời tiết vào so le theo viền tranh.
-
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
-
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ biên đẳng áp chuyển với thẻ mưa. DOM đặt nhãn hoặc tiêu đề cùng tỷ lệ với cảnh. [Mã lớp đồ họa](preview/graphics.js)
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Warm dó paper (`#EFE0C2`) with Canvas2D paper fibers & vignette (`960x540`), double print border (`#2A1C12` + `#C8324A`), 3 Hang Trong clouds (`#EDB4C2`, `#A8CDA4`, `#B8D0E8`), blue isobar contour loops (`#2F6AA3`) revealed by a circular raindrop ripple (`clipPath`), undulating pink silk ribbon (`#E86A8A`), 4 fanned forecast cards (`MON 29°`..`THU 30°`), and vermilion seal (`"WET 3.8S"`) at bottom-right.
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` initializes `.do-paper` (`960x540`) and returns `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, glides clouds in (`0–0.7s`) with continuous drift, flips the 4 forecast cards (`1.0–2.5s`), drops the raindrop (`3.3–3.8s`) to expand the isobar ripple (`3.8–4.7s`), and slams `.ht-seal` (`4.5–4.85s`).
+  - `dispose()` releases offscreen paper canvas. No `requestAnimationFrame` or unseeded randomness.

@@ -122,10 +122,10 @@ Keep the anime feel, the sparkles, the steam and the bokeh. Each cooking step (b
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **053 · Mì nóng tối nay** dài 6 giây. Tô mì phản sáng, hơi bốc và tia lóe nhỏ nhấp nháy khi máy lùi để lộ bàn quán.
+Mẫu **053 · Món ăn anime lấp lánh** dài 6 giây (`960×540`, 16:9). Cận cảnh tô mì anime với nước dùng hổ phách óng ánh váng dầu, hạt bắn tung tóe, đôi đũa gắp sợi mì phát sáng cùng tia sáng cộng hưởng `lighter`, hơi nóng uốn chữ S và sao 4 cánh lấp lánh; máy quay lùi dần để lộ đèn lồng đỏ quán đêm, vệt cọ đỏ tên quán và dòng giờ mở cửa.
 
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
 
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ hơi nóng và tia ngon miệng. DOM đặt nhãn hoặc tiêu đề cùng tỷ lệ với cảnh. [Mã lớp đồ họa](preview/graphics.js)
+- **Tỷ lệ 9:16 (1080×1920)**: Tô mì chiếm phần lớn khung ở cận cảnh đầu, lùi ra giữ tô mì ở 35–65% và đặt biển hiệu vệt cọ đỏ + giờ mở cửa ở vùng đáy.
+- **Tỷ lệ 16:9 (960×540)**: Mở rộng bokeh và hai đèn lồng đỏ sang hai bên khi máy lùi từ độ phóng đại 1,48× xuống 0,82×, biển hiệu neo ở đáy khung.
+- **Tính tất định (`timeTicks`)**: Độ phóng đại pull-back, độ nâng đũa gắp mì, chu kỳ hơi nóng, vương miện bắn nước và sao lấp lánh tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.

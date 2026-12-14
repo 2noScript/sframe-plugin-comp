@@ -98,6 +98,34 @@ Keep the background, title and phone throughout the video. Add messages at a pac
 - Don't let the hearts fly before the closing message.
 
 ## 12. Self-check
+- Run `sframe fingerprint preview` and `sframe validate-comp preview --json`.
+- Verify bubble timings, type-delete-retype hesitation, perspective tilt, and floating hearts are deterministic from `timeTicks`.
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: Warm, intimate smartphone storytelling — a 3D perspective-tilted phone floating over soft purple-terracotta bokeh beside a bold left-aligned editorial headline.
+- **Lighting & Texture**: Smooth radial bokeh orbs, deep phone drop-shadow, cream `#F6F1E7` chat wallpaper, and clean rounded UI bubbles with subtle elevation.
+- **Typography**: `Nunito` 600–800 rounded sans for chat bubbles, contact header, and editorial headline.
+
+### Color Palette
+- Backdrop gradient: `#2A1838` (navy-purple) → `#5A2E2A` (red-brown) → `#A0583A` (warm amber)
+- Phone & screen: `#1C1C21` (chassis), `#3C3C44` (bezel), `#F6F1E7` (chat background), `#E4E1EC` (keyboard)
+- Bubbles: `#7A3CF0` → `#5B2BD6` (sender purple gradient, `#FFFFFF` text), `#FFFFFF` (recipient, `#2A2230` text)
+- Accents: `#FFC94D` (headline highlight), `#22A85A` (online dot), `#6B35E8` (send/icons), `#FF5A7E` (hearts)
+
+### Layer & Composition Rules
+- **Background**: Full-bleed gradient + 4 blurred radial bokeh orbs (`960×540` 16:9; `1080×1920` 9:16).
+- **Midground**: Left editorial block (`left: 6%, top: 24%`) in 16:9 (top block in 9:16) + perspective-tilted phone (`rotateY(-8deg) rotateX(3deg)`) containing topbar, scrolling bubbles, composer, and keyboard.
+- **Foreground**: Floating SVG hearts rising over the phone during the emotional closing beat.
+
+### Motion & Timing Grammar
+- **Bubble cadence**: Bubbles enter sequentially (`0.1s`, `0.9s`, `1.7s`, `2.4s`, `3.2s`) with `translateY(12px → 0)` + `scale(0.92 → 1)`.
+- **Hesitation beat (`3.8s → 5.25s`)**: Types excuse (`3.8s–4.35s`), backspaces (`4.35s–4.7s`), types warm reply (`4.7s–5.25s`), sends final bubble (`5.25s`), and triggers rising hearts.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `nhan_series`, `tieu_de`, `ten_lien_he`, `avatar`, `tin_nhan`, `ban_nhap_xoa`, and `tin_ket`.
+- **Invariants**: Keep the warm bokeh backdrop, perspective-tilted phone, purple-vs-white bubble contrast, and the type-delete-retype emotional turn.
 - Does the 0s frame have the title (1 yellow phrase) and the phone with the "…" typing dots?
 - Do my purple bubbles with white text have a time + 2 checkmarks (SVG), and the other's white bubbles have dark text?
 - From 0.5s to 3.5s is there a new message about every 0.5s?

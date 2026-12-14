@@ -1,56 +1,36 @@
 import { mountShader } from "./graphics.js";
 
-// The SVG owns the illustration, layers and timing. All values are source seconds.
-const motions = {
-  drop: ([start, end, x, y, dx, dy], t, ease) => {
-    const p = ease(start, end, t);
-    const bounce = Math.sin(Math.PI * p) * 12;
-    return `translate(${x + dx * p} ${y + dy * p - bounce})`;
-  },
-  zoom: ([start, end, x, y, from, to], t, ease) => {
-    const scale = from + (to - from) * ease(start, end, t);
-    return `translate(${x} ${y}) scale(${scale}) translate(${-x} ${-y})`;
-  },
-  drift: ([x, y, period, phase], t) =>
-    `translate(${x * Math.sin(t * Math.PI * 2 / period + phase)} ${y * Math.sin(t * Math.PI * 2 / period + phase)})`,
+const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+const mix = (a, b, t) => a + (b - a) * t;
+const smooth = (start, end, t) => {
+  const p = clamp((t - start) / (end - start));
+  return p * p * (3 - 2 * p);
 };
 
-function ease(start, end, seconds) {
-  const p = Math.max(0, Math.min(1, (seconds - start) / (end - start)));
-  return p * p * (3 - 2 * p);
-}
-
-function mountIllustration(root, { ticksPerSecond }) {
-  const layers = Array.from(root.querySelectorAll("[data-motion]"), (element) => {
-    const [kind, ...args] = element.getAttribute("data-motion").split(" ");
-    return { element, kind, args: args.map(Number) };
-  });
+export function mount(root, { ticksPerSecond }) {
+  const canvas = root.querySelector(".marble-shader");
+  const shader = mountShader(canvas);
+  const invite = root.querySelector(".marble-invite");
+  const offer = root.querySelector(".marble-offer");
 
   return {
     renderFrame({ timeTicks }) {
-      const seconds = timeTicks / ticksPerSecond;
-      for (const { element, kind, args } of layers) {
-        if (kind === "fade") {
-          element.setAttribute("opacity", String(ease(args[0], args[1], seconds)));
-        } else {
-          element.setAttribute("transform", motions[kind](args, seconds, ease));
-        }
-      }
-    },
-  };
-}
+      const s = timeTicks / ticksPerSecond;
+      shader.render(s);
 
-export function mount(root, options) {
-  const illustration = mountIllustration(root, options);
-  const shader = mountShader(root.querySelector(".template-shader-layer"));
-  return {
-    renderFrame(frame) {
-      const seconds = frame.timeTicks / options.ticksPerSecond;
-      shader.render(seconds);
-      return illustration.renderFrame(frame);
+      // Invitation line fades in (0.1s..0.7s), fades out (2.2s..2.7s)
+      const invIn = smooth(0.05, 0.6, s);
+      const invOut = 1 - smooth(2.2, 2.7, s);
+      const invAlpha = invIn * invOut;
+      invite.style.opacity = invAlpha.toFixed(3);
+      invite.style.transform = `translate(-50%, ${mix(-42, -50, invIn).toFixed(1)}%)`;
+
+      // Package offer + CTA fades in (2.8s..3.5s)
+      const offIn = smooth(2.8, 3.5, s);
+      offer.style.opacity = offIn.toFixed(3);
+      offer.style.transform = `translate(-50%, ${mix(-44, -50, offIn).toFixed(1)}%)`;
     },
     dispose() {
-      illustration.dispose?.();
       shader.dispose();
     },
   };

@@ -1,32 +1,47 @@
-.comp-template-scene {
+.anime-stage {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: block;
   overflow: hidden;
+  background: #4f6d9c;
 }
 
-.template-painted-layer,
-.template-shader-layer {
-  position: absolute;
-  inset: 0;
+.anime-stage canvas {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
+}
+
+.anime-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 92px;
+  background: linear-gradient(to top, rgba(35, 24, 62, 0.78), rgba(35, 24, 62, 0));
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 24px;
   pointer-events: none;
 }
 
-.template-caption {
-  position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
+.anime-line {
   margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
-  pointer-events: none;
+  color: #fdf6e9;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 8px rgba(15, 10, 30, 0.7);
+}
+
+.line-2 {
+  position: absolute;
+  bottom: 24px;
+  opacity: 0;
+}
+
+.gold {
+  color: #fde047;
 }

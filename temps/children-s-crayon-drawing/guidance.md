@@ -118,10 +118,10 @@ Keep the crayon feel, the paper and the kid character throughout. Add flight leg
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **057 · Lên trời bằng bút sáp** dài 6 giây. Khối tàu sáp rung nhẹ và bay lên khỏi sườn đồi, để lại đường vẽ lộ giấy và các sao nhỏ.
+Mẫu **057 · Tranh bút sáp thiếu nhi** dài 6 giây (`960×540`, 16:9). Nét vẽ bút sáp run tay và gạch chéo lộ giấy ở nhịp boil 10fps: đếm ngược 3 màu (`3-2-1`), tên lửa sáp đỏ-vàng phóng lên kéo khung cảnh cuộn mượt từ nền phòng kem lên tầng mây xanh và vào không gian sao tím đậm, bật sao khen ngợi "BRAVE!" và bảng mây trắng ưu đãi cuối cảnh.
 
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
 
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ vệt sáp ngắn nhấp nháy cùng đường bay. Các đường sáp có lỗ hở và vệt tay run được phủ bằng nhiễu theo hướng bút. [Mã lớp đồ họa](preview/graphics.js)
+- **Tỷ lệ 9:16 (1080×1920)**: Cuộn dọc liên tục từ phòng trẻ em lên trời mây và vũ trụ, tên lửa ở trục giữa, bảng mây trắng ưu đãi ở đáy khung.
+- **Tỷ lệ 16:9 (960×540)**: Mở rộng mây và sao sang hai bên khung 960×540, giữ nhịp boil 10fps cho mọi nét sáp và bảng mây ưu đãi ở đáy.
+- **Tính tất định (`timeTicks`)**: Chỉ số boil `Math.floor((timeTicks / ticksPerSecond) * 10)`, độ cuộn nền `worldOffset`, vị trí tên lửa và trạng thái đếm ngược tính trực tiếp từ `timeTicks`, có `dispose()`.

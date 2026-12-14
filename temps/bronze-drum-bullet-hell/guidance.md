@@ -107,6 +107,36 @@ Each 6–8s "round" is a level: change `vong`, change the firing pattern (spiral
 - Is the cream slab title with a brown block shadow, orange accent phrase, all letters intact and not spilling past the margin?
 - Does the 7.5s frame have the end card with the closing sentence and channel name within 62–80% down?
 
+## 13. AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: Archaeological Dong Son verdigris bronze drum relief fused with intense retro arcade bullet-hell HUD and glowing projectiles.
+- **Relief & Particle Treatment**: Concentric bronze relief rings (`#D8B067` stroke with `#1D4A3F` 3px drop shadow) over mottled verdigris patina; additive (`lighter`) radial-glow bullets (`#FFF0C8` core → `#FF962A` halo) and a crisp 14-point bronze star burst.
+- **Lighting & Mood**: Dense, urgent arcade energy; radial patina center glow (`#4F9480`) falling off to dark corner vignette (`rgba(4,14,12,0.8)`).
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Background / Patina | `#4F9480`, `#2F6B5C`, `#10302A` | Radial verdigris bronze drum face & vignette |
+| Cast Bronze Relief | `#D8B067`, `#1D4A3F`, `#F2B552` | Drum pattern rings, relief shadow, 14-point star |
+| Bullet-Hell Glow | `#FFF0C8`, `#FF962A`, `#FF7A1A` | Bullet cores, trails, progress bar gradient |
+| Player Ship | `#F4FFF9`, `#E5492B`, `#BFE3D6` | Mint-white triangle ship, red core, dashed ring |
+| Typography | `#FFF4DC`, `#FFD9A0`, `#FF9A2E` | Alfa Slab One title, Bungee HUD, JetBrains Mono |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Mottled verdigris drum base + vignette, (2) Counter-rotating bronze relief rings (dots, heron birds, sawtooth), (3) Additive spiral bullet-hell streams + mint-white player ship, (4) 14-point bronze star & shockwave, (5) DOM top HUD, milestone banner, bottom progress strip.
+- **9:16 Framing**: Top HUD at `5–9%`, 2-line title at `15–27%`, drum center at `(50%, 55%)`, ship at `72–80%`, bottom strip at `90–94%` (6% margin).
+- **16:9 Framing (960×540)**: Drum centered at `(480, 286)`, top HUD at `4.5%`, milestone banner at `56%`, bottom progress bar at `4.5%` from bottom.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. All ring angles, bullet positions, and star bursts derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Easing**: `easeOut` for bullet inward pull and shockwave ring; `easeOutBack` (`c = 1.70158`) for the 14-point star and milestone banner pop.
+- **Counter-Rotation**: Alternate drum ring angular velocities (`+0.35`, `-0.28`, `+0.18` rad/s) until `freezeT`, then freeze and implode into the central star.
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: `tieu_de`, `so_dan`, `diem`, `chuoi_ne`, `nhan_moc`, `vong`, `the_ket`.
+- **Invariants**: Verdigris bronze drum relief rings, counter-rotating pattern bands, glowing orange spiral bullets freezing into a 14-point bronze star.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **126 · Trống đồng xoay** dài 6 giây. Hai vòng hoa và chim quay chéo nhau. Đốm cam xoáy quanh tàu nhỏ, ngôi sao 14 tia nở lúc kết.

@@ -103,12 +103,9 @@ Keep the grid paper, conveyor and progress bar throughout. Each 6–8s scene is 
 - At the 6.8s frame does the map have the blue + black + red route + pin layers complete, with 3 overlapping marks?
 - Does the text stay within the margins, and are ket and kenh_cta clearly readable?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **113 · Ba dấu qua kho** dài 6 giây. Ba kiện chạy trên sơ đồ có lưới và lần lượt nhận dấu nhận, gửi, giao. Đường vận chuyển nối những dấu đã đóng.
-
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
-
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ hạt in và rìa dấu đóng. DOM đặt nhãn hoặc tiêu đề cùng tỷ lệ với cảnh. [Mã lớp đồ họa](preview/graphics.js)
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Pale gray 40px grid paper (`#ECEAE4` / `#D6D3CB`) rendered on Canvas2D (`960x540`), yellow flat parcels scrolling upward on the left (`x: 175`), and a 3-layer ink delivery map on the right (`x: 340..880`) combining black (`#161616` `"SPLIT"` + streets), blue (`#2F5FD0` `"SPENDING"` + zones), and red (`#E2332F` `"SENT"` + dashed route & location pin) stamps, with `"PAYDAY · WHERE TO?"` top-left.
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` initializes `.grid-canvas` (`960x540`) and returns `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, scrolls the 3 parcels deterministically, and reveals the black (`0.8–1.35s`), blue (`1.9–2.45s`), and red (`3.0–3.6s`) stamp/map layers sequentially.
+  - `dispose()` releases offscreen grid canvas. No `requestAnimationFrame` or unseeded randomness.

@@ -113,10 +113,10 @@ Repeat a 4-beat cycle: guard → punch → punch → stamped text; each cycle ad
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **040 · Nhịp đập** dài 6 giây. Nét khắc và tia đen–đỏ nghiêng về cùng một hướng. Tay nhân vật đấm ra trước khi chữ slab đóng.
+Mẫu **040 · Tranh khắc lino ba màu** dài 6 giây (`960×540`, 16:9). Bảng màu khắc lino nghiêm ngặt ba màu đen mực `#121112`, kem giấy `#F4ECE0`, đỏ chu `#E03A2F`: võ sĩ nét khắc trắng đấm bao cát theo nhịp, chớp đảo màu 1 frame và rung khung khi trúng đòn, đóng dấu chữ slab đỏ "9:00 AM", băng giấy nghiêng và tia áp phích đỏ gạch cuối cảnh trên nền nhiễu mực in Canvas 2D.
 
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
 
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ chấm mực in lino. DOM hiển thị nhãn tên cảnh ở cạnh dưới. [Mã lớp đồ họa](preview/graphics.js)
+- **Tỷ lệ 9:16 (1080×1920)**: Nhân vật ở nửa dưới, bao cát treo từ mép trên, dấu chữ slab đỏ ở 15–26%, băng giấy thử thách ở 74–84%, tia áp phích tỏa từ tâm cửa sổ.
+- **Tỷ lệ 16:9 (960×540)**: Đặt võ sĩ bên trái và bao cát bên phải trên nền tường gạch khắc nét ngang, dấu chữ slab đỏ neo phía trên và băng thử thách ở đáy khung.
+- **Tính tất định (`timeTicks`)**: Cú đấm, góc lắc bao cát, chớp đảo màu CSS custom property `--bg`/`--ink`, rung khung và góc xoay tia áp phích tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.

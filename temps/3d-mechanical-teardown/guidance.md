@@ -120,3 +120,27 @@ Keep the studio background, the category label and the label style throughout. A
 Mẫu **027 · Giải phẫu cơ cấu** dài 6 giây. Cụm mặt đồng hồ tách thành các tầng trong 3D. Mặt số, vành, trục và bánh răng lộ ra theo độ cao.
 
 [HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Khung ảnh đại diện lấy tại 4,5 giây.
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: Dark studio exploded-view engineering teardown (`Three.js`) featuring brushed steel, brass gears, and glowing yellow technical callout lines.
+- **Lighting & Texture**: Dark matte studio void (`#111318`) with crisp directional key + cool rim lighting to catch metallic bevels.
+- **Typography**: `JetBrains Mono` for numbered part callouts (`01`, `02`, `03`); bold geometric sans for question & answer headlines.
+
+### Color Palette
+- Studio void: `#111318` (background), `#1C2028` (pedestal/HUD)
+- Metals: `#CBD5E1` (brushed steel), `#D4A23C` (brass gears), `#334155` (dark housing)
+- Sole accent: `#FACC15` (yellow callout leaders, numbers, and key phrase)
+
+### Layer & Composition Rules
+- **Background**: Dark studio `Three.js` scene (`960×540` 16:9; `1080×1920` 9:16).
+- **Midground**: Layered mechanical assembly (dial, bezel, gear train, mainplate) exploding along the diagonal/vertical axis while gears continue meshing.
+- **Foreground**: Top question headline, numbered monospace leader callouts, and closing 2-line answer.
+
+### Motion & Timing Grammar
+- **Exploded separation**: Layers separate smoothly along an axis, hold with spinning gears and orbiting camera, then reassemble cleanly at the end.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `cau_hoi`, 3D mechanical assembly layers, `nhan_bo_phan` callouts, and `cau_tra_loi`.
+- **Invariants**: Keep dark studio backdrop, yellow as the sole accent, continuous gear rotation while separated, and smooth explode-then-reassemble arc.

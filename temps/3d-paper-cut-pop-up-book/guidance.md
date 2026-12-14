@@ -118,6 +118,10 @@ Keep the wooden table, the book, the lamplight, the ribbon and the pencil throug
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **044 · Ngôi nhà bật lên** dài 6 giây. Sách mở nằm trên mặt gỗ, căn nhà giấy và hai cây bật theo nếp. Canvas 2D in viền trang và vân giấy.
+Mẫu **044 · Sách pop-up giấy cắt 3D** dài 6 giây (`960×540`, 16:9). Quyển sách mở trên mặt bàn gỗ vân nâu ấm với bóng đổ mềm `PCFSoftShadowMap`: mô hình giấy cũ gập phẳng xuống theo bản lề trong khi ngôi nhà giấy xanh bạc hà–kem–đồng và hai tán cây bật nảy dựng đứng lên mặt trang, kèm nhãn viết tay nghiêng Before/After và thẻ ưu đãi cuối cảnh.
 
-[HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Canvas 2D vẽ texture hoặc lớp chuyển động theo thời gian nguồn. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
+
+- **Tỷ lệ 9:16 (1080×1920)**: Quyển sách mở ở phần dưới-giữa, nhãn viết tay nghiêng ở góc trên trái, thẻ ưu đãi bo góc viền bạc hà ở vùng an toàn đáy.
+- **Tỷ lệ 16:9 (960×540)**: Bày rộng hai trang sách trên mặt bàn gỗ 960×540, camera lướt nhẹ từ trái sang phải để lộ độ dày mép giấy và bóng đổ.
+- **Tính tất định (`timeTicks`)**: Góc gập bản lề `oldHinge.rotation.x`, nảy `easeOutBack` của `newHinge`, quỹ đạo camera và độ hiện nhãn tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.

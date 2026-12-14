@@ -1,129 +1,165 @@
 import * as THREE from "three";
 
-const clamp = (value) => THREE.MathUtils.clamp(value, 0, 1);
-const mix = THREE.MathUtils.lerp;
-const ease = (seconds, from, until) => {
-  const progress = clamp((seconds - from) / (until - from));
-  return progress * progress * (3 - 2 * progress);
-};
-const random = (index) => {
-  const value = Math.sin(index * 218.47 + 19.53) * 15731.743;
-  return value - Math.floor(value);
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const smoothstep = (a, b, x) => {
+  const t = clamp01((x - a) / (b - a));
+  return t * t * (3 - 2 * t);
 };
 
 export function mount(root, { ticksPerSecond }) {
   const canvas = root.querySelector("[data-stage]");
-  if (!canvas) throw new Error("Missing Three.js Comp canvas");
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: false, preserveDrawingBuffer: true });
-  renderer.setSize(canvas.width, canvas.height, false);
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color("#866b70");
-  const camera = new THREE.PerspectiveCamera(36, canvas.width / canvas.height, .05, 160);
-  const key = new THREE.DirectionalLight("#fff0dd", 2.55);
-  key.position.set(-5, 9, 6);
-  scene.add(key, new THREE.HemisphereLight("#eef2ff", "#6a546d", 1.45));
+  const words = Array.from(root.querySelectorAll(".kintsugi-caption span"));
 
-  const materials = new Map();
-  const shaderMaterials = new Set();
-  function matte(color) {
-    if (!materials.has(color)) materials.set(color, new THREE.MeshLambertMaterial({ color }));
-    return materials.get(color);
-  }
-  function mesh(geometry, material, x = 0, y = 0, z = 0, parent = scene) {
-    const item = new THREE.Mesh(geometry, typeof material === "string" ? matte(material) : material);
-    item.position.set(x, y, z);
-    parent.add(item);
-    return item;
-  }
-  const box = (w, h, d, material, x, y, z, parent) => mesh(new THREE.BoxGeometry(w, h, d), material, x, y, z, parent);
-  const ball = (r, material, x, y, z, parent) => mesh(new THREE.SphereGeometry(r, 32, 18), material, x, y, z, parent);
-  const cylinder = (r1, r2, h, material, x, y, z, parent, segments = 32) => mesh(new THREE.CylinderGeometry(r1, r2, h, segments), material, x, y, z, parent);
-  const torus = (r, width, material, x, y, z, parent, arc = Math.PI * 2) => mesh(new THREE.TorusGeometry(r, width, 10, 48, arc), material, x, y, z, parent);
-  function group(x, y, z, parent = scene) {
-    const result = new THREE.Group();
-    result.position.set(x, y, z);
-    parent.add(result);
-    return result;
-  }
-  function view(x, y, z, targetX = 0, targetY = 0, targetZ = 0) {
-    camera.position.set(x, y, z);
-    camera.lookAt(targetX, targetY, targetZ);
-  }
-  function shader(fragment, color, accent, { transparent = false } = {}) {
-    const material = new THREE.ShaderMaterial({
-      uniforms: {
-        tint: { value: new THREE.Color(color) },
-        accent: { value: new THREE.Color(accent) },
-        seconds: { value: 0 },
-      },
-      vertexShader: `
-        varying vec2 vSurface;
-        varying vec3 vDirection;
-        void main() {
-          vSurface = uv;
-          vDirection = normalize(normalMatrix * normal);
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `,
-      fragmentShader: `
-        uniform vec3 tint;
-        uniform vec3 accent;
-        uniform float seconds;
-        varying vec2 vSurface;
-        varying vec3 vDirection;
-        ${fragment}
-      `,
-      transparent,
-      side: THREE.DoubleSide,
-      depthWrite: !transparent,
-    });
-    shaderMaterials.add(material);
-    return material;
-  }
-
-  const glaze=shader(`void main(){
-    vec3 n=normalize(vDirection);
-    float rim=.38+.62*max(0.,dot(n,normalize(vec3(-.5,.6,.8))));
-    float dashes=.34+.66*pow(.5+.5*sin(vSurface.x*100.+sin(vSurface.y*58.)*1.5),8.);
-    float seam=(1.-smoothstep(.007,.034,min(vSurface.x,1.-vSurface.x)))*smoothstep(2.4,4.45,seconds)*dashes;
-    gl_FragColor=vec4(mix(tint*rim,accent,seam*.97),1.);
-    #include <colorspace_fragment>
-  }`,"#c0b8a7","#f8c779");
-  box(15,.25,8,"#766268",0,-.16,0);
-  const bowlProfile=[[.40,.19],[.46,.20],[.65,.29],[.98,.46],[1.23,.75],[1.40,1.14],[1.48,1.57],[1.43,1.56],[1.34,1.17],[1.18,.78],[.91,.52],[.62,.38],[.38,.34]]
-    .map(([x,y])=>new THREE.Vector2(x,y));
-  const pieces=Array.from({length:7},(_,index)=>{
-    const angle=index*Math.PI*2/7;
-    const geometry=new THREE.LatheGeometry(bowlProfile,14,angle,Math.PI*2/7);
-    const shard=mesh(geometry,glaze);
-    return {angle,shard,depth:.6+random(index+23)};
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: true,
+    preserveDrawingBuffer: true,
   });
-  const tea=cylinder(1.06,1.06,.03,"#a8ab72",0,.70,0);
-  function pose(t){
-    pieces.forEach(({angle,shard,depth},i)=>{
-      const p=1-ease(t,.20+i*.18,3.36+i*.17);
-      shard.position.set(Math.cos(angle)*p*2.19,p*depth,Math.sin(angle)*p*1.92);
-      shard.rotation.set(p*(i%2 ? 1:-1)*.54,0,p*.29);
+  renderer.setSize(canvas.width, canvas.height, false);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color("#16100c");
+
+  const camera = new THREE.PerspectiveCamera(34, canvas.width / canvas.height, 0.1, 40);
+
+  const sun = new THREE.DirectionalLight("#ffe8c4", 2.6);
+  sun.position.set(-4, 6, 3);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  const rim = new THREE.DirectionalLight("#ffd980", 0.9);
+  rim.position.set(4, 3, -3);
+  scene.add(sun, rim, new THREE.HemisphereLight("#ffe4c4", "#1a110b", 0.9));
+
+  // Dark walnut table
+  const table = new THREE.Mesh(
+    new THREE.PlaneGeometry(20, 20),
+    new THREE.MeshStandardMaterial({ color: "#2e1e14", roughness: 0.65, metalness: 0.05 })
+  );
+  table.rotation.x = -Math.PI / 2;
+  table.receiveShadow = true;
+  scene.add(table);
+
+  // Base foot ring of bowl
+  const ceramicMat = new THREE.MeshStandardMaterial({
+    color: "#24384d",
+    roughness: 0.52,
+    metalness: 0.08,
+    side: THREE.DoubleSide,
+  });
+  const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.48, 0.16, 32), ceramicMat);
+  foot.position.y = 0.08;
+  foot.castShadow = true;
+  scene.add(foot);
+
+  // 8 ceramic bowl shards that reassemble
+  const shards = [];
+  const count = 8;
+  for (let i = 0; i < count; i++) {
+    const a0 = (i / count) * Math.PI * 2;
+    const aLen = (Math.PI * 2) / count - 0.025;
+    const geo = new THREE.SphereGeometry(1.05, 12, 10, a0, aLen, Math.PI * 0.48, Math.PI * 0.44);
+    const mesh = new THREE.Mesh(geo, ceramicMat);
+    mesh.castShadow = true;
+    scene.add(mesh);
+
+    const midA = a0 + aLen / 2;
+    shards.push({
+      mesh,
+      sx: Math.cos(midA) * 1.45,
+      sz: Math.sin(midA) * 1.45,
+      sRotX: (i % 2 === 0 ? 1 : -1) * 0.45,
+      sRotZ: (i % 3 === 0 ? 1 : -1) * 0.38,
     });
-    tea.visible=t>4.63;
-    tea.scale.setScalar(.03+.97*ease(t,4.63,5.88));
-    view(4.81-1.18*ease(t,0,5.9),3.63,9.99,0,.90,0);
   }
+
+  // 3D Kintsugi gold seams along cracks
+  const goldMat = new THREE.MeshStandardMaterial({
+    color: "#f5c542",
+    emissive: "#d48b1a",
+    emissiveIntensity: 0.45,
+    roughness: 0.16,
+    metalness: 0.92,
+  });
+  const seams = [];
+  for (let i = 0; i < count; i++) {
+    const a = (i / count) * Math.PI * 2;
+    const seam = new THREE.Mesh(
+      new THREE.TorusGeometry(1.06, 0.022, 8, 18, Math.PI * 0.42),
+      goldMat
+    );
+    seam.rotation.y = -a;
+    seam.rotation.z = -Math.PI * 0.46;
+    seam.position.y = 1.08;
+    scene.add(seam);
+    seams.push(seam);
+  }
+
+  // Green matcha tea rising inside restored bowl
+  const teaMat = new THREE.MeshStandardMaterial({
+    color: "#5d9e4a",
+    roughness: 0.14,
+    metalness: 0.05,
+  });
+  const tea = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.6, 0.1, 32), teaMat);
+  scene.add(tea);
 
   return {
     renderFrame({ timeTicks }) {
-      const seconds = timeTicks / ticksPerSecond;
-      for (const material of shaderMaterials) material.uniforms.seconds.value = seconds;
-      pose(seconds);
+      const s = timeTicks / ticksPerSecond;
+
+      const orbit = smoothstep(0.5, 5.2, s);
+      camera.position.set(-0.4 + orbit * 0.8, 2.85 - orbit * 0.35, 4.7 - orbit * 0.5);
+      camera.lookAt(0, 0.48, 0);
+
+      // Shard reassembly (0.5s -> 2.4s)
+      const assemble = smoothstep(0.5, 2.4, s);
+      const lift = Math.sin(assemble * Math.PI) * 0.55;
+      for (const sh of shards) {
+        sh.mesh.position.set(
+          sh.sx * (1 - assemble),
+          1.08 + lift + (1 - assemble) * -0.92,
+          sh.sz * (1 - assemble)
+        );
+        sh.mesh.rotation.set(
+          sh.sRotX * (1 - assemble),
+          0,
+          sh.sRotZ * (1 - assemble)
+        );
+      }
+
+      // Kintsugi gold seams illuminate (2.3s -> 3.4s)
+      const goldIn = smoothstep(2.3, 3.3, s);
+      goldMat.emissiveIntensity = 0.25 + goldIn * 0.65;
+      seams.forEach((seam) => {
+        seam.visible = goldIn > 0.02;
+        seam.scale.setScalar(0.5 + goldIn * 0.5);
+      });
+
+      // Matcha tea rises (3.4s -> 4.6s)
+      const teaIn = smoothstep(3.4, 4.6, s);
+      tea.visible = teaIn > 0.02;
+      tea.position.y = 0.3 + teaIn * 0.35;
+      tea.scale.set(0.75 + teaIn * 0.25, 1, 0.75 + teaIn * 0.25);
+
+      // Serif caption
+      words.forEach((w) => {
+        const t0 = Number(w.dataset.t || 3.5);
+        const p = smoothstep(t0, t0 + 0.35, s);
+        w.style.opacity = String(p);
+        w.style.transform = `translateY(${(1 - p) * 8}px)`;
+      });
+
       renderer.render(scene, camera);
     },
     dispose() {
-      const usedMaterials = new Set();
-      scene.traverse(object => {
-        object.geometry?.dispose();
-        if (object.material) usedMaterials.add(object.material);
+      scene.traverse((obj) => {
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) obj.material.dispose();
       });
-      for (const material of usedMaterials) material.dispose();
       renderer.dispose();
     },
   };

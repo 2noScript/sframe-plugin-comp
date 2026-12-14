@@ -1,29 +1,48 @@
 export function mountCanvas(canvas) {
   const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("Canvas 2D is required for this Comp's painted layer");
+  if (!ctx) throw new Error("Canvas 2D is required");
 
-  const random = index => {
-    const wave = Math.sin(index * 259.831 + 19.35) * 56168.31;
-    return wave - Math.floor(wave);
-  };
+  const off = document.createElement("canvas");
+  off.width = canvas.width;
+  off.height = canvas.height;
+  const octx = off.getContext("2d");
+
+  // Cream comic paper + halftone dot grid
+  octx.fillStyle = "#f4e9cf";
+  octx.fillRect(0, 0, off.width, off.height);
+  octx.fillStyle = "rgba(120, 88, 48, 0.14)";
+  for (let y = 9; y < off.height; y += 16) {
+    for (let x = 9; x < off.width; x += 16) {
+      octx.beginPath();
+      octx.arc(x, y, 1.4, 0, Math.PI * 2);
+      octx.fill();
+    }
+  }
 
   return {
-    render(seconds) {
+    render(seconds, kx, ky) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.strokeStyle = "#cf927c";
-      ctx.fillStyle = "#cf927c";
-      ctx.lineWidth = 0.78;
-      ctx.globalAlpha = 1;
-      for(let index=0;index<44;index++){
-        const x=(random(index+881)*480+38*seconds)%480;
-        const y=random(index+582)*248;
-        ctx.globalAlpha=.08+random(index)*.33;
+      ctx.drawImage(off, 0, 0);
+
+      // Swirling aerodynamic airflow ribbons around the kite
+      ctx.save();
+      for (let i = -2; i <= 2; i++) {
+        ctx.strokeStyle = i < 0 ? "rgba(25, 168, 224, 0.72)" : "rgba(194, 54, 27, 0.65)";
+        ctx.lineWidth = 2.5;
         ctx.beginPath();
-        ctx.moveTo(x,y);
-        ctx.quadraticCurveTo(x+18,y-8,x+23+30*random(index+3),y-8.4);
+        for (let s = 0; s <= 12; s++) {
+          const px = kx - 110 + s * 18;
+          const py = ky + i * 16 + Math.sin(s * 0.6 - seconds * 7 + i) * 9;
+          if (s === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
         ctx.stroke();
       }
-      ctx.globalAlpha = 1;
+      ctx.restore();
+    },
+    dispose() {
+      off.width = 0;
+      off.height = 0;
     },
   };
 }

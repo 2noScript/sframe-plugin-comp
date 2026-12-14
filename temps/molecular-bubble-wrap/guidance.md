@@ -107,6 +107,34 @@ Each number/idea is a 5–6s "stage" on the same sheet: the deflated pockets of 
 - Is the text card white with a navy outline, the 2-color headline complete and not overflowing?
 - Does the 7.5s frame have the CTA and channel name, with the particles still running?
 
+## 13. AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: Tactile pastel pink-and-blue translucent bubble-wrap grid filled with floating micro-molecules, popping in a spiral chain to carve out a bold metric number.
+- **Bubble & Deflation Treatment**: Puffy `44px` circular pockets alternating pastel blue (`#A9B8F5`) and pink (`#F5B8D6`) with top-left white specular highlights and molecule dots inside; deflated cells collapse into irregular navy (`#262A6E`) or gray-blue (`#A7ACD8`) polygons with cracks, while the active pop chain flashes deep pink (`#E0428E`).
+- **Lighting & Mood**: Bright, playful softbox daylight over `#E6ECFF → #FFE0EE` lavender-pink gradient; crisp navy `#1D2160` card outlines and arcade `VT323` / `Bungee` pop accents (`#FFD23F`).
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Pastel Gradient | `#E6ECFF`, `#FFE0EE` | Lavender-to-pink studio background |
+| Air Pockets | `#A9B8F5`, `#F5B8D6`, `#3D5BE0`, `#E0428E` | Puffy cells and internal molecule particles |
+| Deflated Cells & Cards | `#262A6E`, `#A7ACD8`, `#EEF0FF` | Number cells, deflated grid, text card |
+| Pop & Combo | `#FFD23F`, `#1D2160` | Bungee `POP!`, COMBO badge, card borders |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Lavender-pink gradient backdrop, (2) Full-bleed bubble-wrap pocket grid + internal molecules, (3) Spiral chain of deflated navy/pink cells forming a 5×7 dot-matrix number, (4) Expanding pressure-wave rings + `POP!` burst, (5) DOM COMBO board, headline card, explanation card.
+- **9:16 Framing**: COMBO board `10–14%` right, headline card `15–29%`, dot-matrix number `35–53%`, explanation card `58–66%`, pop chain `72–86%`.
+- **16:9 Framing (960×540)**: Three.js `PerspectiveCamera(36, 16/9)` framing the angled bubble-wrap grid, DOM title & beat cue at top-left.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Spiral deflation order, particle jitter, and pressure rings derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Spiral Chain**: Cells deflate sequentially along a deterministic spiral index threshold; popped cells flatten scale-Y (`1 → 0.15`) and swap to deep navy/pink.
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: `tieu_de`, `con_so`, `giai_thich`, `combo`, `kenh`, `cta`.
+- **Invariants**: Alternating pink-and-blue puffy bubble-wrap grid with internal molecules, spiral chain deflation leaving a readable number in deflated cells.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **139 · Màng bong bóng phân tử** dài 6 giây. Túi trong có độ nổi và cụm hạt. Các túi xẹp từ giữa ra ngoài, để lộ trang lưới Canvas bên dưới.

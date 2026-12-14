@@ -1687,6 +1687,7 @@
     "name": "Motion Title",
     "description": "An animated typographic opener or chapter card for a short title and supporting line.",
     "directory": "temps/motion-title",
+    "category": "title",
     "technique": [
       "dom"
     ]
@@ -1695,6 +1696,7 @@
     "name": "Papercraft Popup 2D",
     "description": "Layered printed paper illustrations with Canvas 2D parallax and cutout motion.",
     "directory": "temps/popup-2d",
+    "category": "papercraft",
     "technique": [
       "canvas2d",
       "papercraft"
@@ -1704,6 +1706,7 @@
     "name": "Papercraft Popup 3D",
     "description": "A WebGL diorama with thick paper shapes, visible folds, and depth.",
     "directory": "temps/popup-3d",
+    "category": "papercraft",
     "technique": [
       "three",
       "papercraft"
@@ -1713,6 +1716,7 @@
     "name": "Papercraft Structures",
     "description": "A Three.js starter for combining flat cards, slotted crosses, and folded box props.",
     "directory": "temps/structures",
+    "category": "papercraft",
     "technique": [
       "three",
       "papercraft"

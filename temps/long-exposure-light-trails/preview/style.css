@@ -1,38 +1,37 @@
-.comp-template-scene {
-  width: 100%;
-  height: 100%;
-  display: block;
+.light-stage {
+  position: relative;
+  width: 960px;
+  height: 540px;
   overflow: hidden;
+  background: #0e121c;
 }
 
-.template-painted-layer,
-.template-shader-layer {
-  position: absolute;
-  inset: 0;
+.light-canvas {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
-  pointer-events: none;
 }
 
-.template-caption {
+.studio-end {
   position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
+  left: 50%;
+  bottom: 36px;
+  transform: translateX(-50%);
+  text-align: center;
+  opacity: 0;
   pointer-events: none;
 }
 
-.template-caption-note {
-  padding: .25em .6em;
-  border-left: .18em solid #d3a381;
-  background: rgb(66 47 64 / 77%);
+.studio-name {
+  color: #ffffff;
+  font: 800 32px system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 18px rgba(255, 58, 160, 0.75);
+}
+
+.studio-sched {
+  margin-top: 4px;
+  color: #bff0f0;
+  font: 600 12px system-ui, sans-serif;
+  letter-spacing: 0.18em;
 }

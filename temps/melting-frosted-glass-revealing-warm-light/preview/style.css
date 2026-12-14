@@ -1,32 +1,51 @@
-.comp-template-scene {
-  width: 100%;
-  height: 100%;
-  display: block;
-  overflow: hidden;
-}
-
-.template-painted-layer,
-.template-shader-layer {
+.frost-stage {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  pointer-events: none;
+  overflow: hidden;
+  background: #0e1e36;
+  font-family: "Georgia", "Times New Roman", serif;
 }
 
-.template-caption {
+.frost-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.frost-copy {
   position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
+  left: 7%;
+  bottom: 11%;
   pointer-events: none;
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.frost-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 179, 71, 0.18);
+  border: 1px solid rgba(255, 224, 138, 0.5);
+  color: #ffe08a;
+  font: 700 10px/1.2 system-ui, sans-serif;
+  letter-spacing: 0.2em;
+  margin-bottom: 10px;
+}
+
+.frost-line1 {
+  font-size: clamp(28px, 3.8vw, 44px);
+  font-weight: 700;
+  color: #ff8c32;
+  line-height: 1.05;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.75);
+}
+
+.frost-line2 {
+  font-size: clamp(24px, 3.3vw, 38px);
+  font-weight: 400;
+  font-style: italic;
+  color: #fff5e4;
+  line-height: 1.12;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.75);
 }

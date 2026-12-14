@@ -115,6 +115,34 @@ Each rhyming pair of lines is a 6–8s "session": the 2 bands scroll and then st
 - Does the bottom ticker strip run for all 8 seconds?
 - Are the letters complete (glyph marks inside the dot grid, not clipped)?
 
+## 13. AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: Financial stock-exchange LED ticker board repurposed as a rhythmic poetry & rhyme-lock showcase.
+- **LED & Glass Treatment**: Warm black chassis (`#0B0A09`) with dark `#16130F` display panels (`#2C261D` 4px border), unlit LED dot grid (`rgba(255,190,120,0.055)`), glowing round-dot glyph text, and a faint diagonal glass reflection (`alpha 0.03–0.05`).
+- **Lighting & Mood**: High-contrast nocturnal broadcast glow — amber, green, red, and ceiling-purple LEDs illuminating the dark board.
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Background / Chassis | `#0B0A09`, `#16130F`, `#2C261D` | Warm black backdrop, panel faces, borders |
+| Primary LED | `#FFB21A`, `#FFF1D6` | Amber & warm white verse text and ticker strip |
+| Rhyme & Gain LED | `#3DFF7A`, `#062B12` | Rhyme-lock column, live clock, positive ticker |
+| Loss & Ceiling LED | `#FF3B2F`, `#D66BFF` | Negative ticker row, ceiling-hit purple highlight |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Chassis & unlit LED dot matrix, (2) Green Rhyme-Lock column highlight, (3) Two opposite-scrolling LED verse bands, (4) 3-row ticker price board + bottom continuous strip, (5) Glass reflection + closing caption.
+- **9:16 Framing**: Top session/clock bar at `3.6–9.9%`, 2-line LED title at `13–30%`, verse bands & rhyme lock at `31–52%`, price board at `53.6–71%`, bottom strip at `74–89%` (2.2% margin).
+- **16:9 Framing (960×540)**: Top bar at `4%`, two scrolling verse bands (`y: 74, 146`), Rhyme Lock column at `x: 562`, price board at `top: 292px`, bottom ticker at `y: 444`.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Scroll offsets, clock digits, and lock highlights derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Easing**: `easeOut` (`1 - (1 - t)^3`) bringing both verse lines into exact rhyme alignment at `lockT = 2.85s`, snapping the `RHYME LOCK` badge and purple ceiling border into active state.
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: `ten_phien`, `tieu_de`, `cau_1`, `cau_2`, `chu_van`, `bang_ma`, `bang_chay`, `cau_chot`, `cta`.
+- **Invariants**: Warm black LED board aesthetic, opposite-scrolling verse bands locking onto a green vertical Rhyme Lock column, illustrative-only ticker disclaimer.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **128 · Bảng thơ điện tử** dài 6 giây. Hai câu thơ quét qua hàng chấm LED rồi dừng bên ô bắt vần. Hàng số đổi màu phía dưới.

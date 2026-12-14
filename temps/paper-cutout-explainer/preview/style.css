@@ -1,32 +1,121 @@
-.comp-template-scene {
+.cutout-stage {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: block;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
+  background: #f3ecdd;
+  font-family: "Montserrat", system-ui, sans-serif;
+  user-select: none;
 }
 
-.template-painted-layer,
-.template-shader-layer {
+.cutout-svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
+}
+
+.cutout-title-strip {
+  position: absolute;
+  top: 6%;
+  left: 11.5%;
+  padding: 12px 26px;
+  background: #26315c;
+  transform: rotate(-1.5deg);
+  box-shadow: 3px 6px 14px rgba(60, 40, 20, 0.28);
   pointer-events: none;
 }
 
-.template-caption {
+.tape {
   position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
+  top: -10px;
+  width: 54px;
+  height: 18px;
+  opacity: 0.78;
+}
+
+.tape-pink {
+  left: -14px;
+  background: #e8a3c0;
+  transform: rotate(-28deg);
+}
+
+.tape-gold {
+  right: -14px;
+  background: #e3b94a;
+  transform: rotate(24deg);
+}
+
+.strip-kicker {
+  color: #e8b83a;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.strip-main {
+  color: #f3ecdd;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.cutout-stamp {
+  position: absolute;
+  right: 8%;
+  top: 32%;
+  padding: 5px;
+  border: 3.5px solid #d9483b;
+  color: #d9483b;
+  transform: rotate(-4deg) scale(1.5);
+  opacity: 0;
   pointer-events: none;
+}
+
+.cutout-stamp-inner {
+  padding: 7px 16px;
+  border: 1.8px solid #d9483b;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+
+.cutout-tip {
+  position: absolute;
+  right: 8%;
+  bottom: 7%;
+  padding: 11px 20px;
+  background: #f2c94c;
+  color: #1e2238;
+  transform: rotate(1.5deg);
+  box-shadow: 3px 6px 14px rgba(60, 40, 20, 0.26);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.tip-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  margin-bottom: 3px;
+  background: #26315c;
+  color: #f3ecdd;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.tip-small {
+  font-family: "Patrick Hand", "Comic Sans MS", cursive;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.tip-bold {
+  font-size: 20px;
+  font-weight: 800;
 }

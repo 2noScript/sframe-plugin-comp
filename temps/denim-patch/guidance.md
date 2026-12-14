@@ -100,6 +100,36 @@ Each idea = a new patch at another spot on the garment (the camera slides along 
 - Does the embroidered image in the patch have slanted thread by region (not flat fill)?
 - Does the end frame have the CTA and channel name, with text complete and not overflowing?
 
+## 13. AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: Tactile 3D upcycled indigo denim with heavy twill weave, orange double-stitched seams, copper pocket rivets, and a raised embroidered badge.
+- **Surface & Stitch Treatment**: Twill diagonal weave at 62° (`4–6px` period), orange dashed stitches (`16px` stitch / `9px` gap, `4.5px` stroke) with subtle under-stitch shadow, and a `40px` gold satin border around the circular patch.
+- **Lighting & Mood**: Warm top-left directional key light (`#FFF0DD`) + cool blue fill (`#7FB2FF`) catching the twill bump map and metallic needle/rivets; deep blue-black drop shadow expands beneath the patch when it pops.
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Background / Denim | `#2D4C7C`, `#1F3A66`, `#4A6A9C` | Base denim, dark twill threads, worn highlights |
+| Stitching & Rivets | `#E48A2A`, `#FFD9A8`, `#C07A3A` | Double-stitched seams and copper pocket rivets |
+| Patch & Embroidery | `#E0453A`, `#A3201D`, `#FFCF3A`, `#F5EFE0` | Patch base, gold satin border/sun, ivory mountain |
+| Needle & Thread | `#FFFFFF`, `#A9B0B8`, `#F2C230` | Silver sewing needle and taut gold thread |
+| Typography | `#FFF8E6`, `#FFD447`, `#F0B24A` | Cream slab title, gold subtitle, Space Mono label |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Denim twill plane + bump map, (2) Back pocket + orange seams + copper rivets, (3) Soft drop-shadow disc, (4) Circular embroidered patch + gold satin torus border, (5) Animated silver needle + DOM embroidered title/caption.
+- **9:16 Framing**: Left vertical seam at `x 5–9%`, label/title at `15–32%`, centered round patch (`r ~28%` width) at `40–72%`, back pocket & end card at `80–94%` (7% safe margin).
+- **16:9 Framing (960×540)**: Three.js `PerspectiveCamera(36, 16/9)` angled 3/4 above the denim pocket, DOM title top-left (`left: 7%; top: 9%`), patch centered in stage.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Derive `t = timeTicks / ticksPerSecond` deterministically and dispose all Three.js geometries, materials, and renderer in `dispose()`.
+- **Easing**: Smoothstep `p*p*(3-2*p)` for needle orbit (`0.35–4.15s`) and patch pop-up (`4.15–5.55s`), with `Math.abs(Math.sin(t * 8.8))` for the 8 Hz needle stitch bob.
+- **Oscillation**: After popping up, the patch gently tilts (`Math.sin(t * 2.2) * 0.06`) to catch specular highlights across the satin border.
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: `nhan` (mono label), `tieu_de_1` & `tieu_de_2` (2-line slab title), `hinh_va` (patch illustration), `chu_va` (curved badge text), `ket` (closing CTA).
+- **Invariants**: Visible 62° denim twill weave, orange double-stitched pocket seams with copper rivets, needle sewing the gold border before the patch pops off the fabric.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **122 · Vá denim** dài 6 giây. Vải có texture Canvas mô tả sợi chéo, túi với đinh đồng. Kim 3D chạy quanh miếng vá trước khi nhô lên.

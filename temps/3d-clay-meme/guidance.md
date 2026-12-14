@@ -112,6 +112,10 @@ Add date marks with a new overacting bit every 1–1.5s (wailing to the sky, wri
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **034 · Chưa kịp bất ngờ** dài 6 giây. Chậu cây có gương mặt nghiêng sau khi lịch lật. Canvas 2D tạo mặt số lịch thay đổi và vân vẽ tay.
+Mẫu **034 · Đất sét meme 3D** dài 6 giây (`960×540`, 16:9). Chậu cây đất sét nhám vân tay có biểu cảm trên bệ cửa sổ pastel: lịch tường lật ngày, cây héo vàng rồi cắt cận cảnh trước khi bình tưới hồng xuất hiện cứu nguy để cây bật xanh khoe cơ bắp và đổi chữ meme hai vế.
 
-[HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Canvas 2D vẽ texture hoặc lớp chuyển động theo thời gian nguồn. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
+
+- **Tỷ lệ 9:16 (1080×1920)**: Chữ meme hai dòng trắng viền đen ở 8–18%, lịch treo tường bên trái 14–28%, mặt trời ngoài cửa sổ bên phải, nhân vật chậu cây ở trung tâm 25–75%, lan can sọc tím-kem ở 86–100%.
+- **Tỷ lệ 16:9 (960×540)**: Mở rộng khung tường kem và cửa sổ oải hương sang hai bên, giữ lịch bên trái và chậu cây ở trục giữa để cận cảnh 2,7–3,6 giây không cắt mất chữ meme.
+- **Tính tất định (`timeTicks`)**: Lượng tử hóa `t = Math.floor((timeTicks / ticksPerSecond) * 12) / 12` cho nhịp stop-motion 12fps; màu cây, biểu cảm CanvasTexture, lịch và góc camera tính hoàn toàn từ `timeTicks`, có `dispose()` giải phóng texture và WebGLRenderer.

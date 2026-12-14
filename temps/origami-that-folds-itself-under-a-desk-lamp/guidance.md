@@ -114,6 +114,10 @@ Keep the wooden table, desk lamp, bokeh and paper texture throughout. Add scenes
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **047 · Mái nhà giấy dưới đèn** dài 6 giây. Từng cánh mái xoay quanh nếp. Texture Canvas in sợi giấy và thớ bàn, cuối cảnh một hạc nhỏ bay qua.
+Mẫu **047 · Origami tự gấp dưới đèn bàn** dài 6 giây (`960×540`, 16:9). Trên mặt bàn gỗ tối ấm dưới ánh đèn bàn `SpotLight` có đổ bóng mềm, các mảng giấy nhám tự gấp dọc theo nếp tạo thành ngôi nhà origami phát sáng cửa sổ vàng; hạc giấy đỏ cam vỗ cánh bay ngang mang chìa khóa vàng khi máy quay lùi dần và hạ góc nhìn, kèm thẻ thông số giấy ở đáy khung.
 
-[HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Canvas 2D vẽ texture hoặc lớp chuyển động theo thời gian nguồn. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
+
+- **Tỷ lệ 9:16 (1080×1920)**: Đèn bàn ở góc trên, ngôi nhà origami ở giữa, 3 thẻ thông số xếp dọc và thẻ giá ở đáy khung.
+- **Tỷ lệ 16:9 (960×540)**: Bày rộng bàn gỗ, đèn bàn bên trái và quỹ đạo bay ngang toàn khung của hạc giấy; 3 thẻ thông số xếp hàng ngang ở đáy.
+- **Tính tất định (`timeTicks`)**: Góc gấp nếp 4 bức tường, độ mở mái, nhịp vỗ cánh hạc giấy, quỹ đạo camera và độ sáng cửa sổ tính hoàn toàn từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.

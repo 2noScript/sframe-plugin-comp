@@ -164,6 +164,31 @@ Reduce dense copy before shrinking the title. Reserve movement for the reveal so
 
 Capture the entrance, subtitle reveal and final hold. Verify the title is visible at frame zero, the subtitle stays inside the safe area, and seeking back recreates the same pose.
 
+## AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: Clean editorial typographic opener / chapter card with a warm accent rule over a deep midnight-indigo radial backdrop.
+- **Typography & Glow**: High-contrast warm cream title (`#FFF4E2`, Playfair Display 800) with subtle depth shadow, soft cool-gray subtitle (`#DCE0EE`), and a subtle radial peach glow (`rgba(255,173,120,0.16)`).
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Background | `#18203A`, `#283562`, `#0F1528` | Deep midnight-indigo radial backdrop |
+| Accent Rule & Eyebrow | `#FFAD78`, `#FFD6B8` | Horizontal rule and chapter eyebrow |
+| Title & Subtitle | `#FFF4E2`, `#DCE0EE` | Primary title and supporting subtitle |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Midnight-indigo radial backdrop + soft ambient peach glow, (2) Chapter eyebrow + horizontal accent rule, (3) Primary title + supporting subtitle.
+- **9:16 & 16:9 Framing**: Left-aligned editorial copy block padded `8–9%` from frame edges, vertically centered, readable without clipping at both 960×540 and 1080×1920.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. All reveal progresses and ambient glow drift derive deterministically from `seconds = timeTicks / ticksPerSecond`.
+- **Easing**: Cubic ease-out `1 - (1 - p)^3` staggered across eyebrow (`0.0s`), accent rule (`0.05s`), title (`0.12s`), and subtitle (`0.35s`), holding cleanly for reading.
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: Chapter eyebrow, main title, supporting subtitle, accent color.
+- **Invariants**: Clean editorial hierarchy, left-anchored horizontal accent rule, staggered cubic ease-out entrance with generous reading hold.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **145** dài 4 giây. Tiêu đề và dòng phụ đi vào theo hai nhịp, rồi giữ đủ lâu để đọc. Ảnh Library lấy từ frame 91 tại 30 fps.

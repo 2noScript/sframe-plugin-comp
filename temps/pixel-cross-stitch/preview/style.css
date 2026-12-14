@@ -1,32 +1,60 @@
-.comp-template-scene {
+.comp-scene {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: block;
   overflow: hidden;
+  background: #efe6d0;
+  font-family: "VT323", ui-monospace, monospace;
 }
 
-.template-painted-layer,
-.template-shader-layer {
+.comp-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.comp-hud {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
   pointer-events: none;
 }
 
-.template-caption {
+.hero-title {
   position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
+  left: 50%;
+  top: 5%;
+  transform: translateX(-50%);
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
   white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
-  pointer-events: none;
+}
+
+.t-red { color: #b5233a; }
+.t-blue { color: #2f6e9c; }
+
+.stitch-tag {
+  position: absolute;
+  left: 5%;
+  bottom: 6%;
+  padding: 5px 14px;
+  background: #fff8ea;
+  border: 2.5px dashed #b5233a;
+  color: #b5233a;
+  font-size: 20px;
+  font-weight: 700;
+  transform: rotate(-2deg);
+}
+
+.reward-pop {
+  position: absolute;
+  right: 7%;
+  top: 18%;
+  padding: 6px 16px;
+  background: #f2b705;
+  border: 3px solid #2a1a1f;
+  box-shadow: 4px 4px 0 rgba(42, 26, 31, 0.3);
+  color: #2a1a1f;
+  font-size: 24px;
+  font-weight: 800;
 }

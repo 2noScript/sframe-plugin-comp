@@ -99,6 +99,34 @@ Keep the room, the meme caption fixed at the top and the time pill throughout th
 - Don't let the break arrive earlier than 70% of the duration.
 
 ## 12. Self-check
+- Run `sframe fingerprint preview` and `sframe validate-comp preview --json`.
+- Verify stars/sun stay clipped inside the window frame, clock hands rotate deterministically from `timeTicks`, and `dispose()` is present.
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: Bold-outline flat editorial vector animation (Kurzgesagt-adjacent) with thick uniform `#2D2130` strokes (`4px–6px`), rounded caps/joins, flat drop shadows, and a dramatic warm-vs-cool lighting shift.
+- **Lighting & Texture**: Smooth temperature crossfade from cool indigo night (`#5B5470` wall, `#141A33` sky, warm desk lamp cone) to golden morning (`#C48787` wall, `#FAC969` dawn sky, diagonal `#FFE7A3` volumetric sunbeam polygon).
+- **Typography**: `Montserrat` 800 dark plum `#2D2130` inside a cream `#FFF3DC` offset-shadow card + `JetBrains Mono` 700 time-of-day badge.
+
+### Color Palette
+- Outlines & shadows: `#2D2130`
+- Night room & sky: `#5B5470` (wall), `#6B5059` (floor), `#141A33` → `#2B3861` (window sky), `#FFF2BD` (stars/moon)
+- Dawn room & sky: `#C48787` (wall), `#C89278` (floor), `#F29B7E` → `#FAC969` → `#FFF2AB` (dawn gradient), `#FFE7A3` (sunbeam)
+- Props: `#D89B78` (desk), `#323854` (monitor), `#F6DAB3` (clock), `#5DA678` / `#76BF88` (plant), `#FABF73` (lamp)
+
+### Layer & Composition Rules
+- **Background**: Room wall (`y: 0..398`), wainscoting, and floor (`y: 398..540`).
+- **Midground**: Clipped 4-pane window (`x: 520..840, y: 66..314`) showing stars, crescent moon, rising sun, and mountains; wall clock (`260, 132`) with independent hour/minute hands.
+- **Foreground**: Desk with glowing monitor, steaming mug, and desk lamp; potted plant on left; diagonal sunbeam polygon sweeping over the desk; bottom-left bold-outline caption card.
+
+### Motion & Timing Grammar
+- **Dawn crossfade (`1.0s → 5.2s`)**: `smoothstep` drives wall/floor warmth, window sky, sun rising (`cy: 275 → 165`), and sunbeam opacity (`0 → 1`) while desk lamp dims (`0.28 → 0.05`).
+- **Clock & micro-motion**: Hour and minute hands advance continuously from `02:00` to `07:00` (`hours * 30°`, `hours * 360°`), synchronized with the `HH:MM AM` badge; mug steam oscillates with `sin(s * 3.2)`.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `phong_canh` (room props), `cua_so` (exterior skyline), `dong_ho` (start/end time), and caption badge/title.
+- **Invariants**: Always clip exterior sky/stars inside the window frame; keep uniform bold `#2D2130` outlines and a clear night-to-morning light-beam transition.
 - Is the caption text already appearing at 0s?
 - Is the caption 2 lines of white with a black outline, with the rounded black time pill right below it?
 - From 0.5s to 5.5s, does the time change every ~0.5s with 1 other change added?

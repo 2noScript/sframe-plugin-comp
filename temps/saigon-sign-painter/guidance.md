@@ -112,6 +112,34 @@ Each idea is 1 sign (5–7s). Transition: the old sign flips up like a rotating 
 - Are the letters complete and not touching the sign's red border?
 - Does the 7.5s frame have the red CTA sign, the channel name and the green striped awning?
 
+## 13. AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: Vintage hand-painted Saigon blue tin shop sign mounted on a sunlit ochre stucco wall above a green-and-cream striped street awning.
+- **Sign & Lettering Treatment**: Blue tin board (`#2C5FA8`) with triple nested border (`#0A1F38` 10px, `#F4EFE2` 6px, `#E23A2A` 3px) and 4 corner rivets; yellow letters (`#FFD23F`) with double outline (`#E23A2A` inner, `#F4EFE2` outer), 3-layer offset block shadow (`#B62A1C → #7A1D14 → #5C140D`), and wet yellow paint drips.
+- **Lighting & Mood**: Warm nostalgia daylight on `#D9B77E` stucco wall with sagging `#2A211A` power lines.
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Wall & Power Lines | `#D9B77E`, `#2A211A` | Earthy stucco wall, sagging wires, ground strip |
+| Blue Tin Sign | `#2C5FA8`, `#0A1F38`, `#F4EFE2`, `#E23A2A` | Sign face, triple border, rivets, inner outline |
+| Hand-Painted Type | `#FFD23F`, `#B62A1C`, `#7A1D14`, `#5C140D` | Yellow letters, paint drips, 3-layer drop shadow |
+| Awning | `#1F8A4C`, `#F4EFE2` | Green-and-cream scalloped street awning |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Ochre stucco wall + sagging power lines, (2) Blue tin sign with triple border & rivets, (3) Hand-painted Lobster script, Alfa Slab One, and Anton lettering with paint drips, (4) Sweeping sign-painter brush, (5) Scalloped green-and-cream awning.
+- **9:16 Framing**: Wall & wires `0–11%`, blue tin sign `12–70%`, awning `85–97%`.
+- **16:9 Framing (960×540)**: Sign centered `(86, 56, 788×358)`, scalloped awning along `y: 428..526`.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Left-to-right brush reveal, brush bobbing (`Math.sin(t * 14) * 5`), and paint drips derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Easing**: `easeOut` (`1 - (1 - t)^3`) for sequential stroke reveals across script (`0.4s`), slab (`1.4s`), and poster (`2.8s`) lines.
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: `dong_tren`, `chu_viet_tay`, `dong_lon_1`, `dong_lon_2`, `dong_duoi`, `kenh`, `cta`.
+- **Invariants**: Blue tin sign with triple border and rivets on ochre wall, 3-layer drop-shadowed yellow lettering with double outline and paint drips, green-and-cream awning.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **140 · Hiệu chữ Sài Gòn** dài 6 giây. Viền lá vẽ theo nét cọ, chữ biển hiệu điền từ trái sang phải trước băng chữ phụ.

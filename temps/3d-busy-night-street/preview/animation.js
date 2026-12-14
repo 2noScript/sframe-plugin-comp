@@ -1,131 +1,220 @@
 import * as THREE from "three";
 
-const clamp = (value) => THREE.MathUtils.clamp(value, 0, 1);
-const mix = THREE.MathUtils.lerp;
-const ease = (seconds, from, until) => {
-  const progress = clamp((seconds - from) / (until - from));
-  return progress * progress * (3 - 2 * progress);
+const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+const easeInOut = (t) => t * t * (3 - 2 * t);
+
+const hash = (n) => {
+  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
 };
-const random = (index) => {
-  const value = Math.sin(index * 218.47 + 19.53) * 15731.743;
-  return value - Math.floor(value);
-};
+
+function makeSignTexture() {
+  const c = document.createElement("canvas");
+  c.width = 320;
+  c.height = 72;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#8E1F1F";
+  ctx.fillRect(0, 0, 320, 72);
+  ctx.strokeStyle = "#F6E7C8";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(4, 4, 312, 64);
+  ctx.fillStyle = "#F6E7C8";
+  ctx.font = "900 32px system-ui, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("ALLEY PHO", 160, 37);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
 
 export function mount(root, { ticksPerSecond }) {
   const canvas = root.querySelector("[data-stage]");
   if (!canvas) throw new Error("Missing Three.js Comp canvas");
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: false, preserveDrawingBuffer: true });
-  renderer.setSize(canvas.width, canvas.height, false);
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color("#574e71");
-  const camera = new THREE.PerspectiveCamera(36, canvas.width / canvas.height, .05, 160);
-  const key = new THREE.DirectionalLight("#fff0dd", 2.55);
-  key.position.set(-5, 9, 6);
-  scene.add(key, new THREE.HemisphereLight("#eef2ff", "#6a546d", 1.45));
 
-  const materials = new Map();
-  const shaderMaterials = new Set();
-  function matte(color) {
-    if (!materials.has(color)) materials.set(color, new THREE.MeshLambertMaterial({ color }));
-    return materials.get(color);
-  }
-  function mesh(geometry, material, x = 0, y = 0, z = 0, parent = scene) {
-    const item = new THREE.Mesh(geometry, typeof material === "string" ? matte(material) : material);
-    item.position.set(x, y, z);
-    parent.add(item);
-    return item;
-  }
-  const box = (w, h, d, material, x, y, z, parent) => mesh(new THREE.BoxGeometry(w, h, d), material, x, y, z, parent);
-  const ball = (r, material, x, y, z, parent) => mesh(new THREE.SphereGeometry(r, 32, 18), material, x, y, z, parent);
-  const cylinder = (r1, r2, h, material, x, y, z, parent, segments = 32) => mesh(new THREE.CylinderGeometry(r1, r2, h, segments), material, x, y, z, parent);
-  const torus = (r, width, material, x, y, z, parent, arc = Math.PI * 2) => mesh(new THREE.TorusGeometry(r, width, 10, 48, arc), material, x, y, z, parent);
-  function group(x, y, z, parent = scene) {
-    const result = new THREE.Group();
-    result.position.set(x, y, z);
-    parent.add(result);
-    return result;
-  }
-  function view(x, y, z, targetX = 0, targetY = 0, targetZ = 0) {
-    camera.position.set(x, y, z);
-    camera.lookAt(targetX, targetY, targetZ);
-  }
-  function shader(fragment, color, accent, { transparent = false } = {}) {
-    const material = new THREE.ShaderMaterial({
-      uniforms: {
-        tint: { value: new THREE.Color(color) },
-        accent: { value: new THREE.Color(accent) },
-        seconds: { value: 0 },
-      },
-      vertexShader: `
-        varying vec2 vSurface;
-        varying vec3 vDirection;
-        void main() {
-          vSurface = uv;
-          vDirection = normalize(normalMatrix * normal);
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `,
-      fragmentShader: `
-        uniform vec3 tint;
-        uniform vec3 accent;
-        uniform float seconds;
-        varying vec2 vSurface;
-        varying vec3 vDirection;
-        ${fragment}
-      `,
-      transparent,
-      side: THREE.DoubleSide,
-      depthWrite: !transparent,
-    });
-    shaderMaterials.add(material);
-    return material;
-  }
-
-  const streetCanvas=document.createElement("canvas"); streetCanvas.width=512;streetCanvas.height=384;
-  const brush=streetCanvas.getContext("2d");
-  brush.fillStyle="#6f6177";brush.fillRect(0,0,512,384);
-  for(let i=0;i<980;i++){
-    brush.fillStyle=i%4?"#786c7c":"#b18780";
-    brush.fillRect(random(i)*512,random(i+72)*384,random(i+99)*35+1,1.3);
-  }
-  const painted=new THREE.CanvasTexture(streetCanvas);painted.colorSpace=THREE.SRGBColorSpace;
-  box(18,.24,13,new THREE.MeshLambertMaterial({map:painted}),0,-.16,-.53);
-  box(4.75,3.05,3.36,"#735a6e",0,1.52,-1.1);
-  box(5,.48,3.58,"#b87a68",0,3.14,-1.2);
-  box(3.95,1.56,.15,"#d99e73",0,1.23,.63);
-  for(const x of [-1.69,-.59,.53,1.69])box(.075,1.72,.10,"#795d65",x,1.21,.71);
-  for(let i=0;i<11;i++){
-    const x=(i-5)*1.6, h=1.6+random(i)*3.52;
-    box(1.27,h,1.52,["#7c6680","#635e79","#8c727d"][i%3],x,h*.5,-4.4);
-    for(let y=.78;y<h-.2;y+=.69)box(.30,.32,.041,"#dbac83",x,y,-3.63);
-  }
-  const line=Array.from({length:14},(_,i)=>{
-    const x=i<8?-1.74+.64*i:3.17,z=i<8?1.72:1.7-.55*(i-7);
-    const body=group(x,0,z);
-    box(.34,.68,.23,["#bd766e","#9a969f","#7e9a99"][i%3],0,.46,0,body);
-    ball(.155,"#d0aa8b",0,.93,0,body);
-    return body;
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    alpha: false,
+    antialias: true,
+    preserveDrawingBuffer: true,
   });
-  function pose(t){
-    const lift=ease(t,1.48,5.84);
-    line.forEach((person,i)=>person.rotation.z=.06*Math.sin(i+t*4.1));
-    view(2.6+4.9*lift,3.11+5.8*lift,8.5+1.6*lift,0,1.62,-.7);
+  renderer.setSize(canvas.width, canvas.height, false);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color("#14172b");
+  scene.fog = new THREE.Fog("#14172b", 12, 32);
+
+  const camera = new THREE.PerspectiveCamera(38, canvas.width / canvas.height, 0.1, 80);
+
+  scene.add(new THREE.HemisphereLight("#3b4478", "#181420", 1.15));
+  const shopLight = new THREE.PointLight("#ffcf80", 18, 14, 1.4);
+  shopLight.position.set(0, 2.2, 1.4);
+  shopLight.castShadow = true;
+  shopLight.shadow.mapSize.set(1024, 1024);
+  scene.add(shopLight);
+
+  const matte = (color, roughness = 0.85) =>
+    new THREE.MeshStandardMaterial({ color, roughness, metalness: 0.04 });
+
+  // Wet/warm street ground
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(36, 24), matte("#1d2038", 0.45));
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  // Sidewalk curb
+  const sidewalk = new THREE.Mesh(new THREE.BoxGeometry(16, 0.16, 4.5), matte("#383a54"));
+  sidewalk.position.set(0, 0.08, -1.2);
+  sidewalk.receiveShadow = true;
+  scene.add(sidewalk);
+
+  // Corner Shop Building
+  const shop = new THREE.Group();
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(4.6, 2.8, 2.6), matte("#E89A5A"));
+  wall.position.set(0, 1.4, -1.8);
+  wall.castShadow = true;
+  wall.receiveShadow = true;
+  shop.add(wall);
+
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(3.7, 1.1, 4), matte("#B8492E"));
+  roof.rotation.y = Math.PI / 4;
+  roof.position.set(0, 3.3, -1.8);
+  roof.castShadow = true;
+  shop.add(roof);
+
+  const sign = new THREE.Mesh(
+    new THREE.BoxGeometry(3.0, 0.65, 0.15),
+    new THREE.MeshStandardMaterial({ map: makeSignTexture(), roughness: 0.45 })
+  );
+  sign.position.set(0, 2.55, -0.45);
+  shop.add(sign);
+
+  // Glowing OPEN neon bar
+  const neon = new THREE.Mesh(
+    new THREE.BoxGeometry(0.95, 0.3, 0.08),
+    new THREE.MeshBasicMaterial({ color: "#FF7FB0" })
+  );
+  neon.position.set(1.4, 1.85, -0.46);
+  shop.add(neon);
+
+  // Orange cat perched on roof ridge
+  const cat = new THREE.Group();
+  const catBody = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 12), matte("#D9894A"));
+  catBody.scale.set(1.2, 0.9, 0.9);
+  const catHead = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 12), matte("#D9894A"));
+  catHead.position.set(0.2, 0.16, 0);
+  cat.add(catBody, catHead);
+  cat.position.set(-0.5, 3.82, -1.6);
+  shop.add(cat);
+  scene.add(shop);
+
+  // Neighboring city blocks
+  for (let i = -3; i <= 3; i++) {
+    if (i === 0) continue;
+    const h = 3.2 + hash(i * 11) * 3.0;
+    const b = new THREE.Mesh(new THREE.BoxGeometry(2.5, h, 2.8), matte("#232744"));
+    b.position.set(i * 2.8, h / 2, -2.6);
+    b.receiveShadow = true;
+    scene.add(b);
   }
+
+  // String lanterns across the street
+  const lanternMat = new THREE.MeshBasicMaterial({ color: "#FFD47A" });
+  const lanterns = [];
+  for (let i = -5; i <= 5; i++) {
+    const l = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 10), lanternMat);
+    l.position.set(i * 0.95, 3.7 - Math.cos(i * 0.25) * 0.35, 0.8);
+    scene.add(l);
+    lanterns.push(l);
+  }
+
+  // Long queue of stylized customers wrapping around the corner
+  const queueColors = ["#E0574A", "#5DA9E9", "#F7B23B", "#73C883", "#B983FF", "#F59AA8"];
+  const customers = [];
+  for (let i = 0; i < 14; i++) {
+    const cg = new THREE.Group();
+    const col = queueColors[i % queueColors.length];
+    const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 0.48, 8, 12), matte(col));
+    body.position.y = 0.52;
+    body.castShadow = true;
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.21, 14, 12), matte("#F3C8A0"));
+    head.position.y = 0.98;
+    head.castShadow = true;
+    cg.add(body, head);
+
+    const x = i < 7 ? -0.4 - i * 0.72 : -4.8;
+    const z = i < 7 ? 0.5 : 0.5 + (i - 6) * 0.72;
+    cg.position.set(x, 0.16, z);
+    scene.add(cg);
+    customers.push({ cg, phase: i * 0.8 });
+  }
+
+  // Delivery scooter zooming across the street
+  const scooter = new THREE.Group();
+  const scBody = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.42, 0.38), matte("#E0574A"));
+  scBody.position.y = 0.38;
+  const scRider = new THREE.Mesh(new THREE.CapsuleGeometry(0.18, 0.4, 8, 12), matte("#3AA0F0"));
+  scRider.position.set(-0.05, 0.82, 0);
+  const headlight = new THREE.Mesh(
+    new THREE.ConeGeometry(0.22, 1.4, 12),
+    new THREE.MeshBasicMaterial({ color: "#FFF2B2", transparent: true, opacity: 0.45 })
+  );
+  headlight.rotation.z = -Math.PI / 2;
+  headlight.position.set(1.1, 0.42, 0);
+  scooter.add(scBody, scRider, headlight);
+  scooter.position.set(-9, 0.05, 2.3);
+  scene.add(scooter);
 
   return {
     renderFrame({ timeTicks }) {
-      const seconds = timeTicks / ticksPerSecond;
-      for (const material of shaderMaterials) material.uniforms.seconds.value = seconds;
-      pose(seconds);
+      const t = timeTicks / ticksPerSecond;
+
+      // Queue customers bob & shuffle forward slightly
+      for (const c of customers) {
+        c.cg.position.y = 0.16 + Math.abs(Math.sin(t * 3.8 + c.phase)) * 0.05;
+      }
+
+      // Delivery scooter zooms left -> right (1.5s - 3.6s)
+      const scP = clamp((t - 1.5) / 2.0);
+      scooter.position.x = -9 + scP * 18;
+
+      // Lanterns gentle sway
+      for (let i = 0; i < lanterns.length; i++) {
+        lanterns[i].position.x = i * 0.95 - 4.75 + Math.sin(t * 2 + i) * 0.04;
+      }
+
+      // Cat tail/head bob on roof
+      cat.rotation.z = Math.sin(t * 2.2) * 0.05;
+
+      // Camera choreography: counter close-up -> pull back to wide queue -> swoop up to roof cat & lanterns
+      if (t < 1.8) {
+        const p = easeInOut(clamp(t / 1.8));
+        camera.position.set(-p * 1.4, 1.4 + p * 0.8, 4.6 + p * 4.5);
+        camera.lookAt(-p * 1.2, 1.2, -0.4);
+      } else if (t < 4.0) {
+        const p = easeInOut(clamp((t - 1.8) / 2.2));
+        camera.position.set(-1.4 - p * 1.2, 2.2 + p * 1.6, 9.1 + p * 2.2);
+        camera.lookAt(-1.2 + p * 0.6, 1.2 + p * 0.6, -0.6);
+      } else {
+        const p = easeInOut(clamp((t - 4.0) / 1.8));
+        camera.position.set(-2.6 + p * 2.1, 3.8 + p * 0.6, 11.3 - p * 4.5);
+        camera.lookAt(-0.5, 1.8 + p * 1.6, -1.2);
+      }
+
       renderer.render(scene, camera);
     },
     dispose() {
-      const usedMaterials = new Set();
-      scene.traverse(object => {
-        object.geometry?.dispose();
-        if (object.material) usedMaterials.add(object.material);
+      const used = new Set();
+      scene.traverse((obj) => {
+        obj.geometry?.dispose();
+        if (obj.material) used.add(obj.material);
       });
-      for (const material of usedMaterials) material.dispose();
+      for (const m of used) {
+        m.map?.dispose?.();
+        m.dispose?.();
+      }
       renderer.dispose();
     },
   };

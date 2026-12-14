@@ -110,6 +110,34 @@ Each leg (each step/each turn) is a 5–7s scene: the backdrop changes the road 
 - Is there a tilted green turn card and a white ETA card with a pink button?
 - Is the fat round white text with a pink shadow and a yellow phrase complete and clear?
 
+## 13. AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: Playful DIY film-set miniature — cardboard car & paper actors rattling in front of a candy-colored rear-projection screen, breaking the fourth wall onto a navigation UI floor strip.
+- **Craft & Texture Treatment**: Thick `7px` red-brown outlines (`#7A2A24`) on coral-red cardboard (`#FF6A5A`) with cream packing tape (`#F2E7B6`), paper-plate wheels, wooden stick mount (`#C48A4A`), and vertical motion-blurred candy houses inside a `#F7F0FF` screen frame.
+- **Lighting & Mood**: Theatrical navy-purple studio (`#2B1F4A`) with a warm overhead spotlight (`rgba(255,244,209,0.55)`) and bright pink stage curtains (`#D6336C`).
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Studio & Curtains | `#2B1F4A`, `#D6336C`, `#A61E50` | Navy studio backdrop, pink curtains & folds |
+| Wooden Floor | `#7A4B2E`, `#3B2218`, `#2A160E` | Perspective floor gradient & plank lines |
+| Cardboard Car | `#FF6A5A`, `#7A2A24`, `#F2E7B6`, `#C48A4A` | Car body, outline, packing tape, stick |
+| Navigation UI | `#2F7BFF`, `#14408F`, `#12B76A`, `#FF4F8B` | Route strip, giant arrow, turn card, ETA button |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Navy studio + spotlight + wooden plank floor + pink curtains, (2) Hanging rear-projection screen with candy houses & scrolling road, (3) Blue navigation route strip on floor, (4) Giant blue turn arrow bursting out of screen, (5) Rattling cardboard car + DOM title, turn pill, ETA card.
+- **9:16 Framing**: Title at `14–25%`, projection screen at `27.5–56%`, car & route strip at `55–83%`, ETA card at `87.5–95%` (6% margin).
+- **16:9 Framing (960×540)**: Title at `8.5%`, projection screen at `(175, 104, 610×232)`, car driving onto floor route strip (`y: 345 → 393`), turn card bottom-left, ETA card at `bottom: 4.5%`.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Screen road markings, car rattle (`Math.sin(t * 28) * 3.5`), arrow pop, and car exit derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Easing**: `easeOutBack` (`c = 1.70158`) for the giant turn arrow burst (`t = 2.6s`), `easeOut` for the car driving off onto the navigation route strip (`t = 3.6–5.1s`).
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: `tieu_de`, `khoang_cach`, `huong_re`, `nhan_phong`, `eta_chinh`, `eta_phu`, `trang_thai`, `hang_xe`, `cta`.
+- **Invariants**: Pink-curtain studio + rear-projection screen, cardboard car with paper-plate wheels on a wooden stick, giant blue turn arrow breaking out onto a navigation route strip.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **130 · Đuổi xe trường quay** dài 6 giây. Màn chiếu phố chạy sau ô tô bìa xoay trên que. Mũi tên xuất hiện giữa rèm sân khấu và sàn gỗ.

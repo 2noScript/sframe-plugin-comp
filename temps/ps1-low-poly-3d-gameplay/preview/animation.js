@@ -1,136 +1,135 @@
 import * as THREE from "three";
 
-const clamp = (value) => THREE.MathUtils.clamp(value, 0, 1);
+const clamp = (v) => THREE.MathUtils.clamp(v, 0, 1);
 const mix = THREE.MathUtils.lerp;
-const ease = (seconds, from, until) => {
-  const progress = clamp((seconds - from) / (until - from));
-  return progress * progress * (3 - 2 * progress);
+const ease = (s, a, b) => {
+  const p = clamp((s - a) / (b - a));
+  return p * p * (3 - 2 * p);
 };
-const random = (index) => {
-  const value = Math.sin(index * 218.47 + 19.53) * 15731.743;
-  return value - Math.floor(value);
+const random = (i) => {
+  const v = Math.sin(i * 218.47 + 19.53) * 15731.743;
+  return v - Math.floor(v);
 };
 
 export function mount(root, { ticksPerSecond }) {
   const canvas = root.querySelector("[data-stage]");
+  const scoreEl = root.querySelector("[data-score]");
+  const clockEl = root.querySelector("[data-clock]");
+  const trickEl = root.querySelector("[data-trick]");
+  const dialogEl = root.querySelector("[data-dialog]");
   if (!canvas) throw new Error("Missing Three.js Comp canvas");
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: false, preserveDrawingBuffer: true });
+
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, preserveDrawingBuffer: true });
   renderer.setSize(canvas.width, canvas.height, false);
+
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color("#626183");
-  const camera = new THREE.PerspectiveCamera(36, canvas.width / canvas.height, .05, 160);
-  const key = new THREE.DirectionalLight("#fff0dd", 2.55);
+  const camera = new THREE.PerspectiveCamera(36, canvas.width / canvas.height, 0.05, 160);
+  const key = new THREE.DirectionalLight("#fff0dd", 2.4);
   key.position.set(-5, 9, 6);
-  scene.add(key, new THREE.HemisphereLight("#eef2ff", "#6a546d", 1.45));
+  scene.add(key, new THREE.HemisphereLight("#ff9a3c", "#3a2a5e", 1.35));
 
   const materials = new Map();
-  const shaderMaterials = new Set();
-  function matte(color) {
+  const matte = (color) => {
     if (!materials.has(color)) materials.set(color, new THREE.MeshLambertMaterial({ color }));
     return materials.get(color);
+  };
+  const mesh = (geo, mat, x = 0, y = 0, z = 0, parent = scene) => {
+    const m = new THREE.Mesh(geo, typeof mat === "string" ? matte(mat) : mat);
+    m.position.set(x, y, z);
+    parent.add(m);
+    return m;
+  };
+  const box = (w, h, d, m, x, y, z, p) => mesh(new THREE.BoxGeometry(w, h, d), m, x, y, z, p);
+
+  // Pixelated PS1 ground texture
+  const px = document.createElement("canvas");
+  px.width = 32;
+  px.height = 32;
+  const bctx = px.getContext("2d");
+  const cols = ["#c8b2c2", "#b099aa", "#d9c3d2", "#9e8698"];
+  for (let i = 0; i < 1024; i++) {
+    bctx.fillStyle = cols[Math.floor(random(i) * 4)];
+    bctx.fillRect(i % 32, Math.floor(i / 32), 1, 1);
   }
-  function mesh(geometry, material, x = 0, y = 0, z = 0, parent = scene) {
-    const item = new THREE.Mesh(geometry, typeof material === "string" ? matte(material) : material);
-    item.position.set(x, y, z);
-    parent.add(item);
-    return item;
-  }
-  const box = (w, h, d, material, x, y, z, parent) => mesh(new THREE.BoxGeometry(w, h, d), material, x, y, z, parent);
-  const ball = (r, material, x, y, z, parent) => mesh(new THREE.SphereGeometry(r, 32, 18), material, x, y, z, parent);
-  const cylinder = (r1, r2, h, material, x, y, z, parent, segments = 32) => mesh(new THREE.CylinderGeometry(r1, r2, h, segments), material, x, y, z, parent);
-  const torus = (r, width, material, x, y, z, parent, arc = Math.PI * 2) => mesh(new THREE.TorusGeometry(r, width, 10, 48, arc), material, x, y, z, parent);
-  function group(x, y, z, parent = scene) {
-    const result = new THREE.Group();
-    result.position.set(x, y, z);
-    parent.add(result);
-    return result;
-  }
-  function view(x, y, z, targetX = 0, targetY = 0, targetZ = 0) {
-    camera.position.set(x, y, z);
-    camera.lookAt(targetX, targetY, targetZ);
-  }
-  function shader(fragment, color, accent, { transparent = false } = {}) {
-    const material = new THREE.ShaderMaterial({
-      uniforms: {
-        tint: { value: new THREE.Color(color) },
-        accent: { value: new THREE.Color(accent) },
-        seconds: { value: 0 },
-      },
-      vertexShader: `
-        varying vec2 vSurface;
-        varying vec3 vDirection;
-        void main() {
-          vSurface = uv;
-          vDirection = normalize(normalMatrix * normal);
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `,
-      fragmentShader: `
-        uniform vec3 tint;
-        uniform vec3 accent;
-        uniform float seconds;
-        varying vec2 vSurface;
-        varying vec3 vDirection;
-        ${fragment}
-      `,
-      transparent,
-      side: THREE.DoubleSide,
-      depthWrite: !transparent,
-    });
-    shaderMaterials.add(material);
-    return material;
+  const tex = new THREE.CanvasTexture(px);
+  tex.magFilter = THREE.NearestFilter;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  box(18, 0.2, 10, new THREE.MeshLambertMaterial({ map: tex }), 0, -0.15, 0);
+
+  // Sunset sun + terracotta buildings
+  mesh(new THREE.IcosahedronGeometry(1.7, 1), new THREE.MeshBasicMaterial({ color: "#ffe14a" }), 4.4, 3.2, -9);
+  for (const [bx, bh] of [[-5.2, 3.8], [-3.2, 5.2], [2.4, 4.4], [5.8, 3.4]]) {
+    box(1.5, bh, 1.4, "#c9623a", bx, bh * 0.5 - 0.1, -4.5);
+    box(0.28, 0.28, 0.06, "#ffc57a", bx - 0.3, bh * 0.7, -3.78);
+    box(0.28, 0.28, 0.06, "#ffc57a", bx + 0.3, bh * 0.5, -3.78);
   }
 
-  const pixels=document.createElement("canvas");pixels.width=32;pixels.height=32;
-  const brush=pixels.getContext("2d");
-  for(let i=0;i<1024;i++){
-    brush.fillStyle=["#a48894","#8a7b90","#a38c8e","#886f83"][Math.floor(random(i)*4)];
-    brush.fillRect(i%32,Math.floor(i/32),1,1);
-  }
-  const texture=new THREE.CanvasTexture(pixels);
-  texture.magFilter=THREE.NearestFilter;
-  texture.colorSpace=THREE.SRGBColorSpace;
-  box(16,.18,10,new THREE.MeshLambertMaterial({map:texture}),0,-.15,0);
-  mesh(new THREE.IcosahedronGeometry(1.7,1),matte("#dbac83"),4.5,3.20,-8.4);
-  box(5.3,.15,.12,"#b29678",0,.70,0);
-  for(const x of [-2.44,2.44])box(.09,.65,.10,"#c49b72",x,.34,0);
-  const skater=group(-4,0,0);
-  box(.43,.57,.27,"#c67f76",0,.82,0,skater);
-  box(.36,.33,.28,"#dab18c",0,1.27,0,skater);
-  box(.41,.11,.31,"#685f8b",.03,1.47,0,skater);
-  for(const x of [-.12,.12])box(.12,.40,.18,"#596783",x,.34,0,skater);
-  const deck=box(.94,.078,.27,"#777188",0,.11,0,skater);
-  for(const x of [-.29,.29])box(.14,.12,.28,"#534865",x,.04,0,skater);
-  const prize=mesh(new THREE.OctahedronGeometry(.43),matte("#c0ce9f"),3.66,1.10,-.75);
-  cylinder(.59,.66,.49,"#778d9e",3.66,.25,-.76);
-  const cue=root.querySelector("[data-beat]");
-  function pose(t){
-    const track=ease(t,.14,5.72);
-    skater.position.x=mix(-4.5,3.25,track);
-    const lift=ease(t,.59,2.18)*(1-ease(t,3.52,4.58));
-    skater.position.y=lift*.88;
-    deck.rotation.x=lift*Math.PI*2;
-    skater.rotation.z=.18*Math.sin(t*2.9);
-    prize.rotation.y=t*2.1;
-    prize.visible=t>3.88;
-    cue.textContent=t<3.62?"ĐIỂM  0000":"ĐIỂM  0480  /  MỞ KHOÁ";
-    view(4.2-1.3*track,3.19,10.2,.08,1.14,0);
-  }
+  // Gold grind rail
+  box(5.4, 0.16, 0.12, "#e8b21c", 0, 0.72, 0);
+  box(0.1, 0.68, 0.1, "#c89614", -2.4, 0.35, 0);
+  box(0.1, 0.68, 0.1, "#c89614", 2.4, 0.35, 0);
+
+  // PS1 Skater
+  const skater = new THREE.Group();
+  scene.add(skater);
+  box(0.44, 0.58, 0.28, "#5fd6a0", 0, 0.82, 0, skater);
+  box(0.36, 0.34, 0.28, "#f0c29e", 0, 1.28, 0, skater);
+  box(0.42, 0.12, 0.32, "#e8405a", 0.04, 1.48, 0, skater);
+  for (const lx of [-0.12, 0.12]) box(0.13, 0.4, 0.18, "#4b4fa8", lx, 0.35, 0, skater);
+  const deck = box(0.96, 0.08, 0.28, "#3ee8f0", 0, 0.11, 0, skater);
+  for (const wx of [-0.3, 0.3]) box(0.14, 0.12, 0.29, "#1a1a1a", wx, 0.04, 0, skater);
+
+  // Unlock pedestal + spinning prize deck
+  const pedestal = mesh(new THREE.CylinderGeometry(0.75, 0.9, 0.48, 8), "#ffd93a", 3.5, 0.24, -0.75);
+  const prizeDeck = box(0.38, 1.25, 0.08, "#ff3dc8", 3.5, 1.35, -0.75);
+  pedestal.visible = false;
+  prizeDeck.visible = false;
 
   return {
     renderFrame({ timeTicks }) {
-      const seconds = timeTicks / ticksPerSecond;
-      for (const material of shaderMaterials) material.uniforms.seconds.value = seconds;
-      pose(seconds);
+      const t = timeTicks / ticksPerSecond;
+      const track = ease(t, 0.1, 4.2);
+      skater.position.x = mix(-4.4, 2.8, track);
+      const lift = ease(t, 0.7, 1.9) * (1 - ease(t, 3.2, 4.0));
+      skater.position.y = lift * 0.9;
+      deck.rotation.x = ease(t, 0.7, 1.6) * Math.PI * 2;
+      skater.rotation.z = 0.14 * Math.sin(t * 3.2);
+
+      const unlocked = t >= 4.0;
+      pedestal.visible = unlocked;
+      prizeDeck.visible = unlocked;
+      prizeDeck.rotation.y = t * 2.8;
+
+      camera.position.set(4.1 - 1.2 * track, 3.1, 10.0 - 1.2 * ease(t, 4.0, 5.2));
+      camera.lookAt(unlocked ? 2.4 : 0.1, 1.15, unlocked ? -0.5 : 0);
+
+      // HUD updates
+      const score = t < 1.2 ? 0 : t < 2.4 ? 300 : t < 3.6 ? 1200 : 2900;
+      scoreEl.textContent = String(score).padStart(4, "0");
+      clockEl.textContent = t < 3.0 ? "2:30" : "2:29";
+      if (t >= 0.8 && t < 2.1) {
+        trickEl.textContent = "KICKFLIP!";
+        trickEl.style.opacity = "1";
+      } else if (t >= 2.2 && t < 3.8) {
+        trickEl.textContent = "+ GRIND RAIL";
+        trickEl.style.opacity = "1";
+      } else {
+        trickEl.style.opacity = "0";
+      }
+
+      const dp = ease(t, 4.2, 4.7);
+      dialogEl.style.transform = `translate(-50%, ${120 * (1 - dp)}px)`;
+
       renderer.render(scene, camera);
     },
     dispose() {
-      const usedMaterials = new Set();
-      scene.traverse(object => {
-        object.geometry?.dispose();
-        if (object.material) usedMaterials.add(object.material);
+      const used = new Set();
+      scene.traverse((o) => {
+        o.geometry?.dispose();
+        if (o.material) used.add(o.material);
       });
-      for (const material of usedMaterials) material.dispose();
+      for (const m of used) m.dispose();
+      tex.dispose();
       renderer.dispose();
     },
   };

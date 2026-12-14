@@ -1,32 +1,71 @@
-.comp-template-scene {
+.crayon-stage {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: block;
   overflow: hidden;
+  background: #fdf8ec;
 }
 
-.template-painted-layer,
-.template-shader-layer {
+.crayon-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.crayon-hud {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
   pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
-.template-caption {
+.countdown {
+  font-family: "Comic Sans MS", "Chalkboard SE", cursive, sans-serif;
+  font-weight: 900;
+  font-size: 76px;
+  color: #ef4444;
+  text-shadow: 3px 3px 0 #1e1b2e;
+}
+
+.cloud-board {
   position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
+  bottom: 34px;
+  padding: 16px 34px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 4px dashed #3b82f6;
+  text-align: center;
+  box-shadow: 0 6px 0 rgba(30, 27, 46, 0.18);
+  opacity: 0;
+}
+
+.offer-1 {
   margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
-  pointer-events: none;
+  color: #1e293b;
+  font-family: "Comic Sans MS", "Chalkboard SE", cursive, sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.offer-2 {
+  margin: 4px 0;
+  padding: 2px 10px;
+  background: #fde047;
+  color: #dc2626;
+  font-family: "Comic Sans MS", "Chalkboard SE", cursive, sans-serif;
+  font-weight: 900;
+  font-size: 26px;
+  border-radius: 6px;
+}
+
+.brand-p {
+  margin: 0;
+  color: #7c3aed;
+  font-family: "Comic Sans MS", "Chalkboard SE", cursive, sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.1em;
 }

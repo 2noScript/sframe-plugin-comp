@@ -1,134 +1,137 @@
 import * as THREE from "three";
 
-const clamp = (value) => THREE.MathUtils.clamp(value, 0, 1);
-const mix = THREE.MathUtils.lerp;
-const ease = (seconds, from, until) => {
-  const progress = clamp((seconds - from) / (until - from));
-  return progress * progress * (3 - 2 * progress);
-};
-const random = (index) => {
-  const value = Math.sin(index * 218.47 + 19.53) * 15731.743;
-  return value - Math.floor(value);
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const smoothstep = (a, b, x) => {
+  const t = clamp01((x - a) / (b - a));
+  return t * t * (3 - 2 * t);
 };
 
 export function mount(root, { ticksPerSecond }) {
   const canvas = root.querySelector("[data-stage]");
-  if (!canvas) throw new Error("Missing Three.js Comp canvas");
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: false, preserveDrawingBuffer: true });
+  const lockup = root.querySelector(".deco-lockup");
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: true,
+    preserveDrawingBuffer: true,
+  });
   renderer.setSize(canvas.width, canvas.height, false);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color("#3f2229");
-  const camera = new THREE.PerspectiveCamera(36, canvas.width / canvas.height, .05, 160);
-  const key = new THREE.DirectionalLight("#fff0dd", 2.55);
-  key.position.set(-5, 9, 6);
-  scene.add(key, new THREE.HemisphereLight("#eef2ff", "#6a546d", 1.45));
+  scene.background = new THREE.Color("#24070c");
+  scene.fog = new THREE.Fog("#24070c", 6, 20);
 
-  const materials = new Map();
-  const shaderMaterials = new Set();
-  function matte(color) {
-    if (!materials.has(color)) materials.set(color, new THREE.MeshLambertMaterial({ color }));
-    return materials.get(color);
-  }
-  function mesh(geometry, material, x = 0, y = 0, z = 0, parent = scene) {
-    const item = new THREE.Mesh(geometry, typeof material === "string" ? matte(material) : material);
-    item.position.set(x, y, z);
-    parent.add(item);
-    return item;
-  }
-  const box = (w, h, d, material, x, y, z, parent) => mesh(new THREE.BoxGeometry(w, h, d), material, x, y, z, parent);
-  const ball = (r, material, x, y, z, parent) => mesh(new THREE.SphereGeometry(r, 32, 18), material, x, y, z, parent);
-  const cylinder = (r1, r2, h, material, x, y, z, parent, segments = 32) => mesh(new THREE.CylinderGeometry(r1, r2, h, segments), material, x, y, z, parent);
-  const torus = (r, width, material, x, y, z, parent, arc = Math.PI * 2) => mesh(new THREE.TorusGeometry(r, width, 10, 48, arc), material, x, y, z, parent);
-  function group(x, y, z, parent = scene) {
-    const result = new THREE.Group();
-    result.position.set(x, y, z);
-    parent.add(result);
-    return result;
-  }
-  function view(x, y, z, targetX = 0, targetY = 0, targetZ = 0) {
-    camera.position.set(x, y, z);
-    camera.lookAt(targetX, targetY, targetZ);
-  }
-  function shader(fragment, color, accent, { transparent = false } = {}) {
-    const material = new THREE.ShaderMaterial({
-      uniforms: {
-        tint: { value: new THREE.Color(color) },
-        accent: { value: new THREE.Color(accent) },
-        seconds: { value: 0 },
-      },
-      vertexShader: `
-        varying vec2 vSurface;
-        varying vec3 vDirection;
-        void main() {
-          vSurface = uv;
-          vDirection = normalize(normalMatrix * normal);
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `,
-      fragmentShader: `
-        uniform vec3 tint;
-        uniform vec3 accent;
-        uniform float seconds;
-        varying vec2 vSurface;
-        varying vec3 vDirection;
-        ${fragment}
-      `,
-      transparent,
-      side: THREE.DoubleSide,
-      depthWrite: !transparent,
-    });
-    shaderMaterials.add(material);
-    return material;
-  }
+  const camera = new THREE.PerspectiveCamera(42, canvas.width / canvas.height, 0.1, 50);
 
-  const marble=shader(`void main(){
-    vec2 p=vSurface*vec2(18.,9.);
-    float veins=pow(.5+.5*sin(p.x+1.5*sin(p.y*3.)+2.8*sin(p.x*.35+p.y)),17.);
-    gl_FragColor=vec4(mix(tint,accent,veins*.76+.14*abs(vDirection.z)),1.);
-    #include <colorspace_fragment>
-  }`,"#681a27","#df8a63");
-  box(7.1,.16,29,marble,0,-.14,-8);
-  for(let i=0;i<10;i++){
-    const z=3.2-i*2.56;
-    for(const side of [-1,1]){
-      box(.46,3.4,.44,marble,side*2.92,1.49,z);
-      box(.09,3.34,.12,"#d7a15f",side*2.63,1.5,z+.15);
-      box(.60,.19,.58,"#94565a",side*2.92,.08,z);
-      ball(.158,new THREE.MeshBasicMaterial({color:"#ffe0a0"}),side*2.73,2.22,z+.06);
+  const portalLight = new THREE.PointLight("#ffd07a", 5, 18);
+  portalLight.position.set(0, 2.2, -10);
+  const frontLight = new THREE.PointLight("#ffe6b8", 3.5, 12);
+  frontLight.position.set(0, 2.6, 3.5);
+  scene.add(portalLight, frontLight, new THREE.HemisphereLight("#ffdfaa", "#2a080e", 0.95));
+
+  const marbleMat = new THREE.MeshStandardMaterial({ color: "#4a0e17", roughness: 0.22, metalness: 0.15 });
+  const copperMat = new THREE.MeshStandardMaterial({ color: "#d98a4e", roughness: 0.22, metalness: 0.85 });
+  const goldMat = new THREE.MeshStandardMaterial({
+    color: "#f4c87a",
+    emissive: "#a86b1a",
+    emissiveIntensity: 0.35,
+    roughness: 0.2,
+    metalness: 0.85,
+  });
+
+  // Marble floor
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(8, 28), marbleMat);
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.z = -4;
+  scene.add(floor);
+
+  // Repeating Art Deco copper arches & backlit bottle shelves
+  for (let i = 0; i < 6; i++) {
+    const z = 1.5 - i * 2.2;
+    for (const side of [-1, 1]) {
+      const col = new THREE.Mesh(new THREE.BoxGeometry(0.28, 3.6, 0.28), copperMat);
+      col.position.set(side * 2.35, 1.8, z);
+      scene.add(col);
+
+      // Backlit bottle shelf
+      const shelf = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.06, 1.5), goldMat);
+      shelf.position.set(side * 2.45, 1.35, z - 1.1);
+      scene.add(shelf);
     }
-    torus(2.89,.085,"#e0a861",0,3.13,z,scene,Math.PI);
-    torus(2.78,.043,"#9b6460",0,3.14,z+.13,scene,Math.PI);
+    const arch = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.12, 10, 32, Math.PI), copperMat);
+    arch.position.set(0, 2.4, z);
+    scene.add(arch);
   }
-  box(5.8,6.6,.14,"#7a3942",0,2.9,-21.0);
-  box(1.55,2.89,.13,new THREE.MeshBasicMaterial({color:"#ffc781"}),0,1.52,-20.86);
-  const pedestal=cylinder(.89,.99,.55,"#9a6855",0,.27,1.52);
-  const glass=group(0,.58,1.52);
-  cylinder(.31,.31,.050,"#d9a66d",0,.026,0,glass);
-  cylinder(.04,.042,.44,"#e7ad6f",0,.25,0,glass);
-  cylinder(.48,.15,.27,"#d4a66e",0,.55,0,glass);
-  torus(.47,.025,"#ffe2aa",0,.68,0,glass).rotation.x=Math.PI/2;
-  const stream=cylinder(.025,.028,1.25,"#efab63",0,1.77,1.52);
-  function pose(t){
-    const fly=ease(t,1.4,5.7);
-    view(0,mix(2.2,2.5,fly),mix(8.5,-6.4,fly),0,2.55,-22);
-    stream.scale.y=1-.88*ease(t,1.1,1.75);
-    pedestal.rotation.y=t*.07;
-  }
+
+  // Blazing golden arched doorway at end
+  const portal = new THREE.Mesh(
+    new THREE.CircleGeometry(1.8, 32),
+    new THREE.MeshBasicMaterial({ color: "#ffe5a3" })
+  );
+  portal.position.set(0, 1.9, -11.5);
+  scene.add(portal);
+
+  // Foreground coupe glass & copper shaker
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.9, 1.0), marbleMat);
+  bar.position.set(0, 0.45, 1.8);
+  scene.add(bar);
+
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.05, 0.42, 14), goldMat);
+  stem.position.set(0, 1.12, 1.8);
+  const bowl = new THREE.Mesh(
+    new THREE.ConeGeometry(0.32, 0.28, 24, 1, true),
+    new THREE.MeshStandardMaterial({ color: "#fff8ee", roughness: 0.08, transparent: true, opacity: 0.72, side: THREE.DoubleSide })
+  );
+  bowl.rotation.x = Math.PI;
+  bowl.position.set(0, 1.44, 1.8);
+  const liquid = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.24, 0.06, 0.16, 20),
+    new THREE.MeshStandardMaterial({ color: "#ffb833", emissive: "#c97410", emissiveIntensity: 0.45, roughness: 0.15 })
+  );
+  liquid.position.set(0, 1.38, 1.8);
+  const cherry = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 10), new THREE.MeshStandardMaterial({ color: "#d92638", roughness: 0.15 }));
+  cherry.position.set(0.04, 1.48, 1.8);
+  scene.add(stem, bowl, liquid, cherry);
+
+  // Copper shaker
+  const shaker = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.11, 0.55, 20), copperMat);
+  shaker.position.set(0.45, 1.92, 1.8);
+  scene.add(shaker);
+
+  // Golden pour stream
+  const stream = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.022, 0.015, 0.48, 10),
+    new THREE.MeshBasicMaterial({ color: "#ffd266" })
+  );
+  stream.position.set(0.14, 1.65, 1.8);
+  stream.rotation.z = 0.25;
+  scene.add(stream);
 
   return {
     renderFrame({ timeTicks }) {
-      const seconds = timeTicks / ticksPerSecond;
-      for (const material of shaderMaterials) material.uniforms.seconds.value = seconds;
-      pose(seconds);
+      const s = timeTicks / ticksPerSecond;
+
+      const pour = Math.sin(clamp01(s / 2.2) * Math.PI);
+      shaker.rotation.z = 0.25 + pour * 0.85;
+      stream.visible = s > 0.3 && s < 2.0;
+
+      const pullback = smoothstep(2.0, 5.0, s);
+      camera.position.set(0, 1.75 + pullback * 0.25, 3.6 + pullback * 2.4);
+      camera.lookAt(0, 1.55 + pullback * 0.25, -4);
+
+      const lockIn = smoothstep(4.0, 5.0, s);
+      lockup.style.opacity = String(lockIn);
+      lockup.style.transform = `translateY(${(1 - lockIn) * 14}px)`;
+
       renderer.render(scene, camera);
     },
     dispose() {
-      const usedMaterials = new Set();
-      scene.traverse(object => {
-        object.geometry?.dispose();
-        if (object.material) usedMaterials.add(object.material);
+      scene.traverse((obj) => {
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) obj.material.dispose();
       });
-      for (const material of usedMaterials) material.dispose();
       renderer.dispose();
     },
   };

@@ -110,12 +110,9 @@ Keep the kraft background, tape and shipping slip throughout. Each 6–8s scene 
 - Are there a barcode shipping slip and an oval stamp at the bottom?
 - Is the title a 2-line slab, line 2 red, with no overflow?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **108 · Bưu kiện đã mở** dài 6 giây. Tem có mép răng và khắc lam. Đường xé chạy giữa mặt tem rồi dấu đỏ đáp cạnh phiếu có mã vạch.
-
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
-
-### Lớp đồ họa của preview
-
-DOM hiển thị nhãn tên cảnh ở cạnh dưới.
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Kraft cardboard background (`#C79A62`) with horizontal paper fibers, top `"FRAGILE · CARE"` translucent packing tape (`#E3C48D`), left shipping slip (`#F3EAD6`) with barcode, centered serrated vintage stamp (`#F6EEDB`, teal `#1F5A66` engraved piggy bank & `"$35"`), red round postmark (`#C4271F`, `"UNBOXED BY MAIL / FINAL"`), right oval `"OPENED / FULL BOX"` stamp, and bottom-center title card.
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` binds `.stamp-left`, `.stamp-right`, `.red-postmark`, `.oval-stamp`, and `[data-title]`, returning `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, tears the stamp apart (`1.4–2.6s`), slams the red postmark (`3.1–3.5s`), stamps the oval mark (`4.1–4.5s`), and fades in the title card (`4.3–4.8s`).
+  - `dispose()` is a clean no-op. No `requestAnimationFrame` or unseeded randomness.

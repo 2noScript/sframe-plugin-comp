@@ -107,6 +107,10 @@ Each new scene state = one tile flip (2–3s apart). Keep the border, name carto
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **031 · Tường gạch đổi cảnh** dài 6 giây. Các viên gạch có hai mặt hoa văn lam lật theo cột. Canvas 2D tạo men vẽ tay, SVG đánh dấu thứ tự cột.
+Mẫu **031 · Tường gạch men lật** dài 6 giây (`960×540`, 16:9). Các viên gạch men lam-trắng lật từng cột từ trái sang phải để đổi cảnh cửa sổ vòm nhìn ra biển, kết hợp khung tiêu đề cartouche, băng định nghĩa gõ chữ và vệt sáng men lấp lánh cuối cảnh.
 
-[HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Canvas 2D vẽ texture hoặc lớp chuyển động theo thời gian nguồn. SVG cung cấp nét vẽ hoặc sơ đồ của cảnh. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
+
+- **Tỷ lệ 9:16 (1080×1920)**: Khung viền hoa văn dây leo chiếm 9% hai bên, cartouche ở 6–19% trên cùng, tranh cửa sổ vòm ở 20–78%, băng định nghĩa ở 80–90%.
+- **Tỷ lệ 16:9 (960×540)**: Lưới gạch 12×7 phủ toàn khung, viền ngoài đứng yên, 10×5 ô giữa lật theo sóng cột; cartouche neo mép trên và băng định nghĩa neo mép dưới không che nhân vật.
+- **Tính tất định (`timeTicks`)**: Toàn bộ góc lật `rotation.y`, chữ gõ dần, vệt sáng men và vị trí camera tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`; không dùng `requestAnimationFrame`, timer hay random không seed, và giải phóng tài nguyên trong `dispose()`.

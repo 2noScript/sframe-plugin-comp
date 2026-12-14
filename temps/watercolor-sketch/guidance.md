@@ -117,10 +117,10 @@ Keep the paper, ink lines and palette throughout. Each space (facade, living roo
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **046 · Màu loang trong vườn** dài 6 giây. Nét phác thân hiện trước. Mảng nước ngấm vào lá theo từng nhịp rồi giữ cùng chữ cuối.
+Mẫu **046 · Màu nước phác hoạ** dài 6 giây (`960×540`, 16:9). Trên giấy màu nước kem có vân hạt ép lạnh, nét bút mực nâu tự phác họa kiến trúc biệt thự mái vòm và hàng cây bách (0–1,6s), tiếp theo các mảng màu nước trong suốt (xanh trời, đất nung, ô liu, nắng chiều) loang dần vào với viền sắc tố đọng đặc trưng, cửa sổ sáng đèn vàng khi mặt trời lặn và thẻ thông tin viền đồng hiện lên êm ái.
 
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
 
-### Lớp đồ họa của preview
-
-Biên màu nước mềm, có quầng sắc tố đọng trên giấy quanh các mảng lá. DOM hiển thị nhãn tên cảnh ở cạnh dưới. [Mã lớp đồ họa](preview/graphics.js)
+- **Tỷ lệ 9:16 (1080×1920)**: Kiến trúc đặt ở 25–68% chiều cao trên nền giấy kem, thẻ viền đồng ở dải đáy 74–90% không che phần vòm chính.
+- **Tỷ lệ 16:9 (960×540)**: Bố cục biệt thự và hai hàng cây bách trải ngang cân đối trên canvas 960×540, thẻ thông tin neo góc dưới trái.
+- **Tính tất định (`timeTicks`)**: `stroke-dashoffset` nét mực, bán kính loang màu nước, vị trí mặt trời lặn và độ mờ thẻ kết tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.

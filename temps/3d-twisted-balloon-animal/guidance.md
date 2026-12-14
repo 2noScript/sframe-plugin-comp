@@ -117,6 +117,10 @@ Keep the pink room, the balloon character and the brand label. Each idea is a 3�
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **050 · Khủng long bóng bay** dài 6 giây. Các đoạn bóng phồng ghép thành T-rex. Thân nhún và tay ngắn với về phía cột bóng trên ghế.
+Mẫu **050 · Bóng bay xoắn 3D** dài 6 giây (`960×540`, 16:9). Trong phòng studio hồng pastel `#f9c5d5`, khủng long T-Rex bóng bay xanh lá bóng bẩy (thắt nơ đỏ, tay ngắn) nhún nhảy với tay về phía biểu đồ cột bóng bay trên ghế xanh ngọc; ngôi sao vàng bay xuống chạm cột thấp nhất bật con số vàng viền nâu, căn nhà bóng bay phồng lên giữa cơn mưa hạt màu cùng câu chơi chữ và nút CTA vàng.
 
-[HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
+
+- **Tỷ lệ 9:16 (1080×1920)**: Bóng thoại ở trên, khủng long và ghế biểu đồ đối diện nhau ở phần giữa, con số vàng nổi ở trên phải và câu chơi chữ + CTA ở đáy.
+- **Tỷ lệ 16:9 (960×540)**: Mở rộng sàn hồng pastel và bố trí khủng long bên trái, ghế biểu đồ bên phải, ngôi nhà bóng bay phồng ở tiền cảnh giữa.
+- **Tính tất định (`timeTicks`)**: Nhịp nhún khủng long, chuyển động vươn tay, quỹ đạo ngôi sao, độ phồng nhà bóng bay và hạt rơi tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.

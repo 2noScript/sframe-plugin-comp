@@ -113,6 +113,34 @@ Each quest is 1 scene of 6–8s with a different Dong Ho animal (pig, rooster, c
 - Does the dialogue box have a thick black outline, a solid offset shadow and a blue name tag?
 - Is every letter intact and clear of the picture frame's border?
 
+## 13. AI Reproduction Spec (Style, Palette, Layers, Timing, Slots)
+
+### Visual Style & Art Direction
+- **Aesthetic**: Traditional Vietnamese Đông Hồ woodblock print on *giấy điệp* (scallop-shell coated paper) fused with retro RPG UI bars and dialogue box.
+- **Line & Color Treatment**: Flat mineral pigments with zero gradients inside shapes; thick `6–8px` carved ink black (`#1D1712`) outlines with `5px` white carved belly/detail lines; mottled red woodblock seal (`-12°`) and diagonal mother-of-pearl sheen.
+- **Lighting & Mood**: Playful folk-arcade daylight; crisp hard-offset UI shadows (`6px 6px 0 #1D1712`), shimmering paper grains.
+
+### Color Palette
+| Role | Hex | Usage |
+|---|---|---|
+| Background / Diep Paper | `#EFE2C2`, `#F6ECD2` | Paper base, clouds, dialogue box, seal inner frame |
+| Ink Black | `#1D1712` | Woodblock outlines, pig body, UI borders & shadows |
+| Mineral Red | `#B8262A`, `#C8202A` | HP segments, yin-yang accent, QUEST COMPLETE seal |
+| Mineral Teal & Gold | `#2E5F63`, `#E3A51C` | Level box, grass, coins, snout, EXP bar |
+
+### Layer & Composition Rules
+- **Layer Stack**: (1) Diep paper canvas with horizontal fibers & nested black/red woodblock border, (2) Swirling clouds & falling square-holed coins, (3) Dong Ho folk animal on dirt path, (4) Floating `+EXP` & tilted red seal, (5) Mother-of-pearl sheen + DOM RPG HUD & dialogue box.
+- **9:16 Framing**: Nested frame `3.5–95%`, RPG HUD at `6–12%`, title at `16.5–27%`, character at `38–64%`, dialogue box at `70–83%`.
+- **16:9 Framing (960×540)**: RPG HUD at `top: 5.5%`, centered pig at `(480, 295)`, tilted seal at `(650, 238)`, dialogue box at `bottom: 5.5%`.
+
+### Motion & Timing Grammar
+- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Derive typewriter dialogue, coin drops, EXP fill, and sheen sweep deterministically from `t = timeTicks / ticksPerSecond`.
+- **Easing**: `easeOut` for EXP bar fill, `easeOutExpo` for the red seal stamp slam (`scale 1.45 → 1`), `Math.abs(Math.sin(t * 4.2))` for cheerful character bounce.
+
+### Customizable Slots & Invariants
+- **Replaceable Slots**: `nhan_vat`, `cap`, `nhom_nhiem_vu`, `tieu_de`, `phan_thuong_so`, `loi_thoai`, `vat_pham`, `cta`.
+- **Invariants**: Diep paper texture with nested black/red border, 5 flat mineral colors, RPG HP/EXP/dialogue HUD, red QUEST COMPLETE seal + mother-of-pearl sheen.
+
 ## Xem trước mẫu Comp 16:9
 
 Mẫu **127 · Lợn đất đón xu** dài 6 giây. Tranh lợn có vòng âm dương đón xu. Thanh điểm đầy rồi dấu đỏ đóng ở mép giấy.

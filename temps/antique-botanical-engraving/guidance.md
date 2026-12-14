@@ -124,10 +124,10 @@ Keep the page frame, header, aged paper and drifting petals throughout. Each ing
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **054 · Salvia in hortu** dài 6 giây. Phiến lá vẽ gân bằng nét mực, màu loang theo từng lá; tên Latin hiện ở chân bản in.
+Mẫu **054 · Tranh khắc thực vật cổ** dài 6 giây (`960×540`, 16:9). Trên giấy ngà ố `#f3ebd8` có khung viền đôi và con dấu tròn vàng, nét mực nâu khắc thân lá hoa cúc vạn thọ tự vẽ dần trước khi mảng màu nước lục-hổ phách trong suốt loang nhẹ phía dưới nét mực; tên Latin serif nghiêng hiện ở đáy trang cùng gợn sóng giọt tinh dầu, cánh hoa cam bay và nút rêu xanh.
 
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
 
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ sợi giấy và vân in. DOM hiển thị nhãn tên cảnh ở cạnh dưới. [Mã lớp đồ họa](preview/graphics.js)
+- **Tỷ lệ 9:16 (1080×1920)**: Khung viền đôi, tiêu đề Herbarium ở trên, cụm hoa khắc trung tâm, tên Latin nghiêng ở 68–76% và nút xanh rêu ở đáy.
+- **Tỷ lệ 16:9 (960×540)**: Mở rộng khung viền đôi 920×504 cân đối quanh cành hoa trung tâm, giữ tên Latin và thanh dịch vụ ở đáy khung.
+- **Tính tất định (`timeTicks`)**: `stroke-dashoffset` nét mực, bán kính loang màu nước, 4 vòng sóng đồng tâm, quỹ đạo cánh hoa bay và độ hiện tên Latin tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.

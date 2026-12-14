@@ -112,12 +112,9 @@ Keep the brush-edged paper frame, the Prussian blue scale and the light rays thr
 - Does the text appear from blurry to sharp?
 - Does the end frame have: an italic scientific name, a 2-line fact (line 2 italic), a channel-name pill?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **092 · Bản in xanh dưới mặt nước** dài 6 giây. Đàn cá voi hiện như rửa ảnh trên giấy xanh Phổ, giữ rõ vết quét mép và tia nước.
-
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
-
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ xơ răng và bột muối bản in. Ánh sáng phân lớp và hạt muối in hiện lên khi bản cyanotype được rửa. DOM hiển thị nhãn tên cảnh ở cạnh dưới. [Mã lớp đồ họa](preview/graphics.js)
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Cream watercolor paper (`#EEEAE0`) frames a shaggy brushed-edge Prussian-blue cyanotype (`x: 42..918`, `y: 24..516`) with photogram fern silhouettes on left/right edges, slanted god rays, a water-surface foam line at `y: 92`, 4 sleeping background whales + 1 hero whale centered at `x: 480`, and developing serif captions at bottom center.
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` initializes `.cyano-canvas` (Canvas2D `960x540`) and `.cyano-shader` (WebGL2 `960x540`), returning `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond` and deterministically evaluates god rays, surface waves, hero whale breach/tumble/dive (`1.0–4.4s`), rising air bubbles, WebGL chemical wash, and caption opacity (`3.4–5.4s`).
+  - `dispose()` releases offscreen canvas and WebGL buffers/programs. No `requestAnimationFrame` or unseeded randomness.

@@ -98,6 +98,34 @@ The rock wall is one long scrolling painting: more content = lengthening the wal
 - Don't cut scenes; every move is a camera glide along the wall.
 
 ## 12. Self-check
+- Run `sframe fingerprint preview` and `sframe validate-comp preview --json`.
+- Verify limestone pan, multi-leg running cave horse, negative handprints, flickering WebGL2 torchlight multiply mask, and italic narration are deterministic from `timeTicks`.
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: Atmospheric paleolithic cave art lit exclusively by a flickering handheld torch, creating an ancient "proto-cinema" illusion as overlapping ochre legs appear to gallop.
+- **Lighting & Texture**: Rough mottled limestone (`#9A8466`) with hairline cracks, red-ochre spray handprints, and a WebGL2 `mix-blend-mode: multiply` torch halo (`#F4DDA0` → `#C9A060` → `#0D0906`).
+- **Typography**: `Playfair Display` italic 400 in warm cream `#EEDFC0` for narration; wide-tracked (`0.3em`) uppercase channel header.
+
+### Color Palette
+- Limestone & shadow: `#9A8466` (lit stone), `#3A2C1E` (mid shadow), `#0D0906` (cave darkness)
+- Torch halo: `#F4DDA0` (core) → `#C9A060` (amber falloff)
+- Ochre pigments: `#A8321E` (red ochre horse), `#7A4A26` (bison), `#C8402A` (handprint spray), `#2B1D14` (charcoal outline)
+- Text: `#EEDFC0` / `#E8DCC4`
+
+### Layer & Composition Rules
+- **Background**: Canvas2D scrolling limestone wall (`1320×540` panned across `960×540` 16:9; `1080×1920` 9:16) with handprints, bison, and multi-legged horses.
+- **Midground**: WebGL2 flickering torchlight canvas (`mix-blend-mode: multiply`) casting a warm circular halo and deep peripheral darkness.
+- **Foreground**: Top-left `ANCIENT ECHO` channel mark and bottom italic serif narration.
+
+### Motion & Timing Grammar
+- **Wall pan (`0.2s → 5.8s`)**: Camera glides smoothly (`panX: 10 → 260`) past handprints, running horses, and bison.
+- **Fire-induced motion**: Overlapping leg sets cycle opacity out of phase (`sin(s * 5.5 + idx * 2.1)`) as torchlight flickers (`sin(s * 11)` + `cos(s * 19)`).
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `ten_kenh`, `hinh_tren_vach` cave motifs, and `cum_1..cau_chot` narration lines.
+- **Invariants**: Keep single-source flickering torchlight over dark limestone, ochre pigments soaked into stone, and multi-leg overlapping motion illusion.
 - Does the 0.0s frame have a burning torch, a halo and an animal painted on the wall?
 - Do the stone ridges have cast shadows that change as the torch moves?
 - Does the main horse have several faint overlapping sets of legs flickering?

@@ -1,32 +1,44 @@
-.comp-template-scene {
+.comp-scene {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: block;
   overflow: hidden;
+  background: #2f6f6a;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
 }
 
-.template-painted-layer,
-.template-shader-layer {
+.comp-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.comp-hud {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
   pointer-events: none;
 }
 
-.template-caption {
+.hero-title {
   position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
+  left: 50%;
+  top: 4%;
+  transform: translateX(-50%);
+  font-family: "Mali", "Be Vietnam Pro", system-ui, sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: #fbf3df;
   white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
-  pointer-events: none;
+}
+
+.hero-sub {
+  position: absolute;
+  left: 50%;
+  top: 10%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: #ffcf4a;
+  white-space: nowrap;
 }

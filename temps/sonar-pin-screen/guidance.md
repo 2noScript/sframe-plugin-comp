@@ -102,12 +102,9 @@ Keep the pinscreen, frame, sonar and HUD strip throughout; HUD points accumulate
 - Does the 6.9s frame have a giant raised-pin number at the center?
 - Does the bottom HUD strip show orange score and teal targets; is the title complete and not overflowing?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **115 · Dò tín hiệu dưới nước** dài 6 giây. Chùm quét xanh chạy trên các hàng ghim sáng. Đường cá dần nổi lên và hiện điểm ở mục tiêu.
-
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
-
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ điểm ghim bắt ánh chùm quét. Chùm sonar quay và làm nổi vùng điểm kim loại nằm đúng hướng quét. DOM đặt nhãn hoặc tiêu đề cùng tỷ lệ với cảnh. [Mã lớp đồ họa](preview/graphics.js)
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Silver-gray pinscreen grid (`#CFD4D8`, pin heads `#E3E7EA` / `#AEB5BA` with `#14191D` relief shadows) rendered on Canvas2D (`960x540`), overlaid by a WebGL2 rotating teal sonar sweep beam (`#0D7F78`) inside concentric sonar rings, 5 orange hit targets (`#FF6A1A`), raised-pin `"7"` relief (`3.8–4.7s`), top arcade HUD (`SCORE` / `TARGETS`), and bottom title pill (`"Your wallet has how many leaks?"`).
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` initializes `.pin-canvas` (Canvas2D `960x540`) and `.sonar-shader` (WebGL2 `960x540`), returning `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, rotates the sonar beam (`2.2 rad/s`), reveals orange targets sequentially, raises the `"7"` pin relief (`3.8–4.7s`), and updates HUD counters.
+  - `dispose()` frees WebGL buffer and program. No `requestAnimationFrame` or unseeded randomness.

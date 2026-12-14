@@ -1,59 +1,80 @@
-import { mountCanvas } from "./graphics.js";
+const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+const easeInOut = (t) => t * t * (3 - 2 * t);
 
-// The SVG owns the illustration, layers and timing. All values are source seconds.
-const motions = {
-  move: ([start, end, x, y, dx, dy], t, ease) =>
-    `translate(${x + dx * ease(start, end, t)} ${y + dy * ease(start, end, t)})`,
-  drop: ([start, end, x, y, dx, dy], t, ease) => {
-    const p = ease(start, end, t);
-    const bounce = Math.sin(Math.PI * p) * 12;
-    return `translate(${x + dx * p} ${y + dy * p - bounce})`;
-  },
-};
+export function mount(root, { ticksPerSecond }) {
+  const bgCanvas = root.querySelector("[data-bg]");
+  const bctx = bgCanvas?.getContext("2d");
+  const mainWin = root.querySelector("[data-win-main]");
+  const warnWin = root.querySelector("[data-win-warn]");
+  const endWin = root.querySelector("[data-win-end]");
+  const typedEl = root.querySelector("[data-typed]");
+  const fillEl = root.querySelector("[data-fill]");
+  const cursorEl = root.querySelector("[data-cursor]");
 
-function ease(start, end, seconds) {
-  const p = Math.max(0, Math.min(1, (seconds - start) / (end - start)));
-  return p * p * (3 - 2 * p);
-}
+  const msg = "Installing RETRO_PACK_98... 100% cozy!";
 
-function mountIllustration(root, { ticksPerSecond }) {
-  const layers = Array.from(root.querySelectorAll("[data-motion]"), (element) => {
-    const [kind, ...args] = element.getAttribute("data-motion").split(" ");
-    return { element, kind, args: args.map(Number) };
-  });
-  const reveals = Array.from(root.querySelectorAll("[data-reveal]"), (element) => {
-    const [start, end, width] = element.getAttribute("data-reveal").split(" ").map(Number);
-    return { element, start, end, width };
-  });
+  // Pre-draw dithered 90s sunset desktop wallpaper
+  if (bctx && bgCanvas) {
+    const g = bctx.createLinearGradient(0, 0, 0, 540);
+    g.addColorStop(0, "#3b2d5e");
+    g.addColorStop(0.55, "#c0566b");
+    g.addColorStop(1, "#f4a261");
+    bctx.fillStyle = g;
+    bctx.fillRect(0, 0, 960, 540);
+
+    // Ordered pixel dither grid
+    bctx.fillStyle = "rgba(255, 255, 255, 0.08)";
+    for (let y = 0; y < 540; y += 6) {
+      for (let x = (y % 12 === 0 ? 0 : 3); x < 960; x += 6) {
+        bctx.fillRect(x, y, 2, 2);
+      }
+    }
+  }
 
   return {
     renderFrame({ timeTicks }) {
-      const seconds = timeTicks / ticksPerSecond;
-      for (const { element, kind, args } of layers) {
-        if (kind === "fade") {
-          element.setAttribute("opacity", String(ease(args[0], args[1], seconds)));
-        } else {
-          element.setAttribute("transform", motions[kind](args, seconds, ease));
-        }
-      }
-      for (const { element, start, end, width } of reveals) {
-        element.setAttribute("width", String(width * ease(start, end, seconds)));
-      }
-    },
-  };
-}
+      const t = timeTicks / ticksPerSecond;
 
-export function mount(root, options) {
-  const illustration = mountIllustration(root, options);
-  const paint = mountCanvas(root.querySelector(".template-painted-layer"));
-  return {
-    renderFrame(frame) {
-      const seconds = frame.timeTicks / options.ticksPerSecond;
-      paint.render(seconds);
-      return illustration.renderFrame(frame);
+      // Typed text & progress bar (0 - 2.6s)
+      if (typedEl) {
+        const chars = Math.floor(clamp(t / 1.4) * msg.length);
+        typedEl.textContent = msg.slice(0, chars);
+      }
+      if (fillEl) {
+        fillEl.style.width = `${Math.round(clamp(t / 2.2) * 100)}%`;
+      }
+
+      // Warning popup appears at 2.2s, closes at 3.8s
+      if (warnWin) {
+        warnWin.style.opacity = t >= 2.2 && t < 3.8 ? "1" : "0";
+      }
+
+      // Main & warn windows close, end shop window opens at 3.8s
+      if (mainWin) mainWin.style.opacity = t < 3.8 ? "1" : "0";
+      if (endWin) endWin.style.opacity = t >= 3.8 ? "1" : "0";
+
+      // Pixel cursor moves purposefully across windows to CTA button
+      if (cursorEl) {
+        let cx = 80;
+        let cy = 65;
+        if (t < 2.2) {
+          const p = easeInOut(clamp(t / 2.0));
+          cx = 80 + p * 390;
+          cy = 65 + p * 210;
+        } else if (t < 3.8) {
+          const p = easeInOut(clamp((t - 2.2) / 1.0));
+          cx = 470 + p * 20;
+          cy = 275 + p * 55;
+        } else {
+          const p = easeInOut(clamp((t - 3.8) / 0.9));
+          cx = 490 - p * 30;
+          cy = 330 - p * 35;
+        }
+        cursorEl.style.transform = `translate(${cx.toFixed(0)}px, ${cy.toFixed(0)}px)`;
+      }
     },
     dispose() {
-      illustration.dispose?.();
+      if (bctx && bgCanvas) bctx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
     },
   };
 }

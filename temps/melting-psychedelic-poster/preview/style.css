@@ -1,38 +1,44 @@
-.comp-template-scene {
-  width: 100%;
-  height: 100%;
-  display: block;
+.psych-stage {
+  position: relative;
+  width: 960px;
+  height: 540px;
   overflow: hidden;
+  background: #3a1a6a;
 }
 
-.template-painted-layer,
-.template-shader-layer {
+.psych-shader,
+.psych-svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
-  pointer-events: none;
 }
 
-.template-caption {
+.psych-plate {
   position: absolute;
-  left: var(--caption-x);
-  top: var(--caption-y);
-  margin: 0;
-  color: var(--caption-color);
-  font-family: var(--caption-family);
-  font-size: var(--caption-size);
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(var(--caption-offset), -85%);
+  left: 50%;
+  bottom: 34px;
+  transform: translate(-50%, 140px);
+  padding: 10px 28px;
+  background: #3a1a6a;
+  border: 4px solid #e0208a;
+  outline: 3px solid #a8e83a;
+  box-shadow: 0 10px 24px rgba(18, 6, 36, 0.7);
+  text-align: center;
   pointer-events: none;
 }
 
-.template-caption-note {
-  padding: .25em .6em;
-  border-left: .18em solid #d3a381;
-  background: rgb(66 47 64 / 77%);
+.psych-name {
+  color: #f4e6c8;
+  font: 900 28px Impact, system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-shadow: 3px 3px 0 #e0208a;
+}
+
+.psych-sub {
+  margin-top: 2px;
+  color: #a8e83a;
+  font: 800 12px system-ui, sans-serif;
+  letter-spacing: 0.16em;
 }

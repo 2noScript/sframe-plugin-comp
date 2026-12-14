@@ -110,8 +110,9 @@ When the tablet runs out of room, it slides up and a new tablet drops in (like s
 - Is there a row of wedge marks at the top and bottom edges of the tablet?
 - Does the end frame have an engraved CTA and channel name, with text complete and not overflowing?
 
-## Xem trước mẫu Comp 16:9
-
-Mẫu **119 · Tin nhắn khắc trên đất sét** dài 6 giây. Bảng đất nung có gờ mép và bút sậy, mặt chữ khắc được Canvas cập nhật theo từng dòng.
-
-[HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Canvas 2D vẽ texture hoặc lớp chuyển động theo thời gian nguồn. Khung ảnh đại diện lấy tại 4,5 giây.
+## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+- **16:9 Framing (`960x540`)**: Three.js `PerspectiveCamera(36, 960/540)` frames an orange-red terracotta clay tablet with raised rim, reed stylus carving engraved chat bubbles & cuneiform wedge marks via Canvas2D texture updates, and a DOM title overlay.
+- **Module Contract**:
+  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`960x540`), clay tablet & stylus meshes, and Canvas2D bump/albedo texture, returning `{ renderFrame({ timeTicks }), dispose() }`.
+  - `renderFrame({ timeTicks })` derives `seconds = timeTicks / ticksPerSecond`, animates the stylus carving sequential message bubbles and `"Seen"` line, and updates camera angle deterministically.
+  - `dispose()` traverses the scene to dispose geometries, materials, textures, and renderer. No `requestAnimationFrame` or unseeded randomness.

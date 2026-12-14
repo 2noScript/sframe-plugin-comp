@@ -102,6 +102,34 @@ Keep the HUD, the CRT layer and the Top N title throughout. Each rank is a 6–1
 - Don't leave the score/coins stuck at 0 for the whole video.
 
 ## 12. Self-check
+- Run `sframe fingerprint preview` and `sframe validate-comp preview --json`.
+- Verify crisp `image-rendering: pixelated` buffer (`240×135`), coin/score counters, `?` block bonk, and `#7 ???` ranking pop are deterministic from `timeTicks`.
+
+## 13. AI Style & Reproduction Spec
+### Visual Style & Art Direction
+- **Aesthetic**: Authentic 8-bit retro console platformer inside a rounded CRT monitor frame with horizontal scanlines and phosphor edge vignette.
+- **Lighting & Texture**: Zero anti-aliasing (`image-rendering: pixelated` on a `240×135` low-res canvas); hard stepped sunset sky bands; `4px` CRT scanline overlay.
+- **Typography**: `VT323` / monospace pixel display with hard 2D offset shadows (`4px 4px 0 #E0345A`) and `tabular-nums` HUD counters.
+
+### Color Palette
+- Sunset sky & sun: `#7A3E8C` → `#A84476` → `#E04A5A` → `#F47A2B`, `#FFD23F` (striped sun)
+- Terrain & scenery: `#5B3A7E` (mountains), `#2E2448` (pines), `#5DBB3A` / `#2E7D32` (grass), `#7A4A2A` / `#4E2E1C` (earth), `#4FA8E0` (waterfall)
+- Hero & items: `#2EC4A6` (teal tunic/hood), `#FFC531` (coins & `?` block)
+- HUD & CRT: `#1E2440` (navy bar), `#FFE34D` (yellow title/score), `#E0345A` (red shadow), `#3FA9F5` (blue accent)
+
+### Layer & Composition Rules
+- **Background**: `240×135` Canvas2D pixel platformer scene (sky, striped sun, mountains, waterfall, platforms, coins, `?` block, running hero).
+- **Midground**: Top navy HUD bar (`RETRO TOP`, `×00`, `SCORE 00000`), chunky `TOP 7 / BEST GAMES` title, and `#7 ???` ranking card.
+- **Foreground**: Full-bleed CSS CRT scanline & vignette overlay + blinking `▶ PRESS START` button.
+
+### Motion & Timing Grammar
+- **Platformer loop**: Hero runs continuously across `x: 24 → 206`, jumping at `0.8s–2.2s` and `3.1s–4.1s` to collect 5 coins (`1.1s`..`3.9s`) and bonk the `?` block (`3.55s`).
+- **UI beats**: `#7 ???` ranking card pops (`3.65s → 4.05s`), `GAMES` alternates `#FFE34D`/`#3FA9F5` at `2Hz`, and `PRESS START` blinks at `2.5Hz`.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+
+### Customizable Slots & Invariants
+- **Replaceable**: `nhan_kenh`, `xu`/`diem` targets, `tieu_de_1`/`2`, `hang` (`#7 ???`), `cta`, and `canh_nen` biome.
+- **Invariants**: Keep true low-res `pixelated` rendering (no smooth blur), banded sunset palette, CRT bezel/scanlines, and hard-shadowed pixel typography.
 - Does the 0s frame already have the HUD, the pixel scene and the title letters falling?
 - Up close, can you clearly see square pixels and scanlines?
 - Does tieu_de_1 have the offset red shadow, and does word 2 of tieu_de_2 blink between colors?

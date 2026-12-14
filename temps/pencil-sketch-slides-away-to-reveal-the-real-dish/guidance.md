@@ -9,111 +9,44 @@ duration_s: 8
 narration: false
 ---
 
-[Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
+# 076 · Pencil Sketch Slides Away to Reveal the Real Dish
 
-## 1. One line
-A ramen shop ad in a "sketch → real" format: looking down from above, pencil strokes draw a bowl of noodles and the items on the table on a sheet of ruled paper, then the paper slides away to reveal that exact composition as the real dish on a wooden tabletop: the noodle bowl steaming, chopsticks lifting a strand of noodles, a 2-line serif closing line appearing word by word. A 2-label toggle (sketch / real) in the corner switches state at exactly the moment of the change. Viewers stop because of the pencil still drawing and the "turn real" move that matches every position.
+## 1. Visual Style & Art Direction
+- **Aesthetic**: Top-down "sketch-to-reality" culinary transformation — crisp graphite pencil strokes on cream ruled notebook paper aligned 1:1 over a rich, steaming ramen bowl on a warm wooden tabletop.
+- **Lighting & Mood**: Clean studio daylight on paper (`#FAF7EE`) giving way to warm, appetizing overhead restaurant lighting (`#FFE4B5`) with rising steam and glossy broth highlights.
+- **Typography**: Editorial serif (`Georgia`, `Times New Roman`, serif) in warm cream `#FFF8EC` for the closing line, paired with a crisp corner state pill (`SKETCH` → `REAL`).
 
-## 2. Fits which content
-- Restaurants, cafes, bakeries: dishes with a nice top-down composition (bowls, plates, trays).
-- Architecture, furniture, fashion, handmade products: "from drawing to real".
-- A message of "from idea to finished product", a heartfelt making process.
-- Not a fit: content with no concrete object to draw.
-- Not a fit: many dishes/many scenes with different compositions within 8 seconds.
-
-## 3. Content slots
-Examples only show the slot format; do not copy the examples into the video.
-
-| Slot | Required | Limit | Example (neutral) |
-|---|---|---|---|
-| ten_quan | yes | ≤ 14 chars, uppercase, round icon on the left | <SHOP NAME> |
-| nhan_trang_thai | yes | 2 labels ≤ 7 chars, uppercase | SKETCH / REAL |
-| mon_chinh | yes | 1 round dish seen from above, 4–6 recognizable components | ramen: rolled pork, 2 eggs, seaweed, pink fish cake, noodle strands |
-| vat_phu | yes | 3–4 objects around the dish | blue-striped cloth, chili sauce dish, teacup, porcelain spoon |
-| cau_chot_1 | yes | ≤ 18 chars, 1–2 words highlighted in orange-gold | From first sketch |
-| cau_chot_2 | yes | ≤ 18 chars, 1–2 words highlighted in orange-gold | to the first bite. |
-| hanh_dong_that | no | 1 movement on the real dish | chopsticks lifting a strand of noodles |
-
-## 4. Visual style
-- Paper: gray-beige `#E4DECC`, thin horizontal ruled lines `#CFC8B4` spaced ~10% of the height; fine paper grain; faint gray pencil smudges around the objects.
-- Pencil lines: graphite `#3A3836` (dark) and `#8A8680` (thin construction lines); construction lines (cross axes, rough circles) come first and the main lines go over them; shading with parallel hatching on the lower right of each object.
-- Wooden tabletop: horizontal brown planks `#9A6A3E` → `#7A5030`, dark plank gaps `#4A2E1A` spaced ~11% of the height, vertical wood grain along the planks.
-- The real dish (hand-drawn realistic style, not a photo): black bowl with a brown rim, orange-brown broth `#B8682A`, yellow noodle strands `#E8C070`, pink-brown rolled pork `#C07860` with a white swirl, eggs with orange yolks `#F09030`, black-green seaweed `#2A4A3A`, pink fish cake `#F08AB0`, scattered green scallions `#7AC04A`.
-- Props: white cloth with blue stripes `#3A5AA8`, red sauce dish `#C0201A`, green teacup `#B8C870`, white porcelain spoon with broth.
-- Steam: 3–4 faint white ribbons at alpha 0.3 curling upward.
-- Small green flecks (scallion bits) floating/scattered over the table.
-- The bottom of the frame darkens to deep brown `#2A1A10` (bottom 25%) to support the text.
-- Closing line: bold serif (`'Playfair Display'` 700), cream `#FBF1DE`, accent words orange-gold `#F2A93A`, soft drop shadow.
-- Shop label: a cream pill `#F6EEDC` with dark brown uppercase text letter-spaced 0.1em, with a round bowl icon. Toggle: a dark brown pill `#2A1E18` with 2 labels; the active label has a cream background and brown text.
-
-## 5. Layout
-| Zone (from top) | Span | Content |
+## 2. Color Palette
+| Role | Hex | Usage |
 |---|---|---|
-| 8–10% | labels | shop name on the left (5% margin), toggle on the right (5% margin) |
-| 10–25% | top right corner | cloth (x 52–88%) |
-| 27–33% | left corner | sauce dish at (18%, 30%) |
-| 33–60% | main dish | bowl centered at (50%, 47%), diameter ~46% of the width |
-| 63–73% | bottom | teacup on the left (18%, 68%), spoon on the right (85%, 67%) diagonal |
-| 76–88% | closing line | 2 centered lines, text ~4% tall |
-The positions of every object in the sketch scene and the real scene must coincide (± 2%).
+| Notebook Paper | `#FAF7EE` | Sliding sketch sheet |
+| Graphite Pencil | `#3B3B40` | Hand-drawn ramen & chopsticks lines |
+| Ruled Line | `#C4D4E6` | Horizontal notebook lines |
+| Wood Table | `#5E3820` | Real tabletop underneath |
+| Ceramic Bowl | `#1E242E` | Dark matte ramen bowl |
+| Ramen Broth | `#D98A2B` | Rich golden miso/tonkotsu broth |
+| Ajitama Egg | `#FFB833` | Jammy yolk centerpiece |
+| Scallion Green | `#4CA64C` | Fresh garnish accents |
 
-## 6. Timeline
-| Second | What happens | Motion |
-|---|---|---|
-| 0.0–0.5 | Ruled paper, pencil construction lines: cross axes, the bowl's circle, rough circles for the components | strokes draw themselves; hook = a stroke still running at frame 0 |
-| 0.5–1.0 | The bowl's rim darkens (2–3 passes), rough circles for the props appear | each pass draws in 300ms |
-| 1.0–1.5 | Inner details: the rolled pork swirl, zigzag noodle strands, seaweed; the props take shape | — |
-| 1.5–2.0 | Diagonal shading on the lower right of each object, curling steam lines, the cloth and spoon finished | shading sweeps in one direction |
-| 2.0–2.6 | The sheet of paper slides diagonally to the bottom right corner, revealing the wooden tabletop with the real dish in exactly the same positions; the toggle switches to label 2 | slide ease-in-out 500ms, the paper edge casts a drop shadow |
-| 2.6–3.5 | Chopsticks enter from the right, lift a strand of noodles; steam rises | chopsticks ease-out 400ms |
-| 3.5–4.0 | The chopsticks withdraw; the toggle fades away | fade 300ms |
-| 4.0–5.8 | The real dish steaming, scallion bits floating; the camera pushes in very gently | steam curls continuously |
-| 5.8–6.6 | The closing line appears word by word; the orange-gold word appears last in each line | each word blur→sharp 200ms |
-| 6.6–8.0 | End frame holds | steam, flecks drifting |
+## 3. Layer & Composition Rules
+- **Layer Stack (back to front)**:
+  1. **Real Wooden Tabletop & Steaming Ramen Bowl**: Centered overhead ramen bowl with broth, noodles, chashu pork, egg, scallions, and chopsticks lifting noodles.
+  2. **Sliding Ruled Sketch Paper**: Covers the full frame initially, displaying progressive graphite pencil strokes at the exact same coordinates.
+  3. **Corner State Toggle Pill**: Top-right pill switching from `SKETCH` to `REAL` at the exact reveal moment.
+  4. **DOM Word-by-Word Serif Closing Line**: Lower-third poetic line (`"From sketchbook dream to steaming bowl."`).
+- **Framing**:
+  - **9:16 (1080×1920)**: Centered ramen bowl at `48%` Y; toggle pill at top-right (`6%, 6%`); serif closing line at `80–90%` Y.
+  - **16:9 (960×540)**: Centered overhead ramen bowl (`x=50%, y=47%`) flanked by wooden chopsticks & ceramic spoon; ruled sketch sheet slides horizontally right (`x: 0 → +960px`); toggle pill at top-right (`5%, 6%`) and serif caption centered at `y=85%`.
 
-## 7. Motion rules
-- Sketch phase: there is always at least 1 stroke being drawn; the order is construction lines → main lines → details → shading.
-- The only transition is the sheet of paper sliding away (real physics, with an edge shadow), no dissolve.
-- Real phase: steam and flecks always move; the camera stays nearly still, looking straight down from above.
-- Text enters softly, no bounce.
+## 4. Motion & Timing Grammar
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. Progressive stroke length, paper slide offset, steam curl, and word reveals derive strictly from `seconds = timeTicks / ticksPerSecond`.
+- **Beat Pacing (6s Preview / 8s Full)**:
+  - `0.0–2.2s`: Graphite pencil strokes progressively draw the ramen bowl, egg, chashu, and chopsticks on ruled paper.
+  - `2.2–3.5s`: Ruled paper slides cleanly off to the right (`easeInOutCubic`), revealing the real steaming ramen bowl in exact alignment; corner pill flips `SKETCH` → `REAL`.
+  - `3.5–6.0s`: Steam curls upward from the broth and the 2-line serif closing caption reveals word-by-word.
 
-## 8. How to build in code
-- Sketch with SVG: each stroke is a `<path>` with `stroke-dasharray = length` and a `stroke-dashoffset` decreasing with progress (the self-drawing effect). Make strokes look like pencil: draw each line 2–3 times offset ±1px, opacity 0.5–0.8; roughen the stroke edges by adding static noise ±1px (fixed-seed rng) to the path point coordinates when building in setup, do not use `feTurbulence`/`feDisplacementMap` (slow, AUTHORING §10.8).
-- Hand-drawn circles: a round path whose radius wobbles r·(1 + 0.01·sin(5θ + seed)) and that does not close perfectly (overshoots by 10°).
-- Shading: a group of parallel 45° lines clipped by a crescent-shaped clipPath on the lower right of the object.
-- Paper: canvas 2D beige base + grain noise (alpha 0.05) + ruled lines; smudges = a gray radialGradient at alpha 0.08.
-- Wooden tabletop: canvas 2D, each plank in a slightly different color; grain = thin sin(y·k + noise(x)) curves at alpha 0.15; plank gaps are dark lines.
-- The real dish: drawn with canvas 2D/SVG using gradients + shadows (no photos): broth radialGradient, noodle strands = many stacked yellow curves, rolled pork = a white Archimedean spiral on a pink-brown disc, eggs = a white ellipse + a gradient yolk.
-- Sliding paper: an element containing the whole sketch layer, translated by the vector (60%, 60%) with a box-shadow at the edge.
-- Steam: 4 vertical paths curving along sin(y·k + t), soft edges via 3 stacked strokes of growing width and decreasing alpha (no `filter: blur` over t), total opacity ~0.3.
-
-## 9. Sound (suggested)
-Warm lo-fi hip hop music. Pencil scratching sounds 0–2s; a paper "swish" at 2.0s; slurping/sloshing broth sounds when the chopsticks lift (2.6–3.5s); a single soft bell note when the closing line appears. No voiceover.
-
-## 10. When content runs longer than 8 seconds
-Each dish is a pair of 4s scenes (2s sketch + 2s real) on the same paper/table frame. From a real dish to the next: a new sheet of paper slides in over the table (in the opposite direction), then sketches the new dish. Keep the shop label, and the toggle resets to label 1 each time. The closing line appears only at the end.
-
-## 11. Don't
-- Don't let the object positions in the real scene drift from the sketch: the match is the best part.
-- Don't show the whole sketch at once: the strokes must draw themselves.
-- Don't use perfectly even vector strokes with no wobble.
-- Don't change scenes with a fade or a straight cut.
-- Don't let the real dish sit still with no steam.
-
-## 12. Self-check
-- Does frame 0s have ruled paper and a pencil stroke being drawn?
-- At 1.8s, does the sketch have diagonal shading and steam lines?
-- At 2.3s, can you see the paper edge sliding and the wood revealed?
-- Does the toggle switch from label 1 to label 2 at the change?
-- Do the objects in the real scene sit exactly where the sketched objects were?
-- Does the cream serif closing line have 1–2 orange-gold words per line?
-
-## Xem trước mẫu Comp 16:9
-
-Mẫu **076 · Từ nét chì đến món ăn** dài 6 giây. Nét chì tự phác tô trên giấy kẻ. Tờ giấy trượt sang bên và để lộ tô màu đúng vị trí.
-
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
-
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ sợi của lớp giấy và dấu chì mờ. DOM hiển thị nhãn tên cảnh ở cạnh dưới. [Mã lớp đồ họa](preview/graphics.js)
+## 5. Customizable Slots & Invariants
+- **Slots**:
+  - `mon_an`: Overhead hero dish (ramen, pasta, bento, pastry).
+  - `cau_ket`: 2-line serif closing line (`<= 10` words).
+- **Invariants**: 1:1 coordinate registration between pencil sketch and real dish, clean horizontal paper-slide reveal, and corner `SKETCH / REAL` toggle.

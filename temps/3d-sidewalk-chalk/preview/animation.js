@@ -14,7 +14,7 @@ const random = (index) => {
 export function mount(root, { ticksPerSecond }) {
   const canvas = root.querySelector("[data-stage]");
   if (!canvas) throw new Error("Missing Three.js Comp canvas");
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: false, preserveDrawingBuffer: true });
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: true, preserveDrawingBuffer: true });
   renderer.setSize(canvas.width, canvas.height, false);
   const scene = new THREE.Scene();
   scene.background = new THREE.Color("#a39c9d");
@@ -95,9 +95,13 @@ export function mount(root, { ticksPerSecond }) {
   box(6.15,.11,4.24,"#737c8d",0,.015,-.47);
   box(5.88,.12,3.98,"#636b81",0,.043,-.47);
   const bars=[.75,1.18,1.73,2.46].map((height,i)=>{
-    const bar=box(.78,height,1.20,["#a3b7a0","#ddad8f","#b59db2","#debd86"][i],-1.70+i*1.15,.05,-.45);
+    const bar=box(.78,height,1.20,["#ff8fb1","#ffb36b","#7be0c3","#ffe66b"][i],-1.70+i*1.15,.05,-.45);
     return {bar,height};
   });
+  // Chalk sticks lying on concrete
+  cylinder(.09, .09, 1.1, "#ff8fb1", -3.4, .06, 2.2).rotation.set(0.1, 0.4, Math.PI / 2);
+  cylinder(.09, .09, 1.0, "#7cb7ff", 3.1, .06, 2.1).rotation.set(-0.1, -0.35, Math.PI / 2);
+  cylinder(.09, .09, 0.9, "#ffe66b", 2.4, .06, 2.6).rotation.set(0.05, 0.6, Math.PI / 2);
   function pose(t){
     const perspective=ease(t,.31,5.66);
     bars.forEach(({bar,height},index)=>{

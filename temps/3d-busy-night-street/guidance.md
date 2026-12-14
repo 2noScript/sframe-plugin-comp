@@ -106,6 +106,10 @@ Place it right after 035 as the "after" half. You can extend the wide part by fl
 
 ## Xem trước mẫu Comp 16:9
 
-Mẫu **036 · Hàng người cuối phố** dài 6 giây. Máy lùi rồi bay lên trên mái. Các nhân vật đứng nối nhau qua góc phố và mặt đường có lớp phản chiếu Canvas.
+Mẫu **036 · Phố đêm đông khách 3D** dài 6 giây (`960×540`, 16:9). Quán phở rực sáng biển neon và đèn lồng dây giữa phố đêm tạnh ráo, hàng 14 thực khách nối dài vòng góc phố, xe giao hàng phóng ngang với vệt đèn pha trước khi máy quay bay vút lên mái ngói nơi chú mèo cam ngồi dưới ánh đèn lồng.
 
-[HTML](preview/index.html) khai báo Three.js 0.185.0 từ CDN và phần tiêu đề. [CSS](preview/style.css) đặt chữ trong khung. [JavaScript](preview/animation.js) tạo hình khối, camera và tính toàn bộ tư thế từ tick. Canvas 2D vẽ texture hoặc lớp chuyển động theo thời gian nguồn. Khung ảnh đại diện lấy tại 4,5 giây.
+## Hợp đồng kỹ thuật & Tỷ lệ khung hình
+
+- **Tỷ lệ 9:16 (1080×1920)**: Khởi đầu ở quầy 0–1,5s, lùi rộng thấy hàng người vòng góc phố 1,5–4s, bay lên mái nhà cùng mèo và dây đèn lồng ở 4–6s.
+- **Tỷ lệ 16:9 (960×540)**: Mở rộng các khối nhà phố hai bên đường và hàng người xếp hàng theo góc chữ L để thấy trọn chiều sâu phố đêm.
+- **Tính tất định (`timeTicks`)**: Nhịp nhún hàng người, quỹ đạo xe giao hàng, dao động đèn lồng và đường bay camera 3 chặng tính hoàn toàn từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.

@@ -1,181 +1,261 @@
-import { mountCanvas, mountShader } from "./graphics.js";
+const W = 960;
+const H = 540;
 
-const ns = "http://www.w3.org/2000/svg";
-const clamp = (value) => Math.max(0, Math.min(1, value));
-const smooth = (value) => clamp(value) ** 2 * (3 - 2 * clamp(value));
-const mix = (a, b, amount) => a + (b - a) * amount;
-
-function svg(parent, tag, attributes) {
-  const node = parent.ownerDocument.createElementNS(ns, tag);
-  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, String(value));
-  parent.appendChild(node);
-  return node;
+function clamp01(v) {
+  return Math.max(0, Math.min(1, v));
 }
 
-function pose(element, x, y, angle = 0, scale = 1) {
-  element.setAttribute("transform", `translate(${x} ${y}) rotate(${angle}) scale(${scale})`);
+function smoothstep(a, b, x) {
+  const t = clamp01((x - a) / (b - a));
+  return t * t * (3 - 2 * t);
 }
 
-function opacity(element, value) {
-  element.setAttribute("opacity", String(clamp(value)));
+function easeOutCubic(t) {
+  const u = 1 - clamp01(t);
+  return 1 - u * u * u;
 }
 
-function noise(value) {
-  const hashed = Math.imul((value ^ 0x931762) >>> 0, 0x45d9f3b);
-  return ((hashed ^ (hashed >>> 17)) >>> 0) / 4294967296;
+function seeded(i) {
+  const s = Math.sin(i * 91.7 + 157.3) * 43758.5453;
+  return s - Math.floor(s);
 }
 
-const printFields = {
-  ribbon: { box: [12, 60, 948, 468], ink: "#2a7aa8", dot: 1.3, grid: 5.8, angle: 75, opacity: .58,
-    includes: (x, y) => Math.abs(y - (104 - 28 * Math.sin(x / 138))) < 21 || Math.abs(y - (428 - 25 * Math.sin(x / 138))) < 20 },
-  sun: { box: [481, 27, 917, 463], ink: "#f2e030", dot: 1.35, grid: 5, angle: 0, opacity: .63,
-    includes: (x, y) => Math.hypot(x - 699, y - 245) < 216 },
-  deck: { box: [424, 147, 829, 398], ink: "#f2ede0", dot: .94, grid: 5, angle: 0, opacity: .58 },
-  disc: { box: [-100, -100, 100, 100], ink: "#2a7aa8", dot: 1.3, grid: 5.8, angle: 75, opacity: 1,
-    includes: (x, y) => Math.hypot(x, y) < 99 },
-  speaker: { box: [-19, -19, 19, 19], ink: "#f2ede0", dot: .92, grid: 5, angle: 15, opacity: 1,
-    includes: (x, y) => Math.hypot(x, y) < 18 },
-  jacket: { box: [7, 4, 230, 219], ink: "#f2ede0", dot: .9, grid: 5, angle: 15, opacity: 1 },
-  stamp: { box: [0, 7, 263, 73], ink: "#f2ede0", dot: .88, grid: 5, angle: 0, opacity: 1 },
-  shop: { box: [6, 4, 176, 33], ink: "#f2ede0", dot: .92, grid: 5, angle: 75, opacity: .67,
-    includes: (x, y) => x >= 17 && x <= 164 || Math.hypot(x - 17, y - 18.5) < 15 || Math.hypot(x - 164, y - 18.5) < 15 },
-};
-
-function halftone(layer, field) {
-  const [left, top, right, bottom] = field.box;
-  const diagonal = Math.ceil(Math.hypot(right - left, bottom - top));
-  const centerX = (left + right) / 2;
-  const centerY = (top + bottom) / 2;
-  const angle = field.angle * Math.PI / 180;
-  const sin = Math.sin(angle);
-  const cos = Math.cos(angle);
-  let path = "";
-  for (let row = -diagonal / 2; row <= diagonal / 2; row += field.grid) {
-    for (let col = -diagonal / 2; col <= diagonal / 2; col += field.grid) {
-      const x = centerX + col * cos - row * sin;
-      const y = centerY + row * cos + col * sin;
-      if (x < left || x > right || y < top || y > bottom || (field.includes && !field.includes(x, y))) continue;
-      const r = field.dot * (.79 + noise(Math.round(x * 19 + y * 23)) * .29);
-      const size = r.toFixed(2);
-      path += `M${(x - r).toFixed(2)} ${y.toFixed(2)}a${size} ${size} 0 1 0 ${(2 * r).toFixed(2)} 0a${size} ${size} 0 1 0 ${(-2 * r).toFixed(2)} 0Z`;
+function drawHalftoneGrid(ctx, x, y, w, h, step, radius, angle, color, alpha) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x, y, w, h);
+  ctx.clip();
+  ctx.translate(x + w / 2, y + h / 2);
+  ctx.rotate(angle);
+  ctx.fillStyle = color;
+  ctx.globalAlpha = alpha;
+  const diag = Math.hypot(w, h) * 0.6;
+  for (let gx = -diag; gx <= diag; gx += step) {
+    for (let gy = -diag; gy <= diag; gy += step) {
+      ctx.beginPath();
+      ctx.arc(gx, gy, radius, 0, Math.PI * 2);
+      ctx.fill();
     }
   }
-  svg(layer, "path", { d: path, fill: field.ink, opacity: field.opacity });
+  ctx.restore();
 }
 
-function mountIllustration(root, { ticksPerSecond }) {
-  const find = (layer) => {
-    const element = root.querySelector(`[data-${layer}]`);
-    if (!element) throw new Error(`Risograph preview is missing the ${layer} element`);
-    return element;
-  };
-  for (const layer of root.querySelectorAll("[data-dots]")) {
-    halftone(layer, printFields[layer.getAttribute("data-dots")]);
-  }
-  const press = find("riso-press");
-  const inks = find("color-shift");
-  const disc = find("riso-disc");
-  const shine = find("riso-shine");
-  const grooves = find("riso-grooves");
-  const arm = find("riso-arm");
-  const jacket = find("riso-sleeve");
-  const hand = find("riso-hand");
-  const speakers = Array.from(root.querySelectorAll("[data-riso-speaker]"));
-  if (speakers.length !== 2) throw new Error("Risograph preview requires two speakers");
-  const notes = find("riso-notes");
-  const title = find("riso-title");
-  const titleShadow = find("title-shadow");
-  const titleCopy = find("title-copy");
-  const stamp = find("riso-stamp");
-  const shop = find("riso-shop");
-  const grain = find("riso-grain");
+function drawNote(ctx, x, y, scale, color, alpha) {
+  if (alpha <= 0.01) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.ellipse(-6, 8, 7, 5, -0.35, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillRect(-1, -14, 3, 22);
+  ctx.beginPath();
+  ctx.moveTo(2, -14);
+  ctx.quadraticCurveTo(13, -10, 10, -1);
+  ctx.quadraticCurveTo(8, -7, 2, -8);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
 
-  for (let radius = 42; radius < 98; radius += 2.05) {
-    svg(grooves, "circle", {
-      r: radius, fill: "none", stroke: radius % 3.1 < 1.8 ? "#e8603a" : "#f2ede0",
-      opacity: radius % 5.8 < 1.9 ? .48 : .19, "stroke-width": .64,
-    });
-  }
-  const notesMarks = Array.from({ length: 4 }, (_, index) => {
-    const group = svg(notes, "g", {});
-    svg(group, "path", {
-      d: index % 2 ? "M0 21c-8 2-11-5-3-9l5-1V-5l15-4V8l-2 3c-8 7-16-2-1-5V-5L4-2v20Z" : "M0 22c-8 3-12-5-4-9l5-1V-7q13-1 16 12q-7-8-12-6v20Z",
-      fill: "#f2e030", stroke: "#2a7aa8", "stroke-width": 2, "stroke-linejoin": "round",
-    });
-    return group;
-  });
-  for (let index = 0; index < 690; index += 1) {
-    const x = noise(index * 117 + 1) * 960;
-    const y = noise(index * 311 + 7) * 540;
-    svg(grain, "ellipse", {
-      cx: x, cy: y, rx: .25 + noise(index + 19) * 1.7, ry: .3 + noise(index + 93) * .8,
-      fill: index % 3 === 0 ? "#2a3a40" : "#f2ede0", opacity: .19 + noise(index + 73) * .3,
-    });
-  }
+export function mount(root, { ticksPerSecond }) {
+  const canvas = root.querySelector(".riso-canvas");
+  const ctx = canvas.getContext("2d");
+  const copy = root.querySelector(".riso-copy");
 
   return {
     renderFrame({ timeTicks }) {
-      const t = timeTicks / ticksPerSecond * (8 / 6);
-      const placed = smooth((t - .05) / 1.43);
-      const clear = smooth((t - 1.46) / .54);
-      const jacketExit = smooth((t - 2.02) / .46);
-      const zoom = smooth((t - 2.5) / .44) * (1 - smooth((t - 4.5) / .51));
-      const jitter = Math.floor(t * 8);
-      const misregX = (noise(jitter + 61) - .5) * 4.8;
-      const misregY = (noise(jitter + 83) - .5) * 4.8;
+      const s = timeTicks / ticksPerSecond;
 
-      pose(press, mix(0, -395, zoom), mix(0, -202, zoom), mix(-2, .5, zoom), mix(1, 1.67, zoom));
-      pose(inks, misregX, misregY);
-      pose(grain, Math.sin(jitter) * 2.2, Math.cos(jitter) * 1.17);
+      // 1. Cream paper base
+      ctx.fillStyle = "#f2ede0";
+      ctx.fillRect(0, 0, W, H);
 
-      const discX = mix(230, 594, placed);
-      const discY = mix(256, 267, placed) - Math.sin(placed * Math.PI) * 94;
-      pose(disc, discX, discY, mix(-15, 0, placed) + Math.max(0, t - 1.47) * 198, mix(.9, 1, placed));
-      opacity(shine, placed);
-      pose(jacket, 115 - jacketExit * 126, 139 + jacketExit * 550, -7 - jacketExit * 11);
-      pose(hand, discX - 134 - clear * 513, discY + 38 - clear * 37, mix(-22, 8, placed), .91);
-      opacity(hand, 1 - clear);
-
-      const needle = smooth((t - 2.53) / .41);
-      pose(arm, 769, 162, mix(-33, 12, needle));
-      const pulse = .018 + .026 * Math.max(0, Math.cos((t - 1.5) * Math.PI * 4)) * placed;
-      pose(speakers[0], 438, 106, -9, 1 + pulse);
-      pose(speakers[1], 831, 112, 9, 1 + pulse);
-      for (const [index, note] of notesMarks.entries()) {
-        const age = (t - 2.95 - index * .32 + 800) % 1.28;
-        opacity(note, needle * Math.sin(Math.PI * age / 1.28));
-        pose(note, 704 + age * 114, 255 - age * 114 - index * 8, age * 29 - 11, .77 + age * .31);
+      // Paper grain flecks
+      ctx.fillStyle = "#d9d0be";
+      for (let i = 0; i < 180; i++) {
+        const px = seeded(i * 3 + 1) * W;
+        const py = seeded(i * 3 + 2) * H;
+        ctx.fillRect(px, py, 2, 1.5);
       }
 
-      const letters = "QUAY LẠI";
-      const visible = Math.floor(clamp((t - 4.82) / .65) * letters.length);
-      titleShadow.textContent = letters.slice(0, visible);
-      titleCopy.textContent = titleShadow.textContent;
-      opacity(title, jacketExit);
-      const stampProgress = smooth((t - 5.55) / .28);
-      pose(stamp, 68, 177, -5 + (1 - stampProgress) * 4, .73 + .27 * stampProgress);
-      opacity(stamp, stampProgress);
-      const shopProgress = smooth((t - 6.06) / .3);
-      pose(shop, 83, 308 + (1 - shopProgress) * 14, 0, .87 + .13 * shopProgress);
-      opacity(shop, shopProgress);
-    },
-  };
-}
+      // 2. Halftone background bands (Yellow & Blue)
+      drawHalftoneGrid(ctx, 0, 0, W, 86, 12, 2.4, 0.28, "#f2e030", 0.55);
+      drawHalftoneGrid(ctx, 410, 410, 550, 130, 11, 2.5, -0.25, "#2a7aa8", 0.35);
 
-export function mount(root, options) {
-  const illustration = mountIllustration(root, options);
-  const paint = mountCanvas(root.querySelector(".template-painted-layer"));
-  const shader = mountShader(root.querySelector(".template-shader-layer"));
-  return {
-    renderFrame(frame) {
-      const seconds = frame.timeTicks / options.ticksPerSecond;
-      paint.render(seconds);
-      shader.render(seconds);
-      return illustration.renderFrame(frame);
+      // Registration crop marks
+      ctx.strokeStyle = "#163b54";
+      ctx.lineWidth = 1.5;
+      for (const [mx, my] of [
+        [24, 24],
+        [W - 24, 24],
+        [24, H - 24],
+        [W - 24, H - 24],
+      ]) {
+        ctx.beginPath();
+        ctx.moveTo(mx - 8, my);
+        ctx.lineTo(mx + 8, my);
+        ctx.moveTo(mx, my - 8);
+        ctx.lineTo(mx, my + 8);
+        ctx.stroke();
+      }
+
+      // Camera pull-back & right-shift choreography
+      const settle = smoothstep(3.8, 5.2, s);
+      const stageX = 480 + settle * 185;
+      const stageY = 278;
+      const stageScale = 1.08 - settle * 0.14;
+
+      ctx.save();
+      ctx.translate(stageX, stageY);
+      ctx.scale(stageScale, stageScale);
+
+      // 3. Record sleeve ("A") behind turntable on left
+      const sleeveSlide = easeOutCubic(clamp01(s / 1.1));
+      ctx.save();
+      ctx.translate(-220, -10);
+      // Misregistered blue layer
+      ctx.fillStyle = "#2a7aa8";
+      ctx.fillRect(-74, -84, 148, 168);
+      // Main orange sleeve
+      ctx.fillStyle = "#e8603a";
+      ctx.fillRect(-70, -80, 148, 168);
+      // Yellow stripe + bold "A"
+      ctx.fillStyle = "#f2e030";
+      ctx.fillRect(-70, 32, 148, 28);
+      ctx.fillStyle = "#f2ede0";
+      ctx.font = "900 92px Arial Black, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("A", 4, 18);
+      ctx.restore();
+
+      // 4. Twin Speakers pulsing to beat
+      const beat = s > 2.2 ? Math.sin(s * 14) * 0.045 : 0;
+      for (const [sx, sy] of [
+        [185, -96],
+        [185, 86],
+      ]) {
+        ctx.save();
+        ctx.translate(sx, sy);
+        ctx.scale(1 + beat, 1 + beat);
+        // Misregistered blue offset
+        ctx.fillStyle = "#2a7aa8";
+        ctx.fillRect(-52, -62, 108, 128);
+        // Main dark overprint cabinet
+        ctx.fillStyle = "#163b54";
+        ctx.fillRect(-56, -66, 108, 128);
+        // Cone
+        ctx.fillStyle = "#f2e030";
+        ctx.beginPath();
+        ctx.arc(-2, 4, 34, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#e8603a";
+        ctx.beginPath();
+        ctx.arc(-2, 4, 14, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 5. Turntable Plinth (misregistered blue outline + orange body)
+      ctx.fillStyle = "#2a7aa8";
+      ctx.beginPath();
+      ctx.roundRect(-142, -138, 284, 276, 14);
+      ctx.fill();
+
+      ctx.fillStyle = "#e8603a";
+      ctx.beginPath();
+      ctx.roundRect(-148, -144, 284, 276, 14);
+      ctx.fill();
+
+      // Halftone texture on plinth
+      drawHalftoneGrid(ctx, -140, -136, 268, 260, 14, 2.2, 0.5, "#163b54", 0.16);
+
+      // Platter rim
+      ctx.fillStyle = "#f2ede0";
+      ctx.beginPath();
+      ctx.arc(-14, -4, 114, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 6. Sliding & spinning Vinyl Record
+      const vinylIn = easeOutCubic(clamp01(s / 1.35));
+      const vx = -14 - (1 - vinylIn) * 195;
+      const vy = -4;
+      const spinAngle = s > 1.4 ? (s - 1.4) * 2.1 : 0;
+
+      ctx.save();
+      ctx.translate(vx, vy);
+      ctx.rotate(spinAngle);
+
+      // Overprint dark vinyl disc
+      ctx.fillStyle = "#163b54";
+      ctx.beginPath();
+      ctx.arc(0, 0, 106, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Concentric grooves
+      ctx.strokeStyle = "#2a7aa8";
+      ctx.lineWidth = 1.4;
+      for (const r of [88, 74, 60, 48]) {
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0.3, Math.PI * 1.4);
+        ctx.stroke();
+      }
+
+      // Yellow center label
+      ctx.fillStyle = "#f2e030";
+      ctx.beginPath();
+      ctx.arc(0, 0, 34, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#e8603a";
+      ctx.beginPath();
+      ctx.arc(0, 0, 14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#f2ede0";
+      ctx.beginPath();
+      ctx.arc(0, 0, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // 7. Tonearm swings onto groove (1.3s -> 2.1s)
+      const armDrop = smoothstep(1.3, 2.1, s);
+      ctx.save();
+      ctx.translate(98, -104);
+      ctx.rotate(0.18 + armDrop * 0.42);
+      ctx.fillStyle = "#f2ede0";
+      ctx.strokeStyle = "#163b54";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(0, 0, 16, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#163b54";
+      ctx.fillRect(-4, 12, 8, 126);
+      ctx.fillStyle = "#f2e030";
+      ctx.fillRect(-8, 130, 16, 20);
+      ctx.restore();
+
+      // 8. Floating music notes when playing
+      if (s > 2.0) {
+        for (let i = 0; i < 4; i++) {
+          const cycle = ((s - 2.0 + i * 0.65) % 2.4) / 2.4;
+          const nx = 18 + Math.sin(cycle * 6 + i) * 26;
+          const ny = 10 - cycle * 135;
+          const na = Math.sin(cycle * Math.PI);
+          const col = i % 2 === 0 ? "#f2e030" : "#e8603a";
+          drawNote(ctx, nx, ny, 0.9 + (i % 2) * 0.25, col, na);
+        }
+      }
+
+      ctx.restore();
+
+      // 9. DOM Poster Copy reveal on left (3.8s -> 5.0s)
+      const copyIn = smoothstep(3.8, 4.9, s);
+      copy.style.opacity = String(copyIn);
+      copy.style.transform = `translateY(${(1 - copyIn) * 16}px)`;
     },
-    dispose() {
-      illustration.dispose?.();
-      shader.dispose();
-    },
+    dispose() {},
   };
 }

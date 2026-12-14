@@ -9,117 +9,47 @@ duration_s: 8
 narration: false
 ---
 
-[Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
+# 065 · Stop-Motion Knitted Fabric
 
-## 1. One line
-An ad built like wool stop-motion: the whole frame is a knitted fabric with every V-shaped stitch clearly visible, green wool hills, a multicolor granny-square blanket at the bottom, fluffy wool clouds, a wool sheep walking across, a crocheted doily-style sun rising and unfolding its petals; ending on a fabric label with a 2-line slogan stitched out letter by letter by a crochet hook. Viewers stop because of the true-to-life, warm, handmade wool texture.
+## 1. Visual Style & Art Direction
+- **Aesthetic**: Tactile wool stop-motion diorama where every sky, hill, cloud, sun, and character is built from visible V-shaped knit stitches and crocheted lace.
+- **Lighting & Mood**: Warm studio tabletop lighting with soft cast shadows under felt/yarn cutouts and subtle 12fps stop-motion cadence (`Math.floor(seconds * 12) / 12`) for authentic handmade charm.
+- **Typography**: Embroidered/stitched serif or hand-crafted label typography (`Georgia`, `serif`) on a cream woven fabric tag (`#FAF4E6`) with dashed stitch border.
 
-## 2. Fits which content
-- Yarn shops, knit and crochet goods, craft classes, handmade items.
-- Brands that want a "handmade, slow, warm" feel: kids' items, blankets and pillows, winter coffee (guess).
-- A short 2-line rhythmic slogan.
-- Not a fit: tech, finance, number-heavy content.
-- Not a fit: fast pacing, constant cuts.
-
-## 3. Content slots
-Examples only show the slot format; do not copy the examples into the video.
-
-| Slot | Required | Limit | Example (neutral) |
-|---|---|---|---|
-| ten_tiem | yes | ≤ 14 chars, on a small fabric label | <shop name> |
-| nhan_vat | yes | 1 wool animal walking across | white wool sheep with a brown face and pink ears |
-| vat_moc | yes | 1 object that rises/unfolds in the sky | crocheted lace sun with 14 petals |
-| khau_hieu_1 | yes | ≤ 16 chars, ending with a period | Made by hand. |
-| khau_hieu_2 | yes | ≤ 16 chars, ending with a period | Loop by loop. |
-
-## 4. Visual style
-- Every surface is knitted wool: a stockinette stitch grid (rows of nested V shapes), each stitch ~1.6% of the frame tall, with dark shadows between stitches and loose fibers.
-- Sky: pale turquoise wool `#9CCFD6` (top) → cream white `#E8EEE8` near the hills; slightly blotchy color like hand-dyed wool, with faded streaks.
-- Hills: pastel green wool `#A8D898` light → `#7EBE7A` dark, 2–3 layers, the stitches running along the curves of the hills.
-- Blanket at the bottom (66–100%): a grid of granny squares ~10 squares across per row, each square concentric rings in 3–4 pastel colors (pink `#F2A8B8`, yellow `#F2D070`, turquoise `#8CD8D0`, purple `#B8A0E0`, orange `#F2B080`), a dark 4-point star mark at the center, cream seams between squares.
-- Clouds: clusters of round crochet loops in cream white `#F2EEE6`, raised, with fuzzy edges, casting a soft shadow onto the background.
-- Flowers: small 5-petal wool flowers in pink/yellow/purple scattered on the hills, with wool stems.
-- Sheep: the body is a cluster of curly white crochet loops, the face and legs dark brown wool `#5A4040`, pink ears, black bead eyes; raised, casting a shadow.
-- Sun: the center is a yellow `#F2D860` spiral crochet disc with a lace-hole edge; 14 petals shaped like crocheted leaf-seeds in yellow alternating with orange `#F0B040`, dark yellow edging, strand veins running lengthwise.
-- Lighting: soft from the upper left, every object attached to the background casts a short shadow like real objects photographed from above (flat-lay).
-- Shop-name label: a cream fabric patch with a pink border, deep plum-brown text in rounded sans (Nunito 800) like embroidery.
-- Slogan board: a cream knitted fabric patch `#EDE6DA` with a pink `#E8A0A8` wool border, drop shadow; the text is rough plum `#7A1E3A` wool yarn with strand highlights, in a slightly wobbly bold rounded face (`'Baloo 2'` 800).
-- Crochet hook: a pink `#F28AA0` stick with a hooked head, with red wool yarn trailing along.
-
-## 5. Layout
-| Zone (from top) | Span | Content |
+## 2. Color Palette
+| Role | Hex | Usage |
 |---|---|---|
-| 8–12% | shop-name label | at 5–35% horizontally |
-| 13–35% | clouds | 3–4 clusters, left and right |
-| 22–50% | sun | center ~50% horizontally, 40% vertically; diameter with petals ~60% of the width |
-| 48–66% | hills | rolling hills, flowers |
-| 55–70% | sheep | ~13% of the frame tall, walking left → right |
-| 66–100% | granny-square blanket | 5 rows of squares |
-| 74–90% (end) | slogan board | 8–92% horizontally, 2 lines of text |
-Left/right margin 6%.
+| Sky Yarn | `#73BAE6` | Knitted sky stitch backdrop |
+| Hill Moss | `#5BA646` | Rolling mid-hill knit rows |
+| Hill Pine | `#3E7D30` | Foreground grassy knit slope |
+| Crochet Sun | `#F4CC46` | Rising 14-petal doily sun |
+| Wool Cream | `#FBF6EC` | Fluffy yarn clouds, sheep fleece, fabric tag |
+| Sheep Cocoa | `#6B4429` | Sheep face, ears, legs |
+| Berry Accent | `#D94E4E` | Granny-square blanket & accent stitches |
+| Stitch Ink | `#2E2018` | Embroidered slogan & tag border |
 
-## 6. Timeline
-| Second | What happens | Motion |
-|---|---|---|
-| 0.0–0.5 | Hook: the full wool scene, the sun just peeking half a disc behind the hills, the sheep at the left edge | stop-motion 12 frames/s, clouds drift right |
-| 0.5–1.0 | The shop-name label pops into the top-left corner | pop over 2 frames |
-| 0.5–2.5 | The sheep steps to the right in bouncy steps; the sun gradually rises | sheep hops a step every 0.25s; sun rises ~10% of the frame |
-| 2.5–3.0 | The sun clears the hills, the crocheted disc grows | scale 0.8→1 |
-| 3.0–3.5 | The 14 leaf-seed petals pop out around the sun one after another in a ring | each petal ~25ms apart, pop with bounce |
-| 3.5–5.5 | Hold: the sun's petals tremble lightly; the sheep keeps walking up to 65% horizontally; clouds drift | stop-motion jitter 1–2px |
-| 5.5–6.0 | The empty fabric board slides up from below, covering the blanket; the pink crochet hook appears at the top right of the board | slide 0.3s |
-| 6.0–6.5 | The crochet hook "stitches" line 1 letter by letter, with wool yarn following the tip | text revealed left→right ~10 chars/s |
-| 6.5–7.0 | Line 2 finishes stitching; the hook withdraws | same as above |
-| 7.0–8.0 | End frame: the sheep stands on the right, head raised; clouds drift; everything jitters stop-motion style | hold |
+## 3. Layer & Composition Rules
+- **Layer Stack (back to front)**:
+  1. **Knitted Sky Grid**: Full-frame V-shaped yarn stitches (`#73BAE6` / `#88C8EE` highlights).
+  2. **Crochet Sun & Yarn Clouds**: 14-petal lace sun rising behind hills; multi-puff cream wool clouds.
+  3. **Knitted Rolling Hills**: 2 layered green knit slopes with visible stitch columns.
+  4. **Granny-Square Blanket**: Multicolor crocheted square border along the lower `16%` of frame.
+  5. **Trotting Wool Sheep**: Center-stage handmade sheep trotting left-to-right across the hill ridge.
+  6. **DOM Woven Fabric Label**: Stitched cream linen tag revealing brand & 2-line handcrafted slogan.
+- **Framing**:
+  - **9:16 (1080×1920)**: Sun rises at `28–42%` Y; sheep trots at `52–64%` Y; granny-square blanket at `76–92%` Y; woven label centered at `18–32%` Y.
+  - **16:9 (960×540)**: Wide knitted hills across full width; crochet sun rises on left-center (`x=28%`), sheep trots center-to-right (`x=25% → 72%`), woven label settles cleanly at top-right (`x=58–92%, y=12–34%`).
 
-## 7. Motion rules
-- Stop-motion: all motion steps at 12 frames/second (hold each image for 2 frames at 24fps), no smooth interpolation.
-- Handmade jitter: each object shifts randomly 1–2px and rotates ±0.5° on every stop-motion image, even when "standing still" — this never stops.
-- Static camera, looking straight down like a flat-lay shot. No cuts.
-- Objects appear by a pop over 2–3 frames (small → too big → right size), no fade.
-- Slow, warm pace: 1 new event about every 1s.
+## 4. Motion & Timing Grammar
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. Quantize `seconds` to `12fps` (`const q = Math.floor(s * 12) / 12`) for stop-motion charm while remaining 100% deterministic.
+- **Beat Pacing (6s Preview / 8s Full)**:
+  - `0.0–1.5s`: Crochet doily sun rises above the green knitted hill and unfolds its 14 petals (`scale 0.4 → 1.0`).
+  - `1.5–4.2s`: Wool sheep trots across the hill crest with gentle bobbing leg cycles (`sin(q * 10)`).
+  - `4.2–6.0s`: Cream woven fabric label slides down/fades in as the embroidered slogan stitches out character-by-character.
 
-## 8. How to build in code
-- The wool look is the main technique, made with a fragment shader (WebGL) or canvas pixels:
-  - The wool shader is computed only once for the background; if the machine is slow, render the wool background into a half-resolution texture (AUTHORING §10.7).
-  - Knit stitch grid: divide the UV into cells `cell = vec2(16, 10)` (stitch width × height). In each cell, draw 2 diagonal "leaves" forming a V: with `p` the coordinate inside the cell (−1..1), the left leaf is an ellipse rotated +35° centered (−0.35, 0), the right leaf rotated −35° centered (0.35, 0). Height = `1 − ellipseDist²`; no half-cell offset per row is needed (stockinette is straight in columns).
-  - Twisted strands: on each leaf add a diagonal stripe `sin((p.x+p.y)·30)·0.15` to the height.
-  - Normals from the height gradient → Lambert lighting from the upper left + AO where the height is low → this gives the shadows between stitches.
-  - Wool color = the region color (taken from a scene color map drawn on a low-resolution canvas) × (0.85 + 0.15·noise) for the blotchy dye; add fuzz with high-frequency noise at opacity 0.1.
-- Scene color map: draw the sky, hills and blanket onto a 2D canvas, and then the wool shader reads it as the color. Stitch direction follows the hills: rotate the local UV by the derivative of the hill curve (or keep it straight, which is still acceptable).
-- Granny squares: each square fills concentric rings by `max(|x|,|y|)` (square distance) split into 3–4 color bands, and the wool shader draws over it.
-- Raised objects (clouds, sheep, sun, flowers): separate canvas sprites: a cluster of crochet loops = many small ring shapes (a 2D `torus`: a hollow circle with a dark gradient at the center and edge), stacked; the shadow is a black copy blurred 6px offset 4px down-right — draw the sprite + shadow once in setup onto a buffer canvas, and each frame only `drawImage` (no blur per frame, AUTHORING §10.8).
-- Sun petals: a leaf-seed ellipse with V-shaped veins along the axis (using the same wool shader but with UV running along the petal).
-- Jitter: each sprite offset = `hash(id, floor(t·12))·2px`.
-- Stitched text: SVG text with a thick plum `stroke` + a diagonal stripe pattern (a static pattern, not rotating/moving with t) to fake twisted strands; revealed with a `clip-path` running left→right in 12fps steps; the crochet hook is an SVG placed at the revealed edge.
-
-## 9. Sound (suggested)
-Rustic acoustic music: strummed ukulele or guitar + glockenspiel, slow and warm. A faint sheep "baa" at 1.0s, a soft "pop" like a fabric snap button as each sun petal pops (3.0–3.5s), knitting needle clicks and wool yarn rustling as the letters are stitched 6.0–7.0s. No narration.
-
-## 10. When content runs longer than 8 seconds
-Keep the knitted background, the granny-square blanket, the shop-name label and the stop-motion rhythm. Each 3–4s scene swaps 1 wool object in the sky (sun → wool rain cloud → wool rainbow → moon) or a new animal walking across; you can pan sideways to reveal the next stretch of hills like unrolling a knitted piece. Transition with a knitted piece pulled across the frame. The stitched slogan board comes only at the end.
-
-## 11. Don't
-- Don't use flat color areas or smooth gradients anywhere; every surface must show wool stitches.
-- Don't move smoothly at 60fps; there must be stop-motion steps and jitter.
-- Don't use strongly saturated deep colors; keep the pastel of dyed wool.
-- Don't let text appear by fade; the text must be "stitched" out.
-- Don't add long shadows or harsh light.
-
-## 12. Self-check
-- Zooming in on any area of sky/hills, are shaded V-shaped knit stitches visible?
-- Does the blanket at the bottom have multicolor concentric granny squares?
-- Do the raised objects (clouds, sheep, sun) cast soft shadows like attached items?
-- Does the motion have 12-frames/s steps and a light tremble when standing still?
-- Does the sun rise and then pop its petals one at a time?
-- Does the end frame have a fabric board with a pink border and 2 lines of plum wool-yarn text that were stitched out?
-
-## Xem trước mẫu Comp 16:9
-
-Mẫu **065 · Chăn len ngày lạnh** dài 6 giây. Mũi len chữ V phủ khung, trái tim đính nổi hạ xuống và rung trên hai lớp đồi dệt.
-
-Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
-
-### Lớp đồ họa của preview
-
-Canvas 2D vẽ sợi len và chỉ thừa cuối mũi. Shader nổi sợi len theo các hàng chữ V và giữ bóng len dưới lớp vải. DOM đặt nhãn hoặc tiêu đề cùng tỷ lệ với cảnh. [Mã lớp đồ họa](preview/graphics.js)
+## 5. Customizable Slots & Invariants
+- **Slots**:
+  - `ten_tiem`: Shop/brand name (`<= 14` chars) on the woven label.
+  - `nhan_vat`: Wool animal or plush character walking across the hill.
+  - `khau_hieu`: 2-line handcrafted slogan stitched onto the fabric tag.
+- **Invariants**: Visible V-stitch knit texture across background/hills, 12fps stop-motion quantization, and warm handmade textile palette.
