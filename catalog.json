@@ -1729,6 +1729,18 @@
       "papercraft"
     ]
   },
+  "150": {
+    "name": "Vietnamese chibi village story",
+    "name_vi": "Truyện chibi làng quê Việt Nam",
+    "description": "Sân khấu diorama 3D có phối cảnh cùng nhân vật chibi cắt giấy viền kem trước chợ làng và bến sông; đối thoại nhanh, mưa đêm, đèn sáng và phụ đề Việt.",
+    "directory": "temps/vietnamese-chibi-village-story",
+    "category": "viet-nam",
+    "technique": [
+      "three",
+      "canvas2d",
+      "dom"
+    ]
+  },
   "253": {
     "name": "Watercolor Storybook Village",
     "name_vi": "Ngôi làng cổ tích màu nước",
