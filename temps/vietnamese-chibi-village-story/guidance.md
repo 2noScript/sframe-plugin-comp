@@ -58,6 +58,38 @@ MP4 chỉ ghi H.264/AAC và encoder `Lavf58.45.100`; nó không cho biết ứng
 
 Màu khởi đầu gợi ý: nền trời `#9ecff0`, nắng `#fff0bd`, cây `#8dc36b`, đất `#d9b181`, mái `#a94f34`, viền nhân vật `#fdf2df`, đêm `#0a153b`, nước đêm `#283f64`, đèn `#ffe4a6`. Đây là palette của mẫu, không phải mã màu bắt buộc cho mọi câu chuyện.
 
+### Từ điển biểu cảm Chibi (`makeChibiTexture`)
+
+Mỗi nhân vật phải có ít nhất bộ 8 biểu cảm rõ nét để đổi theo nhịp thoại và phản ứng (`quá Siêu` style), kết hợp lông mày, mắt, miệng, má hồng, giọt mồ hôi và icon cảm xúc bật ra quanh đầu:
+
+| Biểu cảm (`expr`) | Lông mày | Mắt | Miệng | Chi tiết & icon bật quanh đầu |
+| --- | --- | --- | --- | --- |
+| `happy` | Cong nhẹ hướng lên | Mắt cười hình vòng cung (`^ ^`) | Miệng chữ D mở cười tươi | Má hồng tròn, sao lấp lánh (`✦`) nhỏ hai bên |
+| `shock` | Nhướn cao dựng đứng | Tròng trắng mở to, đồng tử chấm nhỏ | Miệng chữ O rộng | Vạch tia giật mình + dấu `!?` đỏ/vàng bật góc trên |
+| `panic` | Xếch chéo lên giữa (chữ bát `八`) | Tròng trắng rung, mắt lệch nhẹ | Miệng lượn sóng hé to | Giọt mồ hôi lớn bên thái dương + 3 vạch stress |
+| `smug` | Một bên nhướn cao, một bên hạ | Mắt híp nửa mí nhìn xéo | Miệng nhếch cười lệch một bên | Ánh sáng lóe (`✦`) ở khóe mắt / kính |
+| `annoyed` | Nhíu chặt hình chữ V gắt | Mắt dẹt nửa mí hoặc nhắm chéo `> <` | Miệng bĩu ngang hoặc ngoác nhăn | Cụm vạch gân tức (`💢` / 4 nét góc) trên đầu |
+| `scheming` | Lông mày nhíu sát, xếch sâu | Mắt liếc sắc, con ngươi thu nhỏ | Miệng cười gian răng cưa/nhếch | Bóng râm nhẹ nửa trên trán + tia lóe nhỏ |
+| `blush` | Cong mềm xuôi xuống | Mắt long lanh có điểm sáng trắng | Miệng chữ w / mím ngại ngùng | Má hồng đậm có gạch chéo (`///`) + tim/sao nhỏ |
+| `speaking` | Nhướn lên hạ xuống theo nhịp nhấn âm tiết | Mắt mở tròn có điểm sáng, chớp nhẹ hoặc híp theo nhịp | Chu kỳ 4 dáng miệng (`closed` → `half-open` → `wide-open` → `cheeky grin`) ở nhịp 6–10 Hz | Đồng bộ tuyệt đối theo `timeTicks`, kèm nhún đầu nhẹ và độ trễ phản ứng 0,25–0,4 giây ở người nghe |
+
+- **Diễn xuất khuôn mặt khi nói (`speaking` lip-sync + brow/eye acting)**: Khi nhân vật đang thoại, không giữ nguyên một texture tĩnh; xoay vòng 4 trạng thái miệng (`closed`, `half-open`, `wide-open`, `cheeky grin`) theo nhịp âm tiết tất định `6–10 Hz` từ `timeTicks`, kết hợp nhướn lông mày, híp mắt/chớp mắt nhẹ và nhún thân/đầu theo câu. Nhân vật đang nghe phản ứng chậm hơn người nói khoảng `0,25–0,4` giây (`blush`, `shock`, `smug`, `annoyed`...).
+- **Diễn xuất tay chân (`pose` vocabulary)**: Vẽ tay, bàn tay và dáng chân trong cả 3 lớp (`rim`, `border`, `art`) để viền giấy kem `#fdf2df` ôm trọn cử chỉ. Các dáng chuẩn gồm: `idle` (thả lỏng), `point` (giơ tay chỉ/diễn giải khi nói), `handsUp` (giơ hai tay + co chân khi `shock`/`panic`), `hips` (chống nạnh khi `smug`/`annoyed`), `think` (đưa tay lên cằm khi `scheming`/`blush`), và `wave` (vẫy tay + đá chân vui khi `happy`/chào hỏi).
+
+- **Icon cảm xúc bật ra (`pop-out icons`)**: vẽ trực tiếp trên lớp sprite/card quanh đầu nhân vật ở đúng nhịp phản ứng (`!?`, giọt mồ hôi xanh nhạt, vạch stress/gân, sao lấp lánh `✦`), có viền kem `#fdf2df` hoặc viền nâu `#3b2a26` để tách khỏi nền 3D.
+
+### Ngữ pháp Camera 3D (`PerspectiveCamera`, phong cách `quá Siêu`)
+
+Toàn bộ chuyển động camera tính trực tiếp từ `timeTicks` (không cộng dồn trạng thái), kết hợp thay cỡ khung nhanh để tạo nhịp hài/kịch tính:
+
+| Góc máy | Thông số 3D gợi ý | Khi nào dùng |
+| --- | --- | --- |
+| Toàn cảnh góc cao (`high-angle wide`) | `y = 2.6–3.4`, `z = 4.8–5.8`, `lookAt` xuống trung tâm sân khấu | Mở cảnh, giới thiệu bối cảnh làng/chợ/sông và vị trí các nhân vật |
+| Nghiêng máy (`Dutch tilt`) | `camera.rotation.z` nghiêng `±4°` đến `±10°` (`±0.07–0.175 rad`) | Nhịp hài hước, đối đáp gắt, nghi ngờ hoặc cảnh bão/biến cố |
+| Đẩy cận mặt (`fast punch-in`) | Ease nhanh (0,2–0,35 giây) tới `z = 1.8–2.5`, `fov = 34–38`, `lookAt` ngang tầm mắt nhân vật | Câu đinh (punchline), biểu cảm `shock`, `smug`, `scheming`, `blush` |
+| Góc thấp phản ứng (`low-angle tilt`) | `y = 0.75–1.05`, `lookAt` ngước lên đầu nhân vật (`y = 1.25–1.45`) | Nhân vật ra oai (`smug`), hoảng hốt hoặc kêu gọi giữa đêm |
+| Rung nhẹ khi sốc (`shock micro-shake`) | Cộng nhiễu sin tần số cao biên độ nhỏ (`±0.025–0.045` theo `sin(s * 43)` / `cos(s * 57)`) | Khoảnh khắc giật mình, gió bão ập tới, mất đèn |
+
 ## Cấu trúc chuyển động
 
 | Nhịp | Hành động cần vẽ | Kiểm tra khi tua |

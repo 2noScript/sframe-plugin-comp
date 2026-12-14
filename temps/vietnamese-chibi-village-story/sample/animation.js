@@ -21,14 +21,111 @@ const SHOTS = [
 
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const easeInOut = (t) => t * t * (3 - 2 * t);
+const easeOutBack = (t) => {
+  const c1 = 1.70158;
+  const c3 = c1 + 1;
+  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+};
 const lerp = (a, b, t) => a + (b - a) * t;
 const hash = (v) => {
   const n = Math.sin(v * 127.1 + 74.7) * 43758.5453;
   return n - Math.floor(n);
 };
 
-function makeChibiTexture({ expr = "happy", hair = "boy", glasses = false, shirt = "#4b7f8c", headband = null }) {
-  const w = 512, h = 640;
+function drawPopIcon(ctx, icon) {
+  if (!icon) return;
+  ctx.save();
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+
+  if (icon === "!?") {
+    ctx.translate(136, -152);
+    ctx.rotate(0.14);
+    ctx.font = "900 64px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.lineWidth = 14;
+    ctx.strokeStyle = CREAM;
+    ctx.strokeText("!?", 0, 0);
+    ctx.lineWidth = 7;
+    ctx.strokeStyle = INK;
+    ctx.strokeText("!?", 0, 0);
+    ctx.fillStyle = "#e24d3b";
+    ctx.fillText("!?", 0, 0);
+  } else if (icon === "sweat") {
+    ctx.translate(128, -112);
+    ctx.beginPath();
+    ctx.moveTo(0, -24);
+    ctx.bezierCurveTo(18, -2, 20, 20, 0, 26);
+    ctx.bezierCurveTo(-20, 20, -18, -2, 0, -24);
+    ctx.closePath();
+    ctx.lineWidth = 11;
+    ctx.strokeStyle = CREAM;
+    ctx.stroke();
+    ctx.fillStyle = "#7cc7f7";
+    ctx.fill();
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.ellipse(-5, 4, 3.5, 7, -0.3, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (icon === "sparkle") {
+    for (const [sx, sy, sc] of [[132, -140, 1], [-134, -124, 0.72]]) {
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.scale(sc, sc);
+      ctx.beginPath();
+      for (let i = 0; i < 8; i += 1) {
+        const r = i % 2 === 0 ? 20 : 6;
+        const a = (i * Math.PI) / 4;
+        if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+        else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      }
+      ctx.closePath();
+      ctx.lineWidth = 9;
+      ctx.strokeStyle = CREAM;
+      ctx.stroke();
+      ctx.fillStyle = "#ffd95a";
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = INK;
+      ctx.stroke();
+      ctx.restore();
+    }
+  } else if (icon === "annoyed") {
+    ctx.translate(128, -148);
+    ctx.strokeStyle = CREAM;
+    ctx.lineWidth = 12;
+    for (const [s0, s1] of [[0.15, 0.45], [0.65, 0.95], [1.15, 1.45], [1.65, 1.95]]) {
+      ctx.beginPath();
+      ctx.arc(0, 0, 18, s0 * Math.PI, s1 * Math.PI);
+      ctx.stroke();
+    }
+    ctx.strokeStyle = "#d94338";
+    ctx.lineWidth = 5.5;
+    for (const [s0, s1] of [[0.15, 0.45], [0.65, 0.95], [1.15, 1.45], [1.65, 1.95]]) {
+      ctx.beginPath();
+      ctx.arc(0, 0, 18, s0 * Math.PI, s1 * Math.PI);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+function makeChibiTexture({
+  expr = "happy",
+  hair = "boy",
+  glasses = false,
+  shirt = "#4b7f8c",
+  headband = null,
+  mouthPhase = 0,
+  icon = null,
+  pose = "idle",
+}) {
+  const w = 512;
+  const h = 640;
   const c = document.createElement("canvas");
   c.width = w;
   c.height = h;
@@ -50,21 +147,86 @@ function makeChibiTexture({ expr = "happy", hair = "boy", glasses = false, shirt
       ctx.fill();
       ctx.stroke();
     } else {
-      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (fill) {
+        ctx.fillStyle = fill;
+        ctx.fill();
+      }
       ctx.strokeStyle = INK;
       ctx.lineWidth = lw;
       ctx.stroke();
     }
   };
 
+  const drawArm = (pass, pts) => {
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i += 1) {
+      ctx.lineTo(pts[i][0], pts[i][1]);
+    }
+    if (pass === "rim") {
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 54;
+      ctx.stroke();
+    } else if (pass === "border") {
+      ctx.strokeStyle = CREAM;
+      ctx.lineWidth = 44;
+      ctx.stroke();
+    } else {
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 30;
+      ctx.stroke();
+      ctx.strokeStyle = shirt;
+      ctx.lineWidth = 16;
+      ctx.stroke();
+    }
+    const tip = pts[pts.length - 1];
+    ctx.beginPath();
+    ctx.arc(tip[0], tip[1], 14, 0, Math.PI * 2);
+    strokeFill(pass, SKIN, 7);
+  };
+
   const draw = (pass) => {
     ctx.save();
     ctx.translate(w / 2, h * 0.56);
-    for (const dir of [-1, 1]) {
+
+    if (pose === "wave" || pose === "handsUp") {
       ctx.beginPath();
-      ctx.roundRect(dir * 34 - 16, 178, 32, 36, 12);
+      ctx.roundRect(-52, 178, 32, 36, 12);
       strokeFill(pass, "#473733", 7);
+      ctx.save();
+      ctx.translate(48, 174);
+      ctx.rotate(-0.42);
+      ctx.beginPath();
+      ctx.roundRect(-16, -12, 32, 36, 12);
+      strokeFill(pass, "#473733", 7);
+      ctx.restore();
+    } else {
+      for (const dir of [-1, 1]) {
+        ctx.beginPath();
+        ctx.roundRect(dir * 34 - 16, 178, 32, 36, 12);
+        strokeFill(pass, "#473733", 7);
+      }
     }
+
+    if (pose === "idle") {
+      drawArm(pass, [[-68, 74], [-84, 134]]);
+      drawArm(pass, [[68, 74], [84, 134]]);
+    } else if (pose === "point") {
+      drawArm(pass, [[-68, 74], [-82, 132]]);
+      drawArm(pass, [[68, 74], [134, 52]]);
+    } else if (pose === "handsUp") {
+      drawArm(pass, [[-68, 72], [-126, 6]]);
+      drawArm(pass, [[68, 72], [126, 6]]);
+    } else if (pose === "hips") {
+      drawArm(pass, [[-68, 74], [-108, 106], [-78, 134]]);
+      drawArm(pass, [[68, 74], [108, 106], [78, 134]]);
+    } else if (pose === "think") {
+      drawArm(pass, [[-68, 74], [-82, 132]]);
+    } else if (pose === "wave") {
+      drawArm(pass, [[-68, 74], [-84, 132]]);
+      drawArm(pass, [[68, 72], [128, 12]]);
+    }
+
     ctx.beginPath();
     ctx.moveTo(-64, 52);
     ctx.quadraticCurveTo(-84, 145, -88, 192);
@@ -123,53 +285,220 @@ function makeChibiTexture({ expr = "happy", hair = "boy", glasses = false, shirt
       ctx.arc(0, by, 5.5, 0, Math.PI * 2);
       ctx.fill();
     }
-    ctx.fillStyle = "rgba(228, 128, 132, 0.32)";
+
+    const blushAlpha = expr === "blush" ? 0.65 : 0.34;
+    ctx.fillStyle = `rgba(228, 112, 122, ${blushAlpha})`;
     ctx.beginPath();
-    ctx.ellipse(-68, -26, 18, 9, 0, 0, Math.PI * 2);
-    ctx.ellipse(68, -26, 18, 9, 0, 0, Math.PI * 2);
+    ctx.ellipse(-68, -24, expr === "blush" ? 22 : 18, expr === "blush" ? 12 : 9, 0, 0, Math.PI * 2);
+    ctx.ellipse(68, -24, expr === "blush" ? 22 : 18, expr === "blush" ? 12 : 9, 0, 0, Math.PI * 2);
     ctx.fill();
+    if (expr === "blush") {
+      ctx.strokeStyle = "#d95b6c";
+      ctx.lineWidth = 3.5;
+      for (const cx of [-68, 68]) {
+        for (const dx of [-8, 0, 8]) {
+          ctx.beginPath();
+          ctx.moveTo(cx + dx - 3, -18);
+          ctx.lineTo(cx + dx + 3, -30);
+          ctx.stroke();
+        }
+      }
+    }
 
     ctx.strokeStyle = INK;
     ctx.fillStyle = INK;
     ctx.lineWidth = 7;
+
     if (expr === "shock") {
       for (const dir of [-1, 1]) {
+        ctx.beginPath();
+        ctx.moveTo(dir * 22, -88);
+        ctx.quadraticCurveTo(dir * 44, -104, dir * 64, -84);
+        ctx.stroke();
         ctx.fillStyle = "#fff";
         ctx.beginPath();
-        ctx.arc(dir * 42, -52, 23, 0, Math.PI * 2);
+        ctx.arc(dir * 42, -50, 24, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = INK;
         ctx.beginPath();
-        ctx.arc(dir * 42, -52, 7, 0, Math.PI * 2);
+        ctx.arc(dir * 42, -50, 7, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.fillStyle = "#b84545";
       ctx.beginPath();
-      ctx.ellipse(0, 2, 16, 21, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 6, 17, 23, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    } else if (expr === "panic") {
+      for (const dir of [-1, 1]) {
+        ctx.beginPath();
+        ctx.moveTo(dir * 20, -78);
+        ctx.lineTo(dir * 62, -92);
+        ctx.stroke();
+        ctx.fillStyle = "#fff";
+        ctx.beginPath();
+        ctx.ellipse(dir * 42, -50, 21, 18, dir * 0.12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = INK;
+        ctx.beginPath();
+        ctx.arc(dir * 42 + dir * 4, -50, 6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = "#b84545";
+      ctx.beginPath();
+      ctx.moveTo(-22, 4);
+      ctx.quadraticCurveTo(-10, -10, 0, 4);
+      ctx.quadraticCurveTo(10, 18, 22, 4);
+      ctx.quadraticCurveTo(12, 24, 0, 18);
+      ctx.quadraticCurveTo(-12, 24, -22, 4);
+      ctx.closePath();
       ctx.fill();
       ctx.stroke();
     } else if (expr === "happy") {
       for (const dir of [-1, 1]) {
         ctx.beginPath();
-        ctx.arc(dir * 42, -46, 18, Math.PI * 1.15, Math.PI * 1.85);
+        ctx.moveTo(dir * 24, -76);
+        ctx.quadraticCurveTo(dir * 42, -88, dir * 60, -74);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(dir * 42, -44, 18, Math.PI * 1.15, Math.PI * 1.85);
         ctx.stroke();
       }
       ctx.fillStyle = "#944242";
       ctx.beginPath();
-      ctx.arc(0, -6, 20, 0, Math.PI);
+      ctx.arc(0, -4, 21, 0, Math.PI);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
-    } else {
+    } else if (expr === "smug") {
+      ctx.beginPath();
+      ctx.moveTo(-62, -86);
+      ctx.quadraticCurveTo(-42, -98, -22, -82);
+      ctx.moveTo(22, -74);
+      ctx.lineTo(62, -78);
+      ctx.stroke();
       for (const dir of [-1, 1]) {
+        ctx.fillStyle = "#fff";
         ctx.beginPath();
-        ctx.arc(dir * 42, -52, 10, 0, Math.PI * 2);
+        ctx.ellipse(dir * 42, -50, 17, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = INK;
+        ctx.beginPath();
+        ctx.arc(dir * 42 + 4, -50, 6, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.beginPath();
-      ctx.arc(0, -10, 17, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.moveTo(-18, 2);
+      ctx.quadraticCurveTo(4, 14, 24, -6);
       ctx.stroke();
+    } else if (expr === "annoyed") {
+      for (const dir of [-1, 1]) {
+        ctx.beginPath();
+        ctx.moveTo(dir * 18, -70);
+        ctx.lineTo(dir * 60, -86);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(dir * 26, -54);
+        ctx.lineTo(dir * 52, -46);
+        ctx.lineTo(dir * 26, -38);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.moveTo(-18, 6);
+      ctx.quadraticCurveTo(0, -8, 18, 6);
+      ctx.stroke();
+    } else if (expr === "scheming") {
+      for (const dir of [-1, 1]) {
+        ctx.beginPath();
+        ctx.moveTo(dir * 16, -70);
+        ctx.lineTo(dir * 62, -88);
+        ctx.stroke();
+        ctx.fillStyle = "#fff";
+        ctx.beginPath();
+        ctx.ellipse(dir * 42, -50, 18, 9, dir * -0.15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = INK;
+        ctx.beginPath();
+        ctx.arc(dir * 42 + 5, -50, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = "#fff";
+      ctx.beginPath();
+      ctx.moveTo(-22, -2);
+      ctx.quadraticCurveTo(0, 22, 22, -2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    } else if (expr === "blush") {
+      for (const dir of [-1, 1]) {
+        ctx.beginPath();
+        ctx.moveTo(dir * 24, -74);
+        ctx.quadraticCurveTo(dir * 44, -84, dir * 60, -68);
+        ctx.stroke();
+        ctx.fillStyle = INK;
+        ctx.beginPath();
+        ctx.arc(dir * 42, -48, 12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#fff";
+        ctx.beginPath();
+        ctx.arc(dir * 42 - 4, -52, 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.moveTo(-16, -2);
+      ctx.quadraticCurveTo(-8, 10, 0, 0);
+      ctx.quadraticCurveTo(8, 10, 16, -2);
+      ctx.stroke();
+    } else if (expr === "speaking") {
+      const browLift = mouthPhase === 2 ? -8 : mouthPhase === 1 ? -4 : 0;
+      for (const dir of [-1, 1]) {
+        ctx.beginPath();
+        ctx.moveTo(dir * 24, -74 + browLift);
+        ctx.quadraticCurveTo(dir * 42, -84 + browLift, dir * 60, -74 + browLift);
+        ctx.stroke();
+        if (mouthPhase === 2) {
+          ctx.beginPath();
+          ctx.arc(dir * 42, -46, 15, Math.PI * 1.15, Math.PI * 1.85);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = INK;
+          ctx.beginPath();
+          ctx.arc(dir * 42, -50, 10.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#fff";
+          ctx.beginPath();
+          ctx.arc(dir * 42 - 3, -53, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      if (mouthPhase === 0) {
+        ctx.beginPath();
+        ctx.moveTo(-14, 0);
+        ctx.quadraticCurveTo(0, 6, 14, 0);
+        ctx.stroke();
+      } else if (mouthPhase === 1) {
+        ctx.fillStyle = "#a84444";
+        ctx.beginPath();
+        ctx.ellipse(0, 2, 13, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      } else if (mouthPhase === 2) {
+        ctx.fillStyle = "#a84444";
+        ctx.beginPath();
+        ctx.arc(0, -4, 20, 0, Math.PI);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(-18, 0);
+        ctx.quadraticCurveTo(4, 15, 22, -4);
+        ctx.stroke();
+      }
     }
 
     if (glasses) {
@@ -177,13 +506,18 @@ function makeChibiTexture({ expr = "happy", hair = "boy", glasses = false, shirt
       ctx.lineWidth = 7;
       for (const dir of [-1, 1]) {
         ctx.beginPath();
-        ctx.arc(dir * 42, -52, 31, 0, Math.PI * 2);
+        ctx.arc(dir * 42, -50, 31, 0, Math.PI * 2);
         ctx.stroke();
       }
       ctx.beginPath();
-      ctx.moveTo(-11, -52);
-      ctx.lineTo(11, -52);
+      ctx.moveTo(-11, -50);
+      ctx.lineTo(11, -50);
       ctx.stroke();
+    }
+
+    drawPopIcon(ctx, icon);
+    if (pose === "think") {
+      drawArm(pass, [[68, 74], [104, 86], [42, 42]]);
     }
     ctx.restore();
   };
@@ -194,6 +528,35 @@ function makeChibiTexture({ expr = "happy", hair = "boy", glasses = false, shirt
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
+}
+
+function makeCharacterBank(opts) {
+  const speakPoses = ["idle", "point", "wave", "point"];
+  return {
+    happy: makeChibiTexture({ ...opts, expr: "happy", icon: "sparkle", pose: "wave" }),
+    shock: makeChibiTexture({ ...opts, expr: "shock", icon: "!?", pose: "handsUp" }),
+    panic: makeChibiTexture({ ...opts, expr: "panic", icon: "sweat", pose: "handsUp" }),
+    smug: makeChibiTexture({ ...opts, expr: "smug", icon: "sparkle", pose: "hips" }),
+    annoyed: makeChibiTexture({ ...opts, expr: "annoyed", icon: "annoyed", pose: "hips" }),
+    scheming: makeChibiTexture({ ...opts, expr: "scheming", pose: "think" }),
+    blush: makeChibiTexture({ ...opts, expr: "blush", pose: "think" }),
+    speaking: [0, 1, 2, 3].map((mouthPhase) =>
+      makeChibiTexture({ ...opts, expr: "speaking", mouthPhase, pose: speakPoses[mouthPhase] })
+    ),
+  };
+}
+
+function listBankTextures(bank) {
+  return [
+    bank.happy,
+    bank.shock,
+    bank.panic,
+    bank.smug,
+    bank.annoyed,
+    bank.scheming,
+    bank.blush,
+    ...bank.speaking,
+  ];
 }
 
 function makeWoodTexture(base = "#8c572e", seam = "#5c3416") {
@@ -240,11 +603,17 @@ export function mount(root, { ticksPerSecond }) {
   const paper = paperTextures(renderer, { color: "#f3e6cc", size: 128, seed: 150 });
   const groundTex = makeWoodTexture("#d9b181", "#b88a58");
   const floorTex = makeWoodTexture("#73411f", "#4d270e");
-  const anHappy = makeChibiTexture({ expr: "happy", hair: "boy", shirt: "#4d8294" });
-  const anShock = makeChibiTexture({ expr: "shock", hair: "boy", shirt: "#4d8294" });
-  const baSpeak = makeChibiTexture({ expr: "happy", hair: "bun", glasses: true, shirt: "#8d5b4c", headband: "#613d32" });
+  const anBank = makeCharacterBank({ hair: "boy", shirt: "#4d8294" });
+  const baBank = makeCharacterBank({ hair: "bun", glasses: true, shirt: "#8d5b4c", headband: "#613d32" });
 
-  const textures = [paper.map, paper.normalMap, groundTex, floorTex, anHappy, anShock, baSpeak];
+  const textures = [
+    paper.map,
+    paper.normalMap,
+    groundTex,
+    floorTex,
+    ...listBankTextures(anBank),
+    ...listBankTextures(baBank),
+  ];
   const geometries = [];
   const materials = [];
   const tGeo = (g) => { geometries.push(g); return g; };
@@ -287,10 +656,10 @@ export function mount(root, { ticksPerSecond }) {
     roof.position.set(sx, 1.55, sz);
     marketGroup.add(roof);
   }
-  const mAn = standee(anHappy);
+  const mAn = standee(anBank.happy);
   mAn.position.set(-0.65, 0.02, 0.15);
   marketGroup.add(mAn);
-  const mBa = standee(baSpeak);
+  const mBa = standee(baBank.speaking[0]);
   mBa.position.set(0.7, 0.02, -0.35);
   marketGroup.add(mBa);
 
@@ -307,7 +676,7 @@ export function mount(root, { ticksPerSecond }) {
   boatGroup.position.set(0, 0.12, -0.4);
   riverGroup.add(boatGroup);
   boatGroup.add(box(2.5, 0.34, 0.9, "#6b3e1f"));
-  const rAn = standee(anHappy);
+  const rAn = standee(anBank.happy);
   rAn.position.set(-0.35, 0.16, 0);
   boatGroup.add(rAn);
   const rLantern = box(0.3, 0.38, 0.3, "#ffe4a6");
@@ -337,7 +706,7 @@ export function mount(root, { ticksPerSecond }) {
   const hWall = new THREE.Mesh(tGeo(new THREE.PlaneGeometry(14, 6)), tMat(new THREE.MeshLambertMaterial({ color: "#d9c27a" })));
   hWall.position.set(0, 3, -4);
   houseGroup.add(hWall);
-  const hBa = standee(baSpeak, 1.25, 1.56);
+  const hBa = standee(baBank.speaking[0], 1.25, 1.56);
   hBa.position.set(0, 0.02, -0.5);
   houseGroup.add(hBa);
 
@@ -350,6 +719,8 @@ export function mount(root, { ticksPerSecond }) {
     dawn: "#787fba",
   };
 
+  const speakFrame = (s, hz = 8) => Math.floor(s * hz) % 4;
+
   return {
     renderFrame({ timeTicks }) {
       const s = timeTicks / ticksPerSecond;
@@ -357,6 +728,9 @@ export function mount(root, { ticksPerSecond }) {
       const shot = SHOTS[idx];
       const local = s - idx * SHOT_SECONDS;
       const subCut = local >= 3.0 ? 1 : 0;
+      const beatTime = local % 3.0;
+      const p = easeInOut(clamp01(beatTime / 3.0));
+      const punch = easeOutBack(clamp01(beatTime / 0.35));
 
       scene.background = new THREE.Color(SKY[shot.light]);
       const isDark = shot.light === "night" || shot.light === "storm";
@@ -367,28 +741,143 @@ export function mount(root, { ticksPerSecond }) {
       riverGroup.visible = shot.place === "river";
       houseGroup.visible = shot.place === "house";
 
-      const p = easeInOut(clamp01((local % 3.0) / 3.0));
       if (shot.place === "market") {
-        mAn.position.y = 0.02 + Math.abs(Math.sin(s * 5)) * 0.07;
-        mBa.position.y = 0.02 + Math.abs(Math.sin(s * 4.5 + 1)) * 0.06;
-        camera.position.set(subCut ? 0.35 : -0.3, lerp(2.2, 1.75, p), lerp(4.4, 3.3, p));
-        camera.lookAt(subCut ? 0.35 : -0.2, 1.05, -0.3);
+        mAn.position.y = 0.02 + Math.abs(Math.sin(s * 5.2)) * 0.07;
+        mBa.position.y = 0.02 + Math.abs(Math.sin(s * 6.0 + 1)) * 0.06;
+        mAn.rotation.z = Math.sin(s * 4.1) * 0.035;
+        mBa.rotation.z = Math.sin(s * 5.1 + 0.7) * 0.035;
+
+        if (idx === 0) {
+          if (!subCut) {
+            mAn.material.map = anBank.happy;
+            mBa.material.map = baBank.speaking[speakFrame(s, 7.5)];
+            camera.fov = lerp(45, 42, p);
+            camera.updateProjectionMatrix();
+            camera.position.set(lerp(-0.4, 0.05, p), lerp(2.85, 2.35, p), lerp(4.9, 4.1, p));
+            camera.lookAt(0, 1.0, -0.2);
+            camera.rotation.z += 0.07;
+          } else {
+            mBa.material.map = beatTime > 2.2 ? baBank.smug : baBank.speaking[speakFrame(s, 8.5)];
+            mAn.material.map = beatTime < 0.35 ? anBank.happy : beatTime < 1.5 ? anBank.blush : anBank.happy;
+            camera.fov = lerp(42, 36, punch);
+            camera.updateProjectionMatrix();
+            camera.position.set(lerp(0.05, 0.25, punch), lerp(2.1, 1.32, punch), lerp(4.0, 2.55, punch));
+            camera.lookAt(0.2, 1.08, -0.2);
+            camera.rotation.z += lerp(0.05, -0.11, punch);
+          }
+        } else if (idx === 1) {
+          if (!subCut) {
+            mAn.material.map = beatTime < 0.9 ? anBank.shock : anBank.speaking[speakFrame(s, 8.5)];
+            mBa.material.map = beatTime < 0.35 ? baBank.happy : baBank.annoyed;
+            camera.fov = lerp(44, 38, punch);
+            camera.updateProjectionMatrix();
+            camera.position.set(lerp(-0.2, -0.45, punch), lerp(2.0, 1.45, punch), lerp(4.2, 2.8, punch));
+            camera.lookAt(-0.4, 1.05, 0);
+            camera.rotation.z += 0.12;
+          } else {
+            mAn.material.map = beatTime > 2.1 ? anBank.smug : anBank.speaking[speakFrame(s, 8)];
+            mBa.material.map = baBank.annoyed;
+            camera.fov = 37;
+            camera.updateProjectionMatrix();
+            camera.position.set(-0.3, 0.92, lerp(2.9, 2.5, p));
+            camera.lookAt(-0.25, 1.25, 0);
+            camera.rotation.z += -0.09;
+          }
+        } else {
+          // idx === 9 finale
+          if (!subCut) {
+            mAn.material.map = anBank.happy;
+            mBa.material.map = baBank.speaking[speakFrame(s, 7.5)];
+            camera.fov = 44;
+            camera.updateProjectionMatrix();
+            camera.position.set(lerp(-0.35, 0.1, p), lerp(2.75, 2.15, p), lerp(4.8, 3.8, p));
+            camera.lookAt(0, 1.0, -0.2);
+            camera.rotation.z += 0.06;
+          } else {
+            mAn.material.map = anBank.happy;
+            mBa.material.map = baBank.happy;
+            camera.fov = lerp(44, 38, punch);
+            camera.updateProjectionMatrix();
+            camera.position.set(0, lerp(1.9, 1.4, punch), lerp(3.8, 2.75, punch));
+            camera.lookAt(0, 1.05, -0.1);
+            camera.rotation.z += 0.03 * Math.sin(s * 2);
+          }
+        }
       } else if (shot.place === "river") {
         waterMat.color.set(isDark ? "#283f64" : "#4b7f9e");
-        rAn.material.map = shot.light === "storm" ? anShock : anHappy;
-        boatGroup.rotation.z = Math.sin(s * 2.6) * 0.07;
+        boatGroup.rotation.z = Math.sin(s * 2.6) * 0.075;
         boatGroup.position.y = 0.12 + Math.sin(s * 3.2) * 0.05;
+        rAn.rotation.z = Math.sin(s * 5.0) * 0.03;
         for (const d of drops) {
           d.mesh.visible = shot.light === "storm";
           d.mesh.position.set(d.x, 4.5 - ((d.y0 + s * d.spd) % 5.0), d.z);
         }
-        camera.position.set(subCut ? -0.35 : 0.25, lerp(2.0, 1.6, p), lerp(4.3, 3.2, p));
-        camera.lookAt(0, 0.9, -0.4);
-        camera.rotation.z += shot.light === "storm" ? -0.045 : 0.02 * Math.sin(s);
+
+        if (shot.light === "storm") {
+          const shakeX = Math.sin(s * 47) * 0.032;
+          const shakeY = Math.cos(s * 59) * 0.026;
+          rAn.material.map = !subCut
+            ? (beatTime < 1.2 ? anBank.shock : anBank.panic)
+            : (beatTime < 1.0 ? anBank.panic : anBank.speaking[speakFrame(s, 9.5)]);
+          rAn.rotation.z = Math.sin(s * 18) * 0.04;
+          camera.fov = lerp(42, 35, punch);
+          camera.updateProjectionMatrix();
+          camera.position.set((subCut ? -0.22 : 0.18) + shakeX, lerp(1.8, 1.38, punch) + shakeY, lerp(3.9, 2.45, punch));
+          camera.lookAt(-0.28, 1.02, -0.4);
+          camera.rotation.z += subCut ? -0.16 : -0.14;
+        } else if (shot.light === "night") {
+          if (idx === 5) {
+            rAn.material.map = !subCut ? anBank.panic : (beatTime < 1.0 ? anBank.shock : anBank.happy);
+            camera.fov = subCut ? 35 : 43;
+            camera.updateProjectionMatrix();
+            camera.position.set(subCut ? -0.1 : 0.25, subCut ? 1.35 : 2.55, subCut ? 2.45 : lerp(4.6, 3.8, p));
+            camera.lookAt(subCut ? 0 : -0.1, 1.0, -0.4);
+            camera.rotation.z += subCut ? 0.08 : -0.09;
+          } else if (idx === 6) {
+            rAn.material.map = !subCut ? anBank.speaking[speakFrame(s, 9.5)] : (beatTime < 2.2 ? anBank.speaking[speakFrame(s, 9.5)] : anBank.panic);
+            camera.fov = subCut ? 34 : 38;
+            camera.updateProjectionMatrix();
+            camera.position.set(subCut ? -0.25 : 0.15, subCut ? 1.15 : 0.85, subCut ? 2.2 : 2.85);
+            camera.lookAt(-0.28, subCut ? 1.08 : 1.25, -0.4);
+            camera.rotation.z += subCut ? -0.11 : 0.13;
+          } else {
+            rAn.material.map = !subCut ? anBank.happy : (beatTime < 1.2 ? anBank.blush : anBank.happy);
+            camera.fov = subCut ? 36 : 42;
+            camera.updateProjectionMatrix();
+            camera.position.set(lerp(0.25, -0.15, p), subCut ? 1.35 : 2.1, subCut ? 2.55 : lerp(4.2, 3.4, p));
+            camera.lookAt(-0.1, 1.0, -0.4);
+            camera.rotation.z += subCut ? 0.10 : -0.07;
+          }
+        } else {
+          // sunset or dawn
+          rAn.material.map = !subCut
+            ? anBank.happy
+            : (shot.light === "sunset" ? anBank.scheming : (beatTime < 1.4 ? anBank.smug : anBank.happy));
+          camera.fov = subCut ? 36 : 43;
+          camera.updateProjectionMatrix();
+          camera.position.set(subCut ? -0.18 : 0.25, subCut ? 0.95 : lerp(2.6, 2.0, p), subCut ? 2.55 : lerp(4.6, 3.7, p));
+          camera.lookAt(-0.15, subCut ? 1.2 : 0.95, -0.4);
+          camera.rotation.z += subCut ? 0.08 : -0.07;
+        }
       } else {
-        hBa.position.y = 0.02 + Math.sin(s * 3) * 0.04;
-        camera.position.set(lerp(-0.2, 0.2, p), 1.75, lerp(3.4, 2.7, p));
-        camera.lookAt(0, 1.0, -0.5);
+        // house interior
+        hBa.position.y = 0.02 + Math.sin(s * 6.5) * 0.045;
+        hBa.rotation.z = Math.sin(s * 5.2) * 0.035;
+        if (!subCut) {
+          hBa.material.map = beatTime < 1.0 ? baBank.annoyed : baBank.speaking[speakFrame(s, 8)];
+          camera.fov = 40;
+          camera.updateProjectionMatrix();
+          camera.position.set(lerp(-0.25, 0.15, p), 1.75, lerp(3.4, 2.8, p));
+          camera.lookAt(0, 1.0, -0.5);
+          camera.rotation.z += 0.10;
+        } else {
+          hBa.material.map = beatTime < 0.9 ? baBank.panic : baBank.speaking[speakFrame(s, 9)];
+          camera.fov = lerp(40, 34, punch);
+          camera.updateProjectionMatrix();
+          camera.position.set(0.08, lerp(1.6, 0.95, punch), lerp(2.8, 2.25, punch));
+          camera.lookAt(0, 1.18, -0.5);
+          camera.rotation.z += -0.12;
+        }
       }
 
       renderer.render(scene, camera);
