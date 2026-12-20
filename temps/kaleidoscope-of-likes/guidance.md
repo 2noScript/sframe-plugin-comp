@@ -10,6 +10,8 @@ narration: false
 blurb: A like heart duplicates symmetrically in a purple-pink kaleidoscope, blooming into a pattern and a number.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 111 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -104,9 +106,9 @@ Keep the pink background, lens and pill throughout. Each 6–8s scene changes th
 - Does the white pill have a heart + the number counting to exactly the target, with thousands separators?
 - Do the text, pop and chip stay within the margins?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Powder-pink backdrop (`#FFE6EE`) with floating seeded hearts, centered `420px`-diameter kaleidoscope lens (`#FFC2D6` rim, WebGL2 12-segment radial shader `#FF5C93` → `#5A1A7A` → `#2A0B45` + `#FFD166`/`#7EE0FF`), Canvas2D 12-fold mirrored heart rings & center pulsing `#FF2E74` heart, top DOM title (`"365 days saving daily"`), and bottom-center white counter pill (`3,650,000`).
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` initializes `.kaleido-shader` (WebGL2 `960x540`) and `.kaleido-canvas` (Canvas2D `960x540`), returning `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, rotates the 12-fold mirror pattern, blooms the heart rings (`2.8–4.2s`), slides up `.kaleido-pill` (`3.4–4.0s`), and counts up `3,650,000` (`3.6–5.4s`).
-  - `dispose()` frees WebGL buffer/program and canvas state. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` initializes `.kaleido-shader` (WebGL2 `960x540`) and `.kaleido-canvas` (Canvas2D `960x540`), returning instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` derives `t = timeTicks / ticksPerSecond`, rotates the 12-fold mirror pattern, blooms the heart rings (`2.8–4.2s`), slides up `.kaleido-pill` (`3.4–4.0s`), and counts up `3,650,000` (`3.6–5.4s`).
+  - `dispose({ state })` frees WebGL buffer/program and canvas state. No `requestAnimationFrame` or unseeded randomness.

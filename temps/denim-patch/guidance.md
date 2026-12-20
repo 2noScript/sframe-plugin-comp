@@ -10,6 +10,8 @@ narration: false
 blurb: A denim surface with orange stitching; a needle sews a gold satin border around an embroidered patch, then the patch pops out to reveal the message.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 122 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -122,7 +124,7 @@ Each idea = a new patch at another spot on the garment (the camera slides along 
 - **16:9 Framing (960×540)**: Three.js `PerspectiveCamera(36, 16/9)` angled 3/4 above the denim pocket, DOM title top-left (`left: 7%; top: 9%`), patch centered in stage.
 
 ### Motion & Timing Grammar
-- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Derive `t = timeTicks / ticksPerSecond` deterministically and dispose all Three.js geometries, materials, and renderer in `dispose()`.
+- **Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Derive `t = timeTicks / ticksPerSecond` deterministically and dispose all Three.js geometries, materials, and renderer in `dispose({ state })`.
 - **Easing**: Smoothstep `p*p*(3-2*p)` for needle orbit (`0.35–4.15s`) and patch pop-up (`4.15–5.55s`), with `Math.abs(Math.sin(t * 8.8))` for the 8 Hz needle stitch bob.
 - **Oscillation**: After popping up, the patch gently tilts (`Math.sin(t * 2.2) * 0.06`) to catch specular highlights across the satin border.
 

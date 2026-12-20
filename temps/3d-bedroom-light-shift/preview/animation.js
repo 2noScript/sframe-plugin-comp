@@ -3,7 +3,7 @@ import * as THREE from "three";
 const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
 const easeInOut = (t) => t * t * (3 - 2 * t);
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector("[data-stage]");
   const captionEl = root.querySelector("[data-caption]");
   if (!canvas) throw new Error("Missing Three.js Comp canvas");
@@ -196,3 +196,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

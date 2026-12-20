@@ -10,6 +10,8 @@ narration: false
 blurb: A stock-exchange LED board scrolls a poem; the text stops exactly on the rhyme, the rhyme cell glows green, the price board flips green and red.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 128 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -136,7 +138,7 @@ Each rhyming pair of lines is a 6–8s "session": the 2 bands scroll and then st
 - **16:9 Framing (960×540)**: Top bar at `4%`, two scrolling verse bands (`y: 74, 146`), Rhyme Lock column at `x: 562`, price board at `top: 292px`, bottom ticker at `y: 444`.
 
 ### Motion & Timing Grammar
-- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Scroll offsets, clock digits, and lock highlights derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Scroll offsets, clock digits, and lock highlights derive deterministically from `t = timeTicks / ticksPerSecond`.
 - **Easing**: `easeOut` (`1 - (1 - t)^3`) bringing both verse lines into exact rhyme alignment at `lockT = 2.85s`, snapping the `RHYME LOCK` badge and purple ceiling border into active state.
 
 ### Customizable Slots & Invariants

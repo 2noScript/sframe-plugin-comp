@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 046 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -123,4 +125,4 @@ Mẫu **046 · Màu nước phác hoạ** dài 6 giây (`960×540`, 16:9). Trên
 
 - **Tỷ lệ 9:16 (1080×1920)**: Kiến trúc đặt ở 25–68% chiều cao trên nền giấy kem, thẻ viền đồng ở dải đáy 74–90% không che phần vòm chính.
 - **Tỷ lệ 16:9 (960×540)**: Bố cục biệt thự và hai hàng cây bách trải ngang cân đối trên canvas 960×540, thẻ thông tin neo góc dưới trái.
-- **Tính tất định (`timeTicks`)**: `stroke-dashoffset` nét mực, bán kính loang màu nước, vị trí mặt trời lặn và độ mờ thẻ kết tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.
+- **Tính tất định (`timeTicks`)**: `stroke-dashoffset` nét mực, bán kính loang màu nước, vị trí mặt trời lặn và độ mờ thẻ kết tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose({ state })`.

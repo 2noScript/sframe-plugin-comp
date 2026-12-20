@@ -10,6 +10,8 @@ narration: false
 blurb: A bamboo stick spins, a ribbon of colored dough rolls and shapes itself into a glossy toy-like 3D to he animal, sprinkled with glitter.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 134 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -128,7 +130,7 @@ Each step is a different to he figurine on a new stick (the old stick slides out
 - **16:9 Framing (960×540)**: Three.js `PerspectiveCamera(36, 16/9)` at `(3.51, 3.32, 9.67)` framing the spinning figurine on its bamboo stick, DOM title top-left.
 
 ### Motion & Timing Grammar
-- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Figurine scale-in, continuous Y-rotation (`0.24 + t * 0.45`), staggered tail-fin fanning, and glitter confetti fall derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Figurine scale-in, continuous Y-rotation (`0.24 + t * 0.45`), staggered tail-fin fanning, and glitter confetti fall derive deterministically from `t = timeTicks / ticksPerSecond`.
 - **Easing**: Smoothstep `p*p*(3-2*p)` for figurine assembly (`0.38–4.73s`) and staggered fin fanning (`1.4 + i * 0.30s`).
 
 ### Customizable Slots & Invariants

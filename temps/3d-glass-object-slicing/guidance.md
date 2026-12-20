@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 058 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -115,4 +117,4 @@ Mẫu **058 · Cắt vật thể thủy tinh 3D** dài 6 giây (`960×540`, 16:9
 
 - **Tỷ lệ 9:16 (1080×1920)**: Nhãn kênh tối ở góc trên trái, quả cam thủy tinh và dao cắt ở giữa khung, chú thích 3 từ xếp dọc ở góc dưới trái.
 - **Tỷ lệ 16:9 (960×540)**: Mở rộng mặt bàn gỗ và quầng caustics sang hai bên; giữ nhãn kênh trên trái và chú thích 3 dòng dưới trái không che lát cam.
-- **Tính tất định (`timeTicks`)**: Vị trí dao cắt, góc nghiêng nửa quả cam tách ra, gợn sóng caustics shader `uTime` và camera đẩy nhẹ tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.
+- **Tính tất định (`timeTicks`)**: Vị trí dao cắt, góc nghiêng nửa quả cam tách ra, gợn sóng caustics shader `uTime` và camera đẩy nhẹ tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose({ state })`.

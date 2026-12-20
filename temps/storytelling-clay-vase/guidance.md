@@ -9,6 +9,8 @@ duration_s: 8
 narration: true
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 023 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -137,7 +139,7 @@ Mẫu **023 · Chim qua bình gốm** dài 6 giây. Bình amphora có độ dày
 ### Motion & Timing Grammar
 - **Vase rotation & frieze**: Amphora rotates smoothly around Y-axis while Canvas2D redraws animated figures (flying, falling, feathers) onto the texture per `timeTicks`.
 - **No scene cuts**: Single continuous museum-spotlight shot.
-- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`.
 
 ### Customizable Slots & Invariants
 - **Replaceable**: `ten_truyen`, `nhan_hien_vat`, animated myth figures on the frieze, and narration lines.

@@ -6,7 +6,7 @@ const smooth = (a, b, t) => {
   return p * p * (3 - 2 * p);
 };
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const screen = mountCanvas(root.querySelector(".screentone-canvas"));
   const candles = [1, 2, 3, 4, 5, 6].map((n) => root.querySelector(`.c-${n}`));
   const rocket = root.querySelector(".green-rocket");
@@ -46,3 +46,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

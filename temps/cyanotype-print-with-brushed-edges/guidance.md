@@ -9,6 +9,8 @@ duration_s: 8
 narration: true
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 092 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -112,9 +114,9 @@ Keep the brush-edged paper frame, the Prussian blue scale and the light rays thr
 - Does the text appear from blurry to sharp?
 - Does the end frame have: an italic scientific name, a 2-line fact (line 2 italic), a channel-name pill?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Cream watercolor paper (`#EEEAE0`) frames a shaggy brushed-edge Prussian-blue cyanotype (`x: 42..918`, `y: 24..516`) with photogram fern silhouettes on left/right edges, slanted god rays, a water-surface foam line at `y: 92`, 4 sleeping background whales + 1 hero whale centered at `x: 480`, and developing serif captions at bottom center.
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` initializes `.cyano-canvas` (Canvas2D `960x540`) and `.cyano-shader` (WebGL2 `960x540`), returning `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond` and deterministically evaluates god rays, surface waves, hero whale breach/tumble/dive (`1.0–4.4s`), rising air bubbles, WebGL chemical wash, and caption opacity (`3.4–5.4s`).
-  - `dispose()` releases offscreen canvas and WebGL buffers/programs. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` initializes `.cyano-canvas` (Canvas2D `960x540`) and `.cyano-shader` (WebGL2 `960x540`), returning instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` derives `t = timeTicks / ticksPerSecond` and deterministically evaluates god rays, surface waves, hero whale breach/tumble/dive (`1.0–4.4s`), rising air bubbles, WebGL chemical wash, and caption opacity (`3.4–5.4s`).
+  - `dispose({ state })` releases offscreen canvas and WebGL buffers/programs. No `requestAnimationFrame` or unseeded randomness.

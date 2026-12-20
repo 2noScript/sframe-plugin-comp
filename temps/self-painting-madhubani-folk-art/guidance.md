@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 082 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 # 082 · Self-Painting Madhubani Folk Art
 
 ## 1. Visual Style & Art Direction
@@ -39,7 +41,7 @@ narration: false
   - **16:9 (960×540)**: Full widescreen Mithila tapestry; Tree of Life centered (`x=50%, y=44%`), peacocks at `x=24%, 76%`, ceremonial elephant walking in on lower-right (`x=68%`), signboard centered at bottom (`y=83%`).
 
 ## 4. Motion & Timing Grammar
-- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. Progressive border draw, motif reveal, peacock fan-out, and elephant walk derive strictly from `seconds = timeTicks / ticksPerSecond`.
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Progressive border draw, motif reveal, peacock fan-out, and elephant walk derive strictly from `seconds = timeTicks / ticksPerSecond`.
 - **Beat Pacing (6s Preview / 8s Full)**:
   - `0.0–1.2s`: Outer cobalt-and-marigold geometric border paints around the cream paper.
   - `1.2–2.6s`: Radiant sun and symmetrical Tree of Life double-outline and fill in.

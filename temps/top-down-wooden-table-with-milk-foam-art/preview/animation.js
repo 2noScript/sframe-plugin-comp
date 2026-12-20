@@ -237,7 +237,7 @@ function mountIllustration(root, { ticksPerSecond }) {
   };
 }
 
-export function mount(root, options) {
+function createScene(root, options) {
   const illustration = mountIllustration(root, options);
   const paint = mountCanvas(root.querySelector(".template-painted-layer"));
   return {
@@ -251,3 +251,10 @@ export function mount(root, options) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

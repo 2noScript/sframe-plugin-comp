@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 093 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -106,9 +108,9 @@ Keep the wooden table, the green baseplate, the bokeh and the stop-motion feel t
 - At 4.0s, is there orange flame spitting under the engines, and the firelight printed on the baseplate?
 - Does the end frame have the red brick-shaped sign with 4 studs on top, a white name, a yellow–white sub line?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Three.js `PerspectiveCamera(36, 960/540)` frames the studded green baseplate (`#2EA82E`) on the wooden table (`#9A5A2A`), the upright black stud board (`#1A1A1A`) behind right, colorful background bokeh spheres, the assembling ABS robot (`#D0201C`, `#1E5AC8`, `#F2B81C`, `#F2F0EA`), and the red 4-stud brick sign sliding up bottom-center.
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`960x540`, `PCFSoftShadowMap`), scene lights, ABS `MeshPhysicalMaterial` bricks, and returns `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` quantizes brick assembly to `12fps` (`Math.floor(12 * t) / 12`), smoothly dollies the camera, snaps board studs (`2.2–3.5s`), ignites rocket flames + hover (`3.8–6.0s`), and slides up `.brick-sign` (`4.5–5.05s`).
-  - `dispose()` traverses the scene to dispose geometries, materials, and renderer. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`960x540`, `PCFSoftShadowMap`), scene lights, ABS `MeshPhysicalMaterial` bricks, and returns instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` quantizes brick assembly to `12fps` (`Math.floor(12 * t) / 12`), smoothly dollies the camera, snaps board studs (`2.2–3.5s`), ignites rocket flames + hover (`3.8–6.0s`), and slides up `.brick-sign` (`4.5–5.05s`).
+  - `dispose({ state })` traverses the scene to dispose geometries, materials, and renderer. No `requestAnimationFrame` or unseeded randomness.

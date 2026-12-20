@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 032 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -116,4 +118,4 @@ Mẫu **032 · Rối bóng giấy đục lỗ** dài 6 giây (`960×540`, 16:9).
 
 - **Tỷ lệ 9:16 (1080×1920)**: Khung màn hổ phách chiếm 8–78% chiều cao, rèm đỏ tía hai bên, phụ đề serif nghiêng ở 68–82%, hàng khán giả bóng đen ở 86–100%.
 - **Tỷ lệ 16:9 (960×540)**: Sân khấu rộng 832×406 với mái đình xa mờ, hai nhân vật rối đục lỗ chuyển động chéo sân khấu, hạt bụi và nhiễu phim 12fps vẽ trên Canvas 2D phủ lên màn rối.
-- **Tính tất định (`timeTicks`)**: Mọi vị trí rối, góc xoay khớp tay, dao động nhấp nháy đèn dầu, hàng khán giả và hạt bụi đều tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`; không dùng `requestAnimationFrame` hay timer, có `dispose()` dọn canvas.
+- **Tính tất định (`timeTicks`)**: Mọi vị trí rối, góc xoay khớp tay, dao động nhấp nháy đèn dầu, hàng khán giả và hạt bụi đều tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`; không dùng `requestAnimationFrame` hay timer, có `dispose({ state })` dọn canvas.

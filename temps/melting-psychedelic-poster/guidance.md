@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 102 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -115,9 +117,9 @@ Each flavor/item is a 3–4s screen: the ray ring blooms from the center with a 
 - Is the cream wavy paper edge visible around the frame?
 - Does the end frame have a purple name plate with a pink/lime border with a cream name and a lime sub-line?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Cream poster border (`#E8D8B0`) frames a `960x540` WebGL2 shader morphing from a warped magenta-pink/lime checkerboard (`#E0208A` / `#A8E83A`) into a swirling navy-purple/orange vortex (`#3A1A6A` / `#F28A1A`). Centered SVG hero elements include the concentric-ring mango (`0–2.2s`), blooming ray disc + layered smoothie cup (`#F6C83A` / `#F28A1A` / `#E0208A`) with `"CF"` badge (`2.1–6.0s`), waving `"COOL FRESH"` masthead, and bottom-center neon-bordered name plate (`4.0–4.6s`).
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` initializes `.psych-shader` (`960x540` WebGL2) and returns `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, drives the shader `seconds` uniform, shrinks/swirls out the mango (`1.4–2.2s`), blooms the smoothie cup (`2.1–3.0s`), and slides up `.psych-plate` (`4.0–4.6s`).
-  - `dispose()` frees WebGL buffer and program. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` initializes `.psych-shader` (`960x540` WebGL2) and returns instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` derives `t = timeTicks / ticksPerSecond`, drives the shader `seconds` uniform, shrinks/swirls out the mango (`1.4–2.2s`), blooms the smoothie cup (`2.1–3.0s`), and slides up `.psych-plate` (`4.0–4.6s`).
+  - `dispose({ state })` frees WebGL buffer and program. No `requestAnimationFrame` or unseeded randomness.

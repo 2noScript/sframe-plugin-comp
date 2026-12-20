@@ -10,6 +10,8 @@ narration: false
 blurb: Hundreds of neon fishing lines stretched between pegs, vibrating to falling music notes, then pulled into a knot that bursts into a star.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 106 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -109,9 +111,9 @@ Keep the background, vector field, peg ring and note lane throughout; each 6–8
 - Does the 2-line title have exactly 1 yellow word, with no text overflowing the margins?
 - Does the end frame have ket and kenh_cta, with the star still rotating slowly?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Three.js `PerspectiveCamera(36, 960/540)` frames 124 tensioned fishing-line strings stretching between silver peg rings in 3D vector-field arcs, paired with a Canvas2D note-lane overlay and DOM title.
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`960x540`), string/peg meshes, and Canvas2D note texture, returning `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` derives `seconds = timeTicks / ticksPerSecond` and deterministically evaluates string tension, camera orbit, and note-lane hits from `seconds`.
-  - `dispose()` traverses the scene to dispose geometries, materials, textures, and renderer. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`960x540`), string/peg meshes, and Canvas2D note texture, returning instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` derives `seconds = timeTicks / ticksPerSecond` and deterministically evaluates string tension, camera orbit, and note-lane hits from `seconds`.
+  - `dispose({ state })` traverses the scene to dispose geometries, materials, textures, and renderer. No `requestAnimationFrame` or unseeded randomness.

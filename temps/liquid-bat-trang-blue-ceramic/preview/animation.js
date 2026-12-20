@@ -104,7 +104,7 @@ function drawCobaltText(ctx, cx, cy, p1, p2, bleedBreath) {
   drawLayer("Bát Tràng", cy + 26, 38, p2);
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".comp-canvas");
   const topLabel = root.querySelector(".top-label");
   const bottomSub = root.querySelector(".bottom-sub");
@@ -247,3 +247,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

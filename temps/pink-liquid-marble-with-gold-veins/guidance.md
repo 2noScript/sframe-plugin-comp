@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 018 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -107,7 +109,7 @@ Keep the flowing marble and the top brand throughout the video (do not cut the s
 
 ## 12. Self-check
 - Run `sframe fingerprint preview` and `sframe validate-comp preview --json`.
-- Verify domain-warped liquid marble, gold boundary veins, water-drop ripple, and invitation-to-offer crossfade are deterministic from `timeTicks` and `dispose()` frees WebGL2.
+- Verify domain-warped liquid marble, gold boundary veins, water-drop ripple, and invitation-to-offer crossfade are deterministic from `timeTicks` and `dispose({ state })` frees WebGL2.
 
 ## 13. AI Style & Reproduction Spec
 ### Visual Style & Art Direction
@@ -127,7 +129,7 @@ Keep the flowing marble and the top brand throughout the video (do not cut the s
 ### Motion & Timing Grammar
 - **Marble & ripple**: Continuous slow FBM drift (`seconds * 0.05`); water-drop concentric ripple expands from center starting at `1.8s`.
 - **Typography beats**: `Slow down.` (`0.05s → 2.7s`) crossfades into `Deep hydration` + `Book now` (`2.8s → 3.5s`).
-- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`.
 
 ### Customizable Slots & Invariants
 - **Replaceable**: `ten_thuong_hieu`, `dong_phu_thuong_hieu`, `cau_moi`, `ten_goi`, `thong_so`, and `cta`.

@@ -7,7 +7,7 @@ const hash = (n) => {
   return x - Math.floor(x);
 };
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const raysGroup = root.querySelector("[data-rays]");
   const sunGroup = root.querySelector("[data-sun]");
   const trainGroup = root.querySelector("[data-train]");
@@ -144,3 +144,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

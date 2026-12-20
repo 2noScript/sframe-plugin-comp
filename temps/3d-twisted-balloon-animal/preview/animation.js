@@ -12,7 +12,7 @@ const hash = (n) => {
   return x - Math.floor(x);
 };
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector("[data-stage]");
   const bubbleEl = root.querySelector("[data-bubble]");
   const statEl = root.querySelector("[data-stat]");
@@ -215,3 +215,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

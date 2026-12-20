@@ -2,7 +2,7 @@ import { createGymRenderer } from "./graphics.js";
 
 const mix = (a, b, t) => a + (b - a) * t;
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".neon-canvas");
   const renderer = createGymRenderer(canvas);
   const nowText = root.querySelector(".neon-now");
@@ -67,3 +67,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

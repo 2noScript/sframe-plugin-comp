@@ -31,7 +31,7 @@ function makeWoodTex() {
   return tex;
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector("[data-stage]");
   const beforeEl = root.querySelector("[data-before]");
   const afterEl = root.querySelector("[data-after]");
@@ -178,3 +178,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

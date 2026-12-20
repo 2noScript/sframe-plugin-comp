@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 042 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -123,4 +125,4 @@ Mẫu **042 · Áp phích Bauhaus phá ngộ nhận** dài 6 giây (`960×540`, 
 
 - **Tỷ lệ 9:16 (1080×1920)**: Ba dải ngang chia bởi đường đen dày; dải giữa chứa số sai lớn ≥ 80% chiều rộng trước khi chém và ghép thành nhà Bauhaus, dải đáy chứa thanh CTA đen.
 - **Tỷ lệ 16:9 (960×540)**: Mở rộng lưới giấy kẻ ô toàn khung 960×540, đặt nhãn MYTH/FACT nghiêng bên trái, khối hình học trung tâm và thanh CTA ở dải đáy.
-- **Tính tất định (`timeTicks`)**: Góc xoay logo, thời điểm chém phá vỡ (1,8s), quỹ đạo mảnh vỡ và độ lắp ghép ngôi nhà tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.
+- **Tính tất định (`timeTicks`)**: Góc xoay logo, thời điểm chém phá vỡ (1,8s), quỹ đạo mảnh vỡ và độ lắp ghép ngôi nhà tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose({ state })`.

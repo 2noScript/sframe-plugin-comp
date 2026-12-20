@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 085 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 # 085 · Loom Weaving Fabric Stitch by Stitch
 
 ## 1. Visual Style & Art Direction
@@ -38,7 +40,7 @@ narration: false
   - **16:9 (960×540)**: Loom weaving on left-center (`0–2.6s`) transitioning smoothly to the draped mannequin & fabric shelves (`x=50%, y=48%`), with the atelier tag anchored cleanly at bottom-center (`y=84%`).
 
 ## 4. Motion & Timing Grammar
-- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. Shuttle oscillation, weft row count, strip drop, and mannequin reveal derive strictly from `seconds = timeTicks / ticksPerSecond`.
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Shuttle oscillation, weft row count, strip drop, and mannequin reveal derive strictly from `seconds = timeTicks / ticksPerSecond`.
 - **Beat Pacing (6s Preview / 8s Full)**:
   - `0.0–2.4s`: Wooden shuttle passes back and forth, weaving kente geometric weft rows stitch by stitch.
   - `2.4–3.6s`: Woven strips drop into alignment and cross-fade/reveal into the finished kente stole on a mortarboard-crowned mannequin.

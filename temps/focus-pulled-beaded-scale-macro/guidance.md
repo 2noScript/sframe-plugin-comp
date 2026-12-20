@@ -9,6 +9,8 @@ duration_s: 8
 narration: true
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 073 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 # 073 · Focus-Pulled Beaded-Scale Macro
 
 ## 1. Visual Style & Art Direction
@@ -39,7 +41,7 @@ narration: true
   - **16:9 (960×540)**: Wide macro wing field; camera pans smoothly right-to-center (`x=68% → 50%`), locking the eyespot at `x=50%, y=46%` with caption cleanly centered at `y=83%`.
 
 ## 4. Motion & Timing Grammar
-- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. Panning offset, focus-pull sharpness, iridescent shimmer, and word reveals derive strictly from `seconds = timeTicks / ticksPerSecond`.
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Panning offset, focus-pull sharpness, iridescent shimmer, and word reveals derive strictly from `seconds = timeTicks / ticksPerSecond`.
 - **Beat Pacing (6s Preview / 8s Full)**:
   - `0.0–2.4s`: Slow macro drift across shimmering cobalt-violet scales and dewdrops; soft shallow focus.
   - `2.4–3.6s`: Golden-black eyespot glides to center and snaps into razor-sharp focus (`blur/softness → 0`).

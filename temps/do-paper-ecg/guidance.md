@@ -10,6 +10,8 @@ narration: false
 blurb: An ECG line runs across do paper, each beat raising paper fibers into a shape, the highest peak tears the paper and red thread stitches it shut.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 116 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -112,9 +114,9 @@ Keep one sheet of do paper and one running pulse line throughout; the camera sli
 - Does the bold serif title have a red italic keyword, and do the number labels use mono type?
 - Does the last frame have the CTA and the channel name, with no text spilling past the 7% margin?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Ivory dó paper (`#EFE6D2`) with seeded short brown/white fibers, long indigo/vermilion vessel strands, and a faint red 36px ECG grid (`y: 160..480`) on Canvas2D (`960x540`); black ECG waveform drawing across 4 beats (`WEEK 1`, `WEEK 2`, `PEAK 98`, `RECOVER`), golden tear gap (`#F2C860`) stitched shut with red `#B02C24` thread, and top-left DOM title (`"Why so broke by month-end?"`).
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` initializes `.ecg-canvas` (`960x540`) and returns `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, draws the ECG trace (`0.2–4.6s`), opens the golden tear at the peak (`3.1–3.6s`), and stitches it shut (`4.0–5.2s`).
-  - `dispose()` releases offscreen paper canvas. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` initializes `.ecg-canvas` (`960x540`) and returns instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` derives `t = timeTicks / ticksPerSecond`, draws the ECG trace (`0.2–4.6s`), opens the golden tear at the peak (`3.1–3.6s`), and stitches it shut (`4.0–5.2s`).
+  - `dispose({ state })` releases offscreen paper canvas. No `requestAnimationFrame` or unseeded randomness.

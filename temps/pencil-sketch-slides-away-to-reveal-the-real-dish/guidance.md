@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 076 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 # 076 · Pencil Sketch Slides Away to Reveal the Real Dish
 
 ## 1. Visual Style & Art Direction
@@ -39,7 +41,7 @@ narration: false
   - **16:9 (960×540)**: Centered overhead ramen bowl (`x=50%, y=47%`) flanked by wooden chopsticks & ceramic spoon; ruled sketch sheet slides horizontally right (`x: 0 → +960px`); toggle pill at top-right (`5%, 6%`) and serif caption centered at `y=85%`.
 
 ## 4. Motion & Timing Grammar
-- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. Progressive stroke length, paper slide offset, steam curl, and word reveals derive strictly from `seconds = timeTicks / ticksPerSecond`.
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Progressive stroke length, paper slide offset, steam curl, and word reveals derive strictly from `seconds = timeTicks / ticksPerSecond`.
 - **Beat Pacing (6s Preview / 8s Full)**:
   - `0.0–2.2s`: Graphite pencil strokes progressively draw the ramen bowl, egg, chashu, and chopsticks on ruled paper.
   - `2.2–3.5s`: Ruled paper slides cleanly off to the right (`easeInOutCubic`), revealing the real steaming ramen bowl in exact alignment; corner pill flips `SKETCH` → `REAL`.

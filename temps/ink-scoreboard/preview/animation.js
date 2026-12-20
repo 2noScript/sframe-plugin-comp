@@ -82,7 +82,7 @@ function createInkDigitCanvas(w, h) {
   return c;
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".comp-canvas");
   const hud = root.querySelector(".comp-hud");
   const scoreboard = root.querySelector(".scoreboard");
@@ -225,3 +225,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

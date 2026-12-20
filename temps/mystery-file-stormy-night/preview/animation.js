@@ -13,7 +13,7 @@ const BEATS = [
   { start: 4.1, end: 6.1, words: [{ text: "Yet", key: false }, { text: "no", key: true }, { text: "one", key: true }, { text: "on", key: false }, { text: "board.", key: false }] },
 ];
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".noir-shader");
   const shader = mountShader(canvas);
 
@@ -74,3 +74,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

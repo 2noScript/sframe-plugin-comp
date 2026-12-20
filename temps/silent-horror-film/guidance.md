@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 029 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -128,7 +130,7 @@ Keep one warped setting per "act"; each act of 6–8s = 1–2 caption cards + on
 ### Motion & Timing Grammar
 - **Ascent & detachment (`0s → 4.0s`)**: Girl climbs slowly while her shadow separates (`1.6s–3.8s`) and looms at the top door.
 - **Intertitle cut (`4.2s → 6.0s`)**: Hard cut to `SOME SHADOWS WALK ALONE.` with `THE END?` question mark revealing at `5.1s`.
-- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`.
 
 ### Customizable Slots & Invariants
 - **Replaceable**: `the_chu_1`, `the_chu_2`, `cau_chot`, `chu_ket`, `dau_lat`, `nhan_vat`, and `boi_canh`.

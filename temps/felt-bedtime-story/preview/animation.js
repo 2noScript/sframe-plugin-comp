@@ -13,7 +13,7 @@ const LINES = [
   { start: 4.1, end: 6.1, html: `And the lost boat <span class="felt-yellow">found</span> its way home.` },
 ];
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".felt-canvas");
   const renderer = createFeltRenderer(canvas);
   const bulb = root.querySelector(".lantern-bulb");
@@ -58,3 +58,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

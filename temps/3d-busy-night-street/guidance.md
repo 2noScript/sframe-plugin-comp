@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 036 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -112,4 +114,4 @@ Mẫu **036 · Phố đêm đông khách 3D** dài 6 giây (`960×540`, 16:9). Q
 
 - **Tỷ lệ 9:16 (1080×1920)**: Khởi đầu ở quầy 0–1,5s, lùi rộng thấy hàng người vòng góc phố 1,5–4s, bay lên mái nhà cùng mèo và dây đèn lồng ở 4–6s.
 - **Tỷ lệ 16:9 (960×540)**: Mở rộng các khối nhà phố hai bên đường và hàng người xếp hàng theo góc chữ L để thấy trọn chiều sâu phố đêm.
-- **Tính tất định (`timeTicks`)**: Nhịp nhún hàng người, quỹ đạo xe giao hàng, dao động đèn lồng và đường bay camera 3 chặng tính hoàn toàn từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.
+- **Tính tất định (`timeTicks`)**: Nhịp nhún hàng người, quỹ đạo xe giao hàng, dao động đèn lồng và đường bay camera 3 chặng tính hoàn toàn từ `seconds = timeTicks / ticksPerSecond`, có `dispose({ state })`.

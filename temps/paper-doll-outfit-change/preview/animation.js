@@ -52,7 +52,7 @@ function drawDress(ctx, x, y, rot, color, stripe, tabsFoldP) {
   ctx.restore();
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".comp-canvas");
   const beatNum = root.querySelector(".beat-badge strong");
   if (!canvas || !beatNum) throw new Error("Missing Paper Doll elements");
@@ -157,3 +157,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

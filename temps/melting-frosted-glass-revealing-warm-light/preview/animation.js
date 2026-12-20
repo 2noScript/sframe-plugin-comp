@@ -43,7 +43,7 @@ function drawFrostFern(ctx, x, y, angle, len, growth) {
   ctx.restore();
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".frost-canvas");
   const ctx = canvas.getContext("2d");
   const copy = root.querySelector(".frost-copy");
@@ -223,3 +223,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

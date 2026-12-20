@@ -10,6 +10,8 @@ narration: false
 blurb: A pink-and-blue bubble wrap grid with particles running inside, popping in a spiral chain that leaves a number made of the deflated cells.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 139 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -128,7 +130,7 @@ Each number/idea is a 5–6s "stage" on the same sheet: the deflated pockets of 
 - **16:9 Framing (960×540)**: Three.js `PerspectiveCamera(36, 16/9)` framing the angled bubble-wrap grid, DOM title & beat cue at top-left.
 
 ### Motion & Timing Grammar
-- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Spiral deflation order, particle jitter, and pressure rings derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Spiral deflation order, particle jitter, and pressure rings derive deterministically from `t = timeTicks / ticksPerSecond`.
 - **Spiral Chain**: Cells deflate sequentially along a deterministic spiral index threshold; popped cells flatten scale-Y (`1 → 0.15`) and swap to deep navy/pink.
 
 ### Customizable Slots & Invariants

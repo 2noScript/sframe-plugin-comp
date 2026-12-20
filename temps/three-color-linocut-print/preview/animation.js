@@ -5,7 +5,7 @@ const hash = (n) => {
   return x - Math.floor(x);
 };
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const stageRoot = root.querySelector("[data-stage-root]");
   const svg = root.querySelector(".comp-template-scene");
   const arm = root.querySelector("[data-arm]");
@@ -128,3 +128,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

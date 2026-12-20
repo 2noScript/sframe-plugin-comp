@@ -147,7 +147,7 @@ function drawWoolSheep(ctx, x, y, q) {
   ctx.restore();
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".knit-canvas");
   const ctx = canvas.getContext("2d");
   const label = root.querySelector(".knit-label");
@@ -231,3 +231,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

@@ -63,7 +63,7 @@ function buildGummyBear(mat) {
   return g;
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector("[data-stage]");
   const titleEl = root.querySelector("[data-letters]");
   const pillEl = root.querySelector(".jelly-pill");
@@ -220,3 +220,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

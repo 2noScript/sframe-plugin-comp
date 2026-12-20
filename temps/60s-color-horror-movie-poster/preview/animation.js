@@ -87,7 +87,7 @@ function drawCandle(ctx, x, y, s, greenMix) {
   ctx.restore();
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".horror-canvas");
   const ctx = canvas.getContext("2d");
   const titleEl = root.querySelector(".horror-poster-title");
@@ -284,3 +284,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

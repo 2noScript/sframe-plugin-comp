@@ -6,7 +6,7 @@ const smooth = (a, b, t) => {
   return p * p * (3 - 2 * p);
 };
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const halftone = mountCanvas(root.querySelector(".halftone-canvas"));
   const ant = root.querySelector(".pulp-ant");
   const cat = root.querySelector(".pulp-cat");
@@ -56,3 +56,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

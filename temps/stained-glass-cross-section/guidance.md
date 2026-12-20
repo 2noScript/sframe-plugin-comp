@@ -10,6 +10,8 @@ narration: false
 blurb: An object painted like red-green-gold stained glass on black, a scan plane splitting its layers, the slices fanning out into a glass fan.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 141 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -127,7 +129,7 @@ Each object/item is one scan pass (6–8s): the scan line passes, making the old
 - **16:9 Framing (960×540)**: Header `4.5%`, title `9%`, fanned slices centered at `(480, 262)`, slider at `bottom: 11%`, footer `bottom: 4.5%`.
 
 ### Motion & Timing Grammar
-- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Scan plane sweep, slice fan-out, and slider progress derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Scan plane sweep, slice fan-out, and slider progress derive deterministically from `t = timeTicks / ticksPerSecond`.
 - **Easing**: `easeOut` (`1 - (1 - t)^3`) for the axial scan sweep (`0–2.6s`) followed by the 5-slice stained-glass fan-out (`2.6–4.4s`).
 
 ### Customizable Slots & Invariants

@@ -6,7 +6,7 @@ const smooth = (a, b, t) => {
   return p * p * (3 - 2 * p);
 };
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const paper = mountCanvas(root.querySelector(".do-paper"));
   const cloudL = root.querySelector(".cloud-left");
   const cloudR = root.querySelector(".cloud-right");
@@ -58,3 +58,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

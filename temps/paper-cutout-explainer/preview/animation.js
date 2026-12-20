@@ -5,7 +5,7 @@ const smooth = (start, end, t) => {
   return p * p * (3 - 2 * p);
 };
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const clock = root.querySelector(".cutout-clock");
   const thought = root.querySelector(".cutout-thought");
   const note = root.querySelector(".cutout-note");
@@ -42,3 +42,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

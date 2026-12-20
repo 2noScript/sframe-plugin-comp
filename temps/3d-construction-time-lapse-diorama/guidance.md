@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 015 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -130,7 +132,7 @@ Mẫu **015 · Xây trên mây** dài 6 giây. Khối đất isometric nổi qua
 ### Motion & Timing Grammar
 - **Sequential build**: Foundation → columns → beams → roof descend in strict construction order while crane slews overhead.
 - **Time-lapse sky**: Sky, sun/moon, and window emissives interpolate smoothly from `timeTicks`.
-- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`.
 
 ### Customizable Slots & Invariants
 - **Replaceable**: `nhan_du_an`, `ngay_bat_dau`/`ket_thuc`, build stage labels, and closing promise/CTA.

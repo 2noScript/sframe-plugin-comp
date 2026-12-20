@@ -10,6 +10,8 @@ narration: false
 blurb: A Byzantine mosaic of gold glass tesserae; tiles fall away to reveal light behind them, then fly back to assemble a large emoji.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 131 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -125,7 +127,7 @@ Each idea is a new mosaic with a different icon; keep the lapis title band and t
 - **16:9 Framing (960×540)**: Lapis band across `top: 5.5%`, centered mosaic emoji at `(480, 286)`, counting pill at `bottom: 13.5%`, closing band at `bottom: 4%`.
 
 ### Motion & Timing Grammar
-- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Every tile's fall/return offset, rotation, and scale derives deterministically from `t = timeTicks / ticksPerSecond`.
+- **Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Every tile's fall/return offset, rotation, and scale derives deterministically from `t = timeTicks / ticksPerSecond`.
 - **Easing**: `easeOut` (`1 - (1 - t)^3`) for tiles tumbling outward to reveal the breach light; `easeOutBack` (`c = 1.70158`) for tiles snapping back into the emoji face and counting pill pop.
 
 ### Customizable Slots & Invariants

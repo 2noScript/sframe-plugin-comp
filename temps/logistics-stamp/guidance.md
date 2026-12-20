@@ -10,6 +10,8 @@ narration: false
 blurb: Yellow parcels run upward, black, blue and red ink stamps slam status marks, then stack into a delivery map.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 113 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -103,9 +105,9 @@ Keep the grid paper, conveyor and progress bar throughout. Each 6–8s scene is 
 - At the 6.8s frame does the map have the blue + black + red route + pin layers complete, with 3 overlapping marks?
 - Does the text stay within the margins, and are ket and kenh_cta clearly readable?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Pale gray 40px grid paper (`#ECEAE4` / `#D6D3CB`) rendered on Canvas2D (`960x540`), yellow flat parcels scrolling upward on the left (`x: 175`), and a 3-layer ink delivery map on the right (`x: 340..880`) combining black (`#161616` `"SPLIT"` + streets), blue (`#2F5FD0` `"SPENDING"` + zones), and red (`#E2332F` `"SENT"` + dashed route & location pin) stamps, with `"PAYDAY · WHERE TO?"` top-left.
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` initializes `.grid-canvas` (`960x540`) and returns `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, scrolls the 3 parcels deterministically, and reveals the black (`0.8–1.35s`), blue (`1.9–2.45s`), and red (`3.0–3.6s`) stamp/map layers sequentially.
-  - `dispose()` releases offscreen grid canvas. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` initializes `.grid-canvas` (`960x540`) and returns instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` derives `t = timeTicks / ticksPerSecond`, scrolls the 3 parcels deterministically, and reveals the black (`0.8–1.35s`), blue (`1.9–2.45s`), and red (`3.0–3.6s`) stamp/map layers sequentially.
+  - `dispose({ state })` releases offscreen grid canvas. No `requestAnimationFrame` or unseeded randomness.

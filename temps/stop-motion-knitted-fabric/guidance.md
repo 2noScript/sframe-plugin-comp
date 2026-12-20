@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 065 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 # 065 · Stop-Motion Knitted Fabric
 
 ## 1. Visual Style & Art Direction
@@ -41,7 +43,7 @@ narration: false
   - **16:9 (960×540)**: Wide knitted hills across full width; crochet sun rises on left-center (`x=28%`), sheep trots center-to-right (`x=25% → 72%`), woven label settles cleanly at top-right (`x=58–92%, y=12–34%`).
 
 ## 4. Motion & Timing Grammar
-- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. Quantize `seconds` to `12fps` (`const q = Math.floor(s * 12) / 12`) for stop-motion charm while remaining 100% deterministic.
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Quantize `seconds` to `12fps` (`const q = Math.floor(s * 12) / 12`) for stop-motion charm while remaining 100% deterministic.
 - **Beat Pacing (6s Preview / 8s Full)**:
   - `0.0–1.5s`: Crochet doily sun rises above the green knitted hill and unfolds its 14 petals (`scale 0.4 → 1.0`).
   - `1.5–4.2s`: Wool sheep trots across the hill crest with gentle bobbing leg cycles (`sin(q * 10)`).

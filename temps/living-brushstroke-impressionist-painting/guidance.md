@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 089 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 # 089 · Living Brushstroke Impressionist Painting
 
 ## 1. Visual Style & Art Direction
@@ -39,7 +41,7 @@ narration: false
   - **16:9 (960×540)**: Wide riverside panorama — café terrace & red-white awning on left (`x=0–38%`), sparkling river & cypress bank stretching right (`x=36–100%`), straw hat blowing from left-terrace onto right-river, café plaque at bottom-right (`y=82%`).
 
 ## 4. Motion & Timing Grammar
-- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. Brushstroke dabs use deterministic `q = Math.floor(s * 10)` shimmer; hat flight, rower glide, and water sparkles derive strictly from `seconds = timeTicks / ticksPerSecond`.
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Brushstroke dabs use deterministic `q = Math.floor(s * 10)` shimmer; hat flight, rower glide, and water sparkles derive strictly from `seconds = timeTicks / ticksPerSecond`.
 - **Beat Pacing (6s Preview / 8s Full)**:
   - `0.0–1.5s`: Living oil-paint river sparkles and cypress leaves shimmer in the breeze.
   - `1.5–3.4s`: Gust of wind lifts the golden straw hat off the terrace and carries it onto the sparkling water.

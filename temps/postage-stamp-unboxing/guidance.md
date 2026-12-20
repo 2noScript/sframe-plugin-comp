@@ -10,6 +10,8 @@ narration: false
 blurb: A serrated vintage stamp on kraft paper tears in half, a red postmark slams down to lock in the number.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 108 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -110,9 +112,9 @@ Keep the kraft background, tape and shipping slip throughout. Each 6–8s scene 
 - Are there a barcode shipping slip and an oval stamp at the bottom?
 - Is the title a 2-line slab, line 2 red, with no overflow?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Kraft cardboard background (`#C79A62`) with horizontal paper fibers, top `"FRAGILE · CARE"` translucent packing tape (`#E3C48D`), left shipping slip (`#F3EAD6`) with barcode, centered serrated vintage stamp (`#F6EEDB`, teal `#1F5A66` engraved piggy bank & `"$35"`), red round postmark (`#C4271F`, `"UNBOXED BY MAIL / FINAL"`), right oval `"OPENED / FULL BOX"` stamp, and bottom-center title card.
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` binds `.stamp-left`, `.stamp-right`, `.red-postmark`, `.oval-stamp`, and `[data-title]`, returning `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, tears the stamp apart (`1.4–2.6s`), slams the red postmark (`3.1–3.5s`), stamps the oval mark (`4.1–4.5s`), and fades in the title card (`4.3–4.8s`).
-  - `dispose()` is a clean no-op. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` binds `.stamp-left`, `.stamp-right`, `.red-postmark`, `.oval-stamp`, and `[data-title]`, returning instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` derives `t = timeTicks / ticksPerSecond`, tears the stamp apart (`1.4–2.6s`), slams the red postmark (`3.1–3.5s`), stamps the oval mark (`4.1–4.5s`), and fades in the title card (`4.3–4.8s`).
+  - `dispose({ state })` is a clean no-op. No `requestAnimationFrame` or unseeded randomness.

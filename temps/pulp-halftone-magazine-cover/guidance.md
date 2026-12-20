@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 095 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -118,9 +120,9 @@ Each "magazine issue" is a 6–8s screen with a different monster (ant, cockroac
 - Is the stamp tilted, with bleeding, holey ink?
 - Does the end frame have a yellow starburst badge with a red outline, with the brand name, trade and closing line?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Centered 1950s pulp magazine cover (`x: 190..770`, `y: 14..526`) on `#241814` dark backing with Canvas2D halftone dot screen (`960x540`), red star header strip (`#C8262C`), misregistered `"SCREAMS"` masthead (`#F0C63A` + `#C8262C` offset), `"5¢"` price badge, jade kitchen wall (`#7FB3A2`), plum floor (`#6E4A6A`), giant ant monster (`#8A3A26`), trembling orange cat, yellow-suited exterminator, puffing spray cloud, `"...THE END."` stamp, and `"ACME PEST CONTROL"` starburst badge.
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` initializes `.halftone-canvas` (`960x540`) and returns `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` computes `t = timeTicks / ticksPerSecond` and deterministically animates ant menace/retreat, cat shiver, exterminator entry (`1.4–2.1s`), spray cloud (`2.1–3.7s`), `"...THE END."` stamp slam (`3.8–4.15s`), and starburst badge (`4.5–4.9s`).
-  - `dispose()` releases offscreen halftone canvas. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` initializes `.halftone-canvas` (`960x540`) and returns instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` computes `t = timeTicks / ticksPerSecond` and deterministically animates ant menace/retreat, cat shiver, exterminator entry (`1.4–2.1s`), spray cloud (`2.1–3.7s`), `"...THE END."` stamp slam (`3.8–4.15s`), and starburst badge (`4.5–4.9s`).
+  - `dispose({ state })` releases offscreen halftone canvas. No `requestAnimationFrame` or unseeded randomness.

@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 077 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 # 077 · Boiling Ballpoint Doodle
 
 ## 1. Visual Style & Art Direction
@@ -37,7 +39,7 @@ narration: false
   - **16:9 (960×540)**: Bed & sleeper centered (`x=46%, y=56%`), glaring window on left (`x=18%`), shaking alarm clock on right (`x=76%`), yellow sticky note anchored cleanly at bottom-center (`y=78–94%`).
 
 ## 4. Motion & Timing Grammar
-- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. All boiling-line vertex offsets use deterministic pseudo-random noise seeded by `q = Math.floor(s * 10)`.
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. All boiling-line vertex offsets use deterministic pseudo-random noise seeded by `q = Math.floor(s * 10)`.
 - **Beat Pacing (6s Preview / 8s Full)**:
   - `0.0–1.5s`: Calm snooze — character sleeps peacefully in bed (`"Zzz"` bubbles float up) as sunbeams glare through the window.
   - `1.5–2.9s`: Alarm incident — bedside clock shakes violently with comic `"RING!!"` starburst.

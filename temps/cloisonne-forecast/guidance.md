@@ -10,6 +10,8 @@ narration: false
 blurb: A cloisonne enamel sky with gold wire, AR-style floating forecast cards and a stream of light that fires the card from gray to glowing enamel.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 121 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -126,7 +128,7 @@ Each scene = 1 set of 3 cards (day, week, month); transition with a gold-wire li
 - **16:9 Framing (960×540)**: Title box centered at top (`6.5%`), 3 cards arranged horizontally (`x: 205, 480, 755`), rosette anchored at `(480, 443)`, bottom caption pill at `4.5%` from bottom.
 
 ### Motion & Timing Grammar
-- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Compute `t = timeTicks / ticksPerSecond` deterministically with zero `requestAnimationFrame` or mutable frame accumulation.
+- **Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Compute `t = timeTicks / ticksPerSecond` deterministically with zero `requestAnimationFrame` or mutable frame accumulation.
 - **Easing**: `easeOut` (`1 - (1 - t)^3`) for title & enamel spread, `easeOutBack` (`c = 1.70158`) for card pop-ins, `easeInOut` (`t*t*(3-2*t)`) for the wire light stream and diagonal firing sweep.
 - **Oscillation**: Cards float continuously with `Math.sin(t * 2.0 + phase) * 5..6` px; sparkles twinkle via `Math.pow(0.5 + 0.5 * Math.sin(t * 4.5 + i * 1.9), 8)`.
 

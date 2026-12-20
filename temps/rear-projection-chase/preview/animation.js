@@ -6,7 +6,7 @@ const easeOutBack = (t) => {
   return 1 + (c + 1) * x * x * x + c * x * x;
 };
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".comp-canvas");
   const turnCard = root.querySelector(".turn-card");
   if (!canvas || !turnCard) throw new Error("Missing Rear Projection elements");
@@ -173,3 +173,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

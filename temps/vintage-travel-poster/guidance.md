@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 033 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -122,7 +124,7 @@ Mẫu **033 · Áp phích du lịch cổ điển** dài 6 giây (`960×540`, 16:
 
 - **Tỷ lệ 9:16 (1080×1920)**: Khung giấy kem viền mỏng; tiêu đề script ở 8–14%, phụ đề ở 21–24%, trời-núi-tàu ở 30–66%, 3 thẻ hành lý ở 70–82%, vé tập ở 82–92%.
 - **Tỷ lệ 16:9 (960×540)**: Bố cục ngang trải rộng 6 lớp chiều sâu (tia nắng, mặt trời halftone, núi tuyết xa, đồi cây gần, cầu giàn + tàu, mây tiền cảnh + 3 thẻ hành lý).
-- **Tính tất định (`timeTicks`)**: Góc xoay tia nắng, vị trí tàu, vòng khói, đong đưa thẻ và số đếm tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`; hạt giấy vẽ một lần khi `mount()`, có `dispose()`.
+- **Tính tất định (`timeTicks`)**: Góc xoay tia nắng, vị trí tàu, vòng khói, đong đưa thẻ và số đếm tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`; hạt giấy vẽ một lần khi `mount()`, có `dispose({ state })`.
 
 Cảnh dùng các lớp SVG trong [index.html](preview/index.html). [style.css](preview/style.css) giữ khung 16:9 và [animation.js](preview/animation.js) tính chuyển động theo tick để tua trực tiếp. Khung ảnh đại diện lấy tại 4,5 giây.
 

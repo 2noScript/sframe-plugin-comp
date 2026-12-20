@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 099 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -109,9 +111,9 @@ Each service (battery swap, screen swap, board repair) is a 2–3s macro scene g
 - Are the cover closing → phone flip → green screen with checkmark all present?
 - Does the end card have a hexagon icon, a 2-color white/orange name and an orange numeric phrase in the sub-line?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Three.js `PerspectiveCamera(36, 960/540)` frames the moss-green PCB (`#466E65`) on a dark cutting mat (`#4B4050`), 14 glowing copper trace lanes (`#AB795F` → `#FFD08A` pulse shader), 5 IC chips with pins, an electric arc torus, and the closing device screen (`3.42–5.06s`) with status indicator.
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`960x540`), copper pulse `ShaderMaterial`, and returns `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` derives `seconds = timeTicks / ticksPerSecond`, updates shader `seconds` uniform, pulses electric arc (`0–3.7s`), lands device screen (`3.42–5.06s`), and dollies camera back smoothly.
-  - `dispose()` disposes all scene geometries, materials, and renderer. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`960x540`), copper pulse `ShaderMaterial`, and returns instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` derives `seconds = timeTicks / ticksPerSecond`, updates shader `seconds` uniform, pulses electric arc (`0–3.7s`), lands device screen (`3.42–5.06s`), and dollies camera back smoothly.
+  - `dispose({ state })` disposes all scene geometries, materials, and renderer. No `requestAnimationFrame` or unseeded randomness.

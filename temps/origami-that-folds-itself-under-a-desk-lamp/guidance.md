@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 047 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -120,4 +122,4 @@ Mẫu **047 · Origami tự gấp dưới đèn bàn** dài 6 giây (`960×540`,
 
 - **Tỷ lệ 9:16 (1080×1920)**: Đèn bàn ở góc trên, ngôi nhà origami ở giữa, 3 thẻ thông số xếp dọc và thẻ giá ở đáy khung.
 - **Tỷ lệ 16:9 (960×540)**: Bày rộng bàn gỗ, đèn bàn bên trái và quỹ đạo bay ngang toàn khung của hạc giấy; 3 thẻ thông số xếp hàng ngang ở đáy.
-- **Tính tất định (`timeTicks`)**: Góc gấp nếp 4 bức tường, độ mở mái, nhịp vỗ cánh hạc giấy, quỹ đạo camera và độ sáng cửa sổ tính hoàn toàn từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.
+- **Tính tất định (`timeTicks`)**: Góc gấp nếp 4 bức tường, độ mở mái, nhịp vỗ cánh hạc giấy, quỹ đạo camera và độ sáng cửa sổ tính hoàn toàn từ `seconds = timeTicks / ticksPerSecond`, có `dispose({ state })`.

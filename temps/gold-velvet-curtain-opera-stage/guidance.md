@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 071 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 # 071 · Gold Velvet-Curtain Opera Stage
 
 ## 1. Visual Style & Art Direction
@@ -40,7 +42,7 @@ narration: false
   - **16:9 (960×540)**: Wide gilded proscenium arch across `960×540`; velvet curtains part from `x=50%` to `x=16% / 84%`; spotlight & mask centered (`x=50%, y=44%`); event lockup centered cleanly at `y=76–92%`.
 
 ## 4. Motion & Timing Grammar
-- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. Curtain parting, petal fall, mask hover/ascent, and spotlight pulse derive strictly from `seconds = timeTicks / ticksPerSecond`.
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Curtain parting, petal fall, mask hover/ascent, and spotlight pulse derive strictly from `seconds = timeTicks / ticksPerSecond`.
 - **Beat Pacing (6s Preview / 8s Full)**:
   - `0.0–1.8s`: Heavy crimson velvet curtains draw apart smoothly (`easeInOutCubic`), revealing the golden spotlight and shimmering masquerade mask.
   - `1.8–3.6s`: Gold feathered mask hovers gracefully (`sin(t * 2.2)`) amidst gently tumbling rose petals.

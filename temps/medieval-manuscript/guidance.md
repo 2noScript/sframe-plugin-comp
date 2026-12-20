@@ -9,6 +9,8 @@ duration_s: 8
 narration: true
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 028 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -137,7 +139,7 @@ Keep the manuscript page, the channel label, the scroll banner and the marginal 
 ### Motion & Timing Grammar
 - **Mischief (`0.4s → 2.9s`)**: Cat pads diagonally across the page, stamping 4 ink paw prints (`0.85s`..`2.35s`).
 - **Time jump (`3.1s → 5.2s`)**: Vellum yellows (`age: 0 → 0.72`), camera zooms (`1.0 → 1.32`) onto the paw prints, and magnifying glass scales in.
-- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`.
 
 ### Customizable Slots & Invariants
 - **Replaceable**: `ten_kenh`, `tieu_de_trang`, `chu_cai_dau`, `nhan_vat`, `dau_vet`, `hinh_le`, and `cau_1..5`.

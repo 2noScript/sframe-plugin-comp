@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 014 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## Xem trước mẫu Comp 16:9
@@ -139,7 +141,7 @@ Keep the brand, corner label, and the night + orange palette throughout. The fly
 ### Motion & Timing Grammar
 - **Drone fly-in**: Continuous `PerspectiveCamera` descent & forward glide (`view(x, y, z, tx, ty, tz)`) without mid-flight cuts.
 - **Route reveal**: Glowing orange transit lines trace outward to amenity pins.
-- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }` freeing geometries, materials, and WebGLRenderer.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })` freeing geometries, materials, and WebGLRenderer.
 
 ### Customizable Slots & Invariants
 - **Replaceable**: `ten_du_an`, `dia_chi`, amenity route labels (`≈ n min`), and listing card price/CTA.

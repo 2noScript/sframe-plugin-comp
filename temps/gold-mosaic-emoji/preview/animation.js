@@ -59,7 +59,7 @@ function buildTiles(w, h) {
   return tiles;
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".comp-canvas");
   const countPill = root.querySelector(".count-pill");
   const closingBand = root.querySelector(".closing-band");
@@ -157,3 +157,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

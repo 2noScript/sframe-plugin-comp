@@ -10,6 +10,8 @@ narration: false
 blurb: A gray laptop lid slapped full of colorful stickers one after another, the last and biggest carrying the breaking-news headline.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 136 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -128,7 +130,7 @@ Each idea is a "full lid": slap 4–6 supporting stickers then 1 big headline ca
 - **16:9 Framing (960×540)**: Centered laptop lid `(76, 36, 808×468)`, 5 stickers arranged around the perimeter, tilted headline card centered at `(50%, 50%)`.
 
 ### Motion & Timing Grammar
-- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Each sticker's slap-down scale and speed streaks derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Each sticker's slap-down scale and speed streaks derive deterministically from `t = timeTicks / ticksPerSecond`.
 - **Easing**: `easeOutBack` (`c = 1.70158`) with `scale 1.55 → 1.0` for snappy sticker slaps and headline impact.
 
 ### Customizable Slots & Invariants

@@ -5,7 +5,7 @@ const smooth = (start, end, t) => {
   return p * p * (3 - 2 * p);
 };
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const tree = root.querySelector(".seed-tree");
   const house = root.querySelector(".seed-house");
   const houseGlow = root.querySelector(".house-glow");
@@ -53,3 +53,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

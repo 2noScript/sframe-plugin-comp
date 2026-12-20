@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 104 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -105,9 +107,9 @@ Each area/service is a low-camera scene following a bike drawing one new colored
 - Are there small bikes running along the lines in every frame after 3s?
 - Does the black name plate have a 5-color stripe at the bottom, a red circle holding the glyph and a black-outlined sub-line box?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Light-gray city transit map (`#EEF0EC`, blocks `#F6F7F4`, mint park `#D2E8CC`, blue river `#C8DCE4`) with 5 color-coded transit lines (`#E0202A`, `#F08020`, `#22B04A`, `#1E6ED0`, `#F2C81A`) forming a giant `"6"` glyph, white station dots & interchange pills with labels, a cargo-bicycle cursor, and a black station-sign end plate (`"METRO COURIER"` + `"Citywide delivery in 45 min"`).
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` binds the SVG camera rig, line paths, bike cursor, and `.station-sign`, returning `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, draws the 5 lines sequentially (`0.2–4.1s`) via `stroke-dashoffset`, interpolates `.bike-cursor` along the `"6"` waypoints, zooms out from close-up to wide top-down (`1.8–3.6s`), and slides up `.station-sign` (`4.1–4.7s`).
-  - `dispose()` is a clean no-op. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` binds the SVG camera rig, line paths, bike cursor, and `.station-sign`, returning instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` derives `t = timeTicks / ticksPerSecond`, draws the 5 lines sequentially (`0.2–4.1s`) via `stroke-dashoffset`, interpolates `.bike-cursor` along the `"6"` waypoints, zooms out from close-up to wide top-down (`1.8–3.6s`), and slides up `.station-sign` (`4.1–4.7s`).
+  - `dispose({ state })` is a clean no-op. No `requestAnimationFrame` or unseeded randomness.

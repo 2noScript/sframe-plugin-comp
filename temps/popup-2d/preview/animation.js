@@ -21,7 +21,7 @@ function cutout(paper, x, y, path, drawInk) {
   return layer;
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".paper-stage");
   if (!canvas) throw new Error("Missing papercraft canvas");
   const context = canvas.getContext("2d");
@@ -103,3 +103,9 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+});

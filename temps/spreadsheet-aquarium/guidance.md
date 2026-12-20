@@ -10,6 +10,8 @@ narration: false
 blurb: A spreadsheet sunk in a fish tank: each row of numbers is a fish, and the biggest one swims into the winning row.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 118 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -107,9 +109,9 @@ Each scene is one sheet page (a new tab at the bottom like spreadsheet tabs; swi
 - Are numbers in mono type, with a thousands separator?
 - Does the end frame have the conclusion cell, CTA and channel name, with no text overflowing the 6% margin?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Jade-green aquarium gradient (`#BFF0E0` → `#0F4B47`) with diagonal sunbeams, swaying green plants, seeded gravel pebbles, and rising air bubbles on Canvas2D (`960x540`); submerged translucent 5-row spreadsheet (`Rent`..`Coffee`) with proportionally sized swimming fish in each row, Excel-green selection highlight (`#21A366`) on the winning row (`Eating out · $1,200`), `=MAX(B2:B6)` formula bar, and bottom winner pill.
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` initializes `.aqua-canvas` (`960x540`) and returns `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, animates sunbeams, plants, bubbles, and per-row fish swimming, highlights the winning row (`3.4–4.3s`), and slides up `.winner-pill` (`3.8–4.5s`).
-  - `dispose()` cleans up canvas state. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` initializes `.aqua-canvas` (`960x540`) and returns instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` derives `t = timeTicks / ticksPerSecond`, animates sunbeams, plants, bubbles, and per-row fish swimming, highlights the winning row (`3.4–4.3s`), and slides up `.winner-pill` (`3.8–4.5s`).
+  - `dispose({ state })` cleans up canvas state. No `requestAnimationFrame` or unseeded randomness.

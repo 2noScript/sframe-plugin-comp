@@ -9,6 +9,8 @@ duration_s: 60
 narration: true
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 150 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 # 150 · Truyện chibi làng quê Việt Nam
 
 [Chuẩn tạo Comp của SFrame](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/SKILL.md) · [Hợp đồng Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-clips.md)
@@ -123,7 +125,7 @@ Comp có thể chứa nhiều `<audio>` cue. Cho mỗi câu thoại một file v
 
 - [Preview 6 giây](preview/index.html) · [CSS](preview/style.css) · [chuyển động](preview/animation.js)
 - [Comp ví dụ 60 giây](sample/index.html) · [CSS](sample/style.css) · [chuyển động](sample/animation.js)
-- Mỗi `renderFrame({ timeTicks })` tính toàn bộ hình từ tick nguồn. Không dùng `requestAnimationFrame`, timer, `play()` hoặc random không seed. Dấu cắt, caption và nét mặt phải đúng khi tua bất kỳ.
+- Mỗi `renderFrame({ state, timeTicks, params })` tính toàn bộ hình từ tick nguồn. Không dùng `requestAnimationFrame`, timer, `play()` hoặc random không seed. Dấu cắt, caption và nét mặt phải đúng khi tua bất kỳ.
 - `index.html`, `style.css`, `animation.js` và media của một Comp nằm trong đúng một package. Đổi canvas, nhân vật, thoại và thời lượng theo yêu cầu của phim mới; đừng chỉ thay câu chữ trên bản mẫu.
 
 ## Nghiệm thu

@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 020 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## Xem thử mẫu 020 ở 16:9
@@ -167,7 +169,7 @@ Canvas 2D vẽ thớ gỗ và vệt nắng bàn. [Mã lớp đồ họa](preview
 ### Motion & Timing Grammar
 - **Latte art pour**: Pitcher tilts in, pours white foam heart (`~2.5s`), then pulls through into a multi-ripple rosetta (`~5.0s`); steam rises continuously.
 - **Plating shift**: Cup shifts slightly to make room as pastry slides in for the final composition.
-- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`.
 
 ### Customizable Slots & Invariants
 - **Replaceable**: `ten_quan`, `hinh_ve_bot` (foam motif), `mon_kem` (side pastry), and closing menu/CTA.

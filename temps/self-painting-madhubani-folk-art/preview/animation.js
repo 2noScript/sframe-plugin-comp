@@ -62,7 +62,7 @@ function drawPeacock(ctx, x, y, flip, p) {
   ctx.restore();
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".madhu-canvas");
   const ctx = canvas.getContext("2d");
   const sign = root.querySelector(".madhu-sign");
@@ -177,3 +177,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

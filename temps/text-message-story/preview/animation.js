@@ -5,7 +5,7 @@ const smooth = (start, end, t) => {
   return p * p * (3 - 2 * p);
 };
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const phoneWrap = root.querySelector(".chat-phone-wrap");
   const bubbles = Array.from(root.querySelectorAll(".bubble"));
   const draft = root.querySelector(".chat-draft");
@@ -67,3 +67,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

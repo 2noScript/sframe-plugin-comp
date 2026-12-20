@@ -10,6 +10,8 @@ narration: false
 blurb: A glossy black ferrofluid blob with raised spikes crawls through a white maze; the magnetic poles flip, the spikes lie flat and a shortcut is revealed.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 135 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -122,7 +124,7 @@ Each maze "floor" is a 6–8s scene with a different seed and 1 revealed thing; 
 - **16:9 Framing (960×540)**: HUD at `4%`, title at `8.5%`, maze board `(48, 92, 864×362)`, bottom card at `bottom: 4%`.
 
 ### Motion & Timing Grammar
-- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Blob path, spike angles, and field-line dash offset derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Blob path, spike angles, and field-line dash offset derive deterministically from `t = timeTicks / ticksPerSecond`.
 - **Pole Flip Transition**: At `flipT = 3.5s`, `flipP = easeOut((t - flipT) / 0.45)` smoothly combs all radial spikes into parallel alignment and reveals the cyan shortcut to the goal.
 
 ### Customizable Slots & Invariants

@@ -14,7 +14,7 @@ const BEATS = [
   { start: 4.8, end: 6.1, html: `…and you're still <span class="cosmic-joke">stressed</span> about deadlines?` },
 ];
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".cosmic-canvas");
   const renderer = createCosmicRenderer(canvas);
   const expEl = root.querySelector(".cosmic-exp");
@@ -40,3 +40,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

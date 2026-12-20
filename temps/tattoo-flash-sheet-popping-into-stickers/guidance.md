@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 091 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -113,9 +115,9 @@ Keep the wooden wall, the hanging lamp and the flash sheet throughout. Every 1s 
 - At 4.5s, are there 3 claw marks beside the black cat?
 - Does the end frame have a black sign with a red border: yellow name, red offer ribbon, white last line?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: The aged flash sheet sits centered (`x: 135..825`, `y: 42..486`) on the 8-plank wooden wall (`#5A3A22` → `#2A1A10`) with the moss-green hanging lamp (`#3A6A3A`) at top-left (`115, 64`) casting a warm `#F2C87A` radial glow, a bottom ink-cup shelf (`y: 492..540`), and the black-and-red name sign (`520px` wide) sliding up centered at the bottom.
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` initializes the static wooden plank wall on `.bg-canvas` (`960x540`), pre-builds deterministic paper scraps, and returns `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` computes `t = timeTicks / ticksPerSecond` and deterministically evaluates camera push-in (`1 → 1.06`), lamp flicker, sequential sticker pop-outs (eagle `0.45–1.55s`, swallow `1.55–2.35s`, rose `2.35–3.15s`, cat + claw marks `3.15–3.95s`), banner unfurl/typewriter (`3.55–4.35s`), and name sign reveal + gloss streak (`4.25–6.0s`).
-  - No `requestAnimationFrame`, timers, or unseeded `Math.random()`. `dispose()` releases offscreen canvas resources.
+  - `mount(root, { ticksPerSecond })` initializes the static wooden plank wall on `.bg-canvas` (`960x540`), pre-builds deterministic paper scraps, and returns instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` computes `t = timeTicks / ticksPerSecond` and deterministically evaluates camera push-in (`1 → 1.06`), lamp flicker, sequential sticker pop-outs (eagle `0.45–1.55s`, swallow `1.55–2.35s`, rose `2.35–3.15s`, cat + claw marks `3.15–3.95s`), banner unfurl/typewriter (`3.55–4.35s`), and name sign reveal + gloss streak (`4.25–6.0s`).
+  - No `requestAnimationFrame`, timers, or unseeded `Math.random()`. `dispose({ state })` releases offscreen canvas resources.

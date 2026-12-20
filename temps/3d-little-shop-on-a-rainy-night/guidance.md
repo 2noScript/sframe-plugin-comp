@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 035 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -117,4 +119,4 @@ Mẫu **035 · Quán nhỏ đêm mưa 3D** dài 6 giây (`960×540`, 16:9). Quá
 
 - **Tỷ lệ 9:16 (1080×1920)**: Bầu trời và nhà xa ở 0–10%, mái ngói 10–22%, mặt tiền quán 26–50%, vỉa hè và mặt đường phản chiếu 50–100%; cận cảnh đẩy vào giữ ông chủ ở trung tâm.
 - **Tỷ lệ 16:9 (960×540)**: Bố cục phố đêm mở rộng hai bên với các tòa nhà sáng đèn cửa sổ xa; quán phở ở trục giữa với phản chiếu đối xứng dưới mặt đường bán trong suốt.
-- **Tính tất định (`timeTicks`)**: Vị trí người qua đường, tiến trình dolly-in của camera, chu kỳ nhấp nháy đèn neon, nhịp thở của mèo và hạt mưa xiên tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.
+- **Tính tất định (`timeTicks`)**: Vị trí người qua đường, tiến trình dolly-in của camera, chu kỳ nhấp nháy đèn neon, nhịp thở của mèo và hạt mưa xiên tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose({ state })`.

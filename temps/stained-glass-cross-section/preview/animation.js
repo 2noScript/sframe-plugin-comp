@@ -50,7 +50,7 @@ function drawStainedSlice(ctx, cx, cy, r, angle, alpha) {
   ctx.restore();
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".comp-canvas");
   const fill = root.querySelector(".slider-fill");
   const knob = root.querySelector(".slider-knob");
@@ -124,3 +124,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

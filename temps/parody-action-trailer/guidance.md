@@ -9,6 +9,8 @@ duration_s: 8
 narration: true
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 039 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -123,4 +125,4 @@ Mẫu **039 · Trailer hành động nhại** dài 6 giây (`960×540`, 16:9). T
 
 - **Tỷ lệ 9:16 (1080×1920)**: Hai thanh letterbox 8% trên/dưới, vật thể ngôi sao ở trung tâm 35–65%, lời dẫn trailer ở 68–76%, tiêu đề chrome ở 42–56%.
 - **Tỷ lệ 16:9 (960×540)**: Mở rộng trường tia lửa và bóng xà phòng toàn khung ngang; thanh letterbox 46px trên dưới giữ tỷ lệ điện ảnh, HUD lời dẫn và nút CTA neo vùng an toàn dưới.
-- **Tính tất định (`timeTicks`)**: Biến thiên lửa shader `uTime`, quỹ đạo hạt lửa/bong bóng, góc xoay vật thể, rung máy và chuyển cảnh ở mốc 4,0s tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.
+- **Tính tất định (`timeTicks`)**: Biến thiên lửa shader `uTime`, quỹ đạo hạt lửa/bong bóng, góc xoay vật thể, rung máy và chuyển cảnh ở mốc 4,0s tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose({ state })`.

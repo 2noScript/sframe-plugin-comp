@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 105 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -115,9 +117,9 @@ Each ice cream flavor/product is a 4–5s "act" in the same LED box: the object 
 - Does the street have a wet reflective surface, streetlights and onlooker silhouettes?
 - Does the end frame have a dark pill card with the mascot logo, a white name and a yellow sub-line?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Three.js `PerspectiveCamera(36, 960/540)` frames the night corner building, L-shaped anamorphic LED billboard box, protruding 3D ice-cream cone & scoop breaking past the frame edge, wet street reflection plane, and DOM corner title overlay.
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`960x540`), corner building + LED stage meshes, and returns `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` derives `seconds = timeTicks / ticksPerSecond`, animates the protruding 3D hero object and diagonal camera dolly/orbit deterministically from `seconds`.
-  - `dispose()` traverses the scene to dispose geometries, materials, and renderer. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`960x540`), corner building + LED stage meshes, and returns instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` derives `seconds = timeTicks / ticksPerSecond`, animates the protruding 3D hero object and diagonal camera dolly/orbit deterministically from `seconds`.
+  - `dispose({ state })` traverses the scene to dispose geometries, materials, and renderer. No `requestAnimationFrame` or unseeded randomness.

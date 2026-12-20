@@ -9,6 +9,8 @@ duration_s: 8
 narration: true
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 026 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -137,7 +139,7 @@ Keep the stitched border frame, the felt material, the main character and the ca
 ### Motion & Timing Grammar
 - **Nightfall & courage (`0.4s → 2.85s`)**: Sunset rolls out (`0.4s–2.0s`), lighthouse shuts eyes (`1.4s–2.3s`), then switches on its sweeping beam (`2.35s–2.85s`).
 - **Rescue (`2.5s → 5.7s`)**: Sailboat glides toward the lighthouse while gold stars bloom (`2.9s–3.8s`).
-- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`.
 
 ### Customizable Slots & Invariants
 - **Replaceable**: `nhan_vat_chinh`, `nhan_vat_phu`, `hanh_dong_giup`, and `cau_1..3`.

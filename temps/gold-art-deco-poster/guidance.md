@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 051 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -128,4 +130,4 @@ Mẫu **051 · Áp phích Art Deco vàng kim** dài 6 giây (`960×540`, 16:9). 
 
 - **Tỷ lệ 9:16 (1080×1920)**: Khung viền Art Deco đối xứng dọc, vòm ngọc ở 22–58%, câu chính serif nghiêng ở 62–72%, bảng giá và nút bát giác vàng ở đáy.
 - **Tỷ lệ 16:9 (960×540)**: Mở rộng viền bậc thang 920×504 cân đối quanh trục giữa 480px, giữ vòm ngọc trung tâm và cụm chữ + nút bát giác ở đáy.
-- **Tính tất định (`timeTicks`)**: Rung đồng hồ, độ mở mí mắt, góc xoay tia vàng kim, chu kỳ sao lấp lánh và độ hiện nút CTA tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.
+- **Tính tất định (`timeTicks`)**: Rung đồng hồ, độ mở mí mắt, góc xoay tia vàng kim, chu kỳ sao lấp lánh và độ hiện nút CTA tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose({ state })`.

@@ -4,7 +4,7 @@ const smooth = (a, b, t) => {
   return p * p * (3 - 2 * p);
 };
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const page = root.querySelector(".page-shake");
   const revTitle = root.querySelector(".rev-title");
   const revL1 = root.querySelector(".rev-l1");
@@ -43,3 +43,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

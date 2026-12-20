@@ -10,6 +10,8 @@ narration: false
 blurb: A cardboard car rattles in front of a candy-colored street backdrop; a giant turn arrow bursts out and the car drives onto the UI layer.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 130 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -131,7 +133,7 @@ Each leg (each step/each turn) is a 5–7s scene: the backdrop changes the road 
 - **16:9 Framing (960×540)**: Title at `8.5%`, projection screen at `(175, 104, 610×232)`, car driving onto floor route strip (`y: 345 → 393`), turn card bottom-left, ETA card at `bottom: 4.5%`.
 
 ### Motion & Timing Grammar
-- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Screen road markings, car rattle (`Math.sin(t * 28) * 3.5`), arrow pop, and car exit derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Screen road markings, car rattle (`Math.sin(t * 28) * 3.5`), arrow pop, and car exit derive deterministically from `t = timeTicks / ticksPerSecond`.
 - **Easing**: `easeOutBack` (`c = 1.70158`) for the giant turn arrow burst (`t = 2.6s`), `easeOut` for the car driving off onto the navigation route strip (`t = 3.6–5.1s`).
 
 ### Customizable Slots & Invariants

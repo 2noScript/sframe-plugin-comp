@@ -6,7 +6,7 @@ const ease = (s, a, b) => {
   return p * p * (3 - 2 * p);
 };
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector("[data-stage]");
   const sign = root.querySelector(".brick-sign");
   if (!canvas) throw new Error("Missing Three.js Comp canvas");
@@ -164,3 +164,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

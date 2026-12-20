@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 043 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -127,4 +129,4 @@ Mẫu **043 · HUD camera nhiệt ironbow** dài 6 giây (`960×540`, 16:9). Sha
 
 - **Tỷ lệ 9:16 (1080×1920)**: REC + timecode ở góc trên trái, % và thanh 24 ô ở góc trên phải, hình bóng nhiệt ở giữa khung, chú thích ở đáy khung.
 - **Tỷ lệ 16:9 (960×540)**: Bố cục kính ngắm camera rộng 960×540 với 4 góc chữ L, tâm ngắm ở giữa và khối HUD neo hai góc trên.
-- **Tính tất định (`timeTicks`)**: Giá trị nhiệt `uHeat`, timecode `00:00:SS:FF`, độ sáng 24 ô thanh nhiệt và nhiễu hạt shader tính hoàn toàn từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.
+- **Tính tất định (`timeTicks`)**: Giá trị nhiệt `uHeat`, timecode `00:00:SS:FF`, độ sáng 24 ô thanh nhiệt và nhiễu hạt shader tính hoàn toàn từ `seconds = timeTicks / ticksPerSecond`, có `dispose({ state })`.

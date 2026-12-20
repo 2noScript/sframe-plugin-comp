@@ -6,7 +6,7 @@ const hash = (n) => {
   return x - Math.floor(x);
 };
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const washCanvas = root.querySelector("[data-wash]");
   const ctx = washCanvas?.getContext("2d");
   const inkPaths = Array.from(root.querySelectorAll("[data-ink] path, [data-ink] circle"));
@@ -135,3 +135,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

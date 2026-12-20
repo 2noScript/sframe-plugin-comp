@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 061 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 # 061 · Y2K Glossy Blue Sky (Frutiger Aero)
 
 ## 1. Visual Style & Art Direction
@@ -48,7 +50,7 @@ narration: false
   - **16:9 (960×540)**: Wide rolling hills across full width; bottle centered slightly right or center (`x=50%`, `y=55–98%`), clouds & chrome rings spread laterally (`15%–85%` X) to fill widescreen; glass pill centered at `y=48%` after tilt-up.
 
 ## 4. Motion & Timing Grammar
-- **Deterministic Contract**: `mount(root, { ticksPerSecond, durationTicks })` returns `{ renderFrame({ timeTicks }), dispose() }`. All positions, rotations, scales, and opacities are pure functions of `seconds = timeTicks / ticksPerSecond` (preview `6000ms` compressed choreography, full `8000ms` in production).
+- **Deterministic Contract**: `mount(root, { ticksPerSecond, durationTicks })` returns instance state for `renderFrame({ state, timeTicks, params })`. All positions, rotations, scales, and opacities are pure functions of `seconds = timeTicks / ticksPerSecond` (preview `6000ms` compressed choreography, full `8000ms` in production).
 - **Beat Pacing (6s Preview / 8s Full)**:
   - `0.0–0.6s`: Establishing drift — sun rays rotate (`0.08 rad/s`), clouds & light bands glide, ambient bubbles rise.
   - `0.6–1.2s`: Cap pop — bottle cap launches upward in a parabolic arc (`y - v0*t + 0.5*g*t^2`) with spin; fizz stream shoots from neck.

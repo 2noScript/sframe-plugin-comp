@@ -9,6 +9,8 @@ duration_s: 8
 narration: true
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 059 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -122,4 +124,4 @@ Mẫu **059 · Phông nền anime gió lộng** dài 6 giây (`960×540`, 16:9).
 
 - **Tỷ lệ 9:16 (1080×1920)**: Đồi cỏ ở đáy, khối mây lớn chiếm 40–75% chiều cao, máy quay tilt lên theo máy bay giấy về phía mặt trời, 1 dòng serif mỏng ở dải đáy tím.
 - **Tỷ lệ 16:9 (960×540)**: Mở rộng đồi cỏ lộng gió và cụm mây tích 3 tông sang hai bên khung ngang, giữ dải gradient tím và phụ đề ở đáy.
-- **Tính tất định (`timeTicks`)**: Góc ngước camera `panY`, độ nghiêng ngọn cỏ, phấp phới ruy-băng và quỹ đạo máy bay giấy tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.
+- **Tính tất định (`timeTicks`)**: Góc ngước camera `panY`, độ nghiêng ngọn cỏ, phấp phới ruy-băng và quỹ đạo máy bay giấy tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose({ state })`.

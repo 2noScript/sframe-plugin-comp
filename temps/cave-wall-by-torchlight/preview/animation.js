@@ -13,7 +13,7 @@ const LINES = [
   { start: 4.1, end: 6.1, words: ["The", "first", "movie", "ever", "made."] },
 ];
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const wallCanvas = root.querySelector(".cave-wall");
   const lightCanvas = root.querySelector(".cave-light");
   const wall = createCaveWall(wallCanvas);
@@ -42,3 +42,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

@@ -7,7 +7,7 @@ const smooth = (start, end, t) => {
   return p * p * (3 - 2 * p);
 };
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".ukiyo-canvas");
   const renderer = createWoodblockRenderer(canvas);
   const wave = root.querySelector(".ukiyo-wave");
@@ -52,3 +52,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

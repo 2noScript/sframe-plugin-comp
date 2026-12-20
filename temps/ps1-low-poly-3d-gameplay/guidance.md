@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 094 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -116,9 +118,9 @@ Repeat the gameplay segment for each product or each feature: a 2.5s stage with 
 - Does the board show both its printed face and its dark back as it spins?
 - Does the end frame have a blue dialog box with a white border, a yellow line + a white line and a ▶ arrow?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Sunset gradient sky (`#6A2FB8` → `#E8508F` → `#FF9A3C`) behind a `960x540` low-poly Three.js stage (`antialias: false`, `NearestFilter` 32x32 dithered ground), terracotta buildings (`#C9623A`), gold grind rail (`#E8B21C`), boxy PS1 skater (`#E8405A`/`#5FD6A0`/`#4B4FA8`), octagonal unlock pedestal (`#FFD93A`), and pixel-styled DOM HUD (`SCORE`, `TIME`, `KICKFLIP!`/`+ GRIND RAIL`, `NEW DECK UNLOCKED!`).
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`alpha: true`, `antialias: false`), NearestFilter ground texture, and returns `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` computes `t = timeTicks / ticksPerSecond` and deterministically drives skater kickflip/rail grind (`0.1–4.2s`), unlock pedestal & spinning deck (`4.0–6.0s`), camera pan/zoom, discrete score jumps (`0 → 300 → 1200 → 2900`), trick banner, and dialog slide-up (`4.2–4.7s`).
-  - `dispose()` disposes scene geometries, materials, canvas texture, and renderer. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`alpha: true`, `antialias: false`), NearestFilter ground texture, and returns instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` computes `t = timeTicks / ticksPerSecond` and deterministically drives skater kickflip/rail grind (`0.1–4.2s`), unlock pedestal & spinning deck (`4.0–6.0s`), camera pan/zoom, discrete score jumps (`0 → 300 → 1200 → 2900`), trick banner, and dialog slide-up (`4.2–4.7s`).
+  - `dispose({ state })` disposes scene geometries, materials, canvas texture, and renderer. No `requestAnimationFrame` or unseeded randomness.

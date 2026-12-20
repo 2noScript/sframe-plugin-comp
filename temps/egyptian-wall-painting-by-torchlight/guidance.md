@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 084 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 # 084 · Egyptian Wall Painting by Torchlight
 
 ## 1. Visual Style & Art Direction
@@ -38,7 +40,7 @@ narration: false
   - **16:9 (960×540)**: Wide single tomb register (`y=24–72%`) with all 3 bakers spaced cleanly (`x=22%, 44%, 64%`), cat sneaking in at `x=80%`, cartouche centered at bottom (`y=82%`).
 
 ## 4. Motion & Timing Grammar
-- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. Torch flicker, baker arm cycles, cat sneak, and cartouche reveal derive strictly from `seconds = timeTicks / ticksPerSecond`.
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Torch flicker, baker arm cycles, cat sneak, and cartouche reveal derive strictly from `seconds = timeTicks / ticksPerSecond`.
 - **Beat Pacing (6s Preview / 8s Full)**:
   - `0.0–2.4s`: Bakers mill grain, knead dough, and tend the oven in rhythmic profile cycles under flickering torchlight.
   - `2.4–3.8s`: Striped Egyptian cat sneaks in from the right and snatches a golden loaf while the nearest baker points in alarm.

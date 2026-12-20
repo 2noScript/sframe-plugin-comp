@@ -10,6 +10,8 @@ narration: false
 blurb: A black-and-vermilion lacquer painting, a cracked eggshell moon, a gold-leaf lotus splitting into 3 RGB channels then locking back on the beat.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 112 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -105,9 +107,9 @@ Keep the lacquer ground, gold-line frame and HUD throughout. Each 6–8s scene g
 - At the 5.6s frame is the image cleanly locked, the gold sharp, HUD 04/04?
 - Does the gold serif title have the red/blue offset shadows, all letters intact, nothing overflowing?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Glossy deep vermilion-black lacquer ground (`#5A140C` → `#0B0302`) with double `#B8893A` gold frame, cracked eggshell moon (`#E8DFC6` + `#2A0D08` cracks), and gold-leaf lotus (`#E6B84C` / `#F7D774`) painted on an offscreen `960x540` Canvas2D, sampled by a WebGL2 RGB-split + horizontal scanline shader (`960x540`), with live HUD readouts (`R/G/B` offset + `BEAT LOCK`) and bottom serif title.
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` initializes `.lacquer-canvas` (Canvas2D source) and `.lacquer-shader` (WebGL2 `960x540` texture sampler), returning `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, drives RGB-channel glitch & horizontal band tears (`0.8–4.1s`), locks cleanly back onto beat `04/04` at `4.1s`, and updates HUD text.
-  - `dispose()` frees WebGL texture, buffer, and program. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` initializes `.lacquer-canvas` (Canvas2D source) and `.lacquer-shader` (WebGL2 `960x540` texture sampler), returning instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` derives `t = timeTicks / ticksPerSecond`, drives RGB-channel glitch & horizontal band tears (`0.8–4.1s`), locks cleanly back onto beat `04/04` at `4.1s`, and updates HUD text.
+  - `dispose({ state })` frees WebGL texture, buffer, and program. No `requestAnimationFrame` or unseeded randomness.

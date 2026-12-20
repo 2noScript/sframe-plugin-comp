@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 097 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -117,9 +119,9 @@ Each message (kids' class, evening class, belt exam) is a 2–3s "technique": wi
 - Does the end frame have a slanted navy name plate with an orange shadow, a blue schedule strip and a red seal?
 - Is the symbol character on the flag the same as on the seal?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Sunset sky (`#5FA6E0` → `#F6E3A8` → `#F2C27A`), glowing sun + `#FFF6D8` rays, lilac clouds (`#C8B8E8`), flat purple skyline (`#7A72B8`), rooftop perspective tiles (`#E8C9A0`), vertical navy banner (`#22287A`) at right, cel-shaded martial artist (`#1E2440` outlines, `#4AA8E8` belt/headband) centered at `x: 460`, Canvas2D speed lines (`960x540`), and slanted navy/orange dojo name plate sliding in bottom-left.
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` initializes `.speed-canvas` (`960x540`) and returns `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond` and deterministically drives punch zoom (`0.3–1.6s`), impact star + shockwave (`0.8–1.55s`), jump/high-kick arc (`1.8–3.7s`), landing dust (`3.45–4.3s`), quantized `12fps` speed lines, and dojo plate slide-in (`4.1–4.65s`).
-  - `dispose()` releases canvas resources. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` initializes `.speed-canvas` (`960x540`) and returns instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` derives `t = timeTicks / ticksPerSecond` and deterministically drives punch zoom (`0.3–1.6s`), impact star + shockwave (`0.8–1.55s`), jump/high-kick arc (`1.8–3.7s`), landing dust (`3.45–4.3s`), quantized `12fps` speed lines, and dojo plate slide-in (`4.1–4.65s`).
+  - `dispose({ state })` releases canvas resources. No `requestAnimationFrame` or unseeded randomness.

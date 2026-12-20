@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 081 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 # 081 · Shattered Ceramic Reassembling with 3D Kintsugi Gold
 
 ## 1. Visual Style & Art Direction
@@ -38,7 +40,7 @@ narration: false
   - **16:9 (960×540)**: Bowl centered (`x=50%, y=48%`) with scattered shards spanning `x=25–75%` initially; slanted sunlight from top-left; serif caption anchored cleanly at `y=85%`.
 
 ## 4. Motion & Timing Grammar
-- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. Shard interpolation, gold seam reveal, tea rise, and camera orbit derive strictly from `seconds = timeTicks / ticksPerSecond`.
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Shard interpolation, gold seam reveal, tea rise, and camera orbit derive strictly from `seconds = timeTicks / ticksPerSecond`.
 - **Beat Pacing (6s Preview / 8s Full)**:
   - `0.0–0.6s`: Hook — shattered ceramic bowl shards lie scattered on the dark walnut table.
   - `0.6–2.4s`: Shards lift and fly smoothly back together (`easeOutCubic`) to form the complete bowl.

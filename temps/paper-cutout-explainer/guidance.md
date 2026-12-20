@@ -9,6 +9,8 @@ duration_s: 8
 narration: true
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 011 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -125,7 +127,7 @@ Keep the notebook background, the title strip and the character in the lower zon
 ### Motion & Timing Grammar
 - **Problem setup (`0.4s → 1.65s`)**: Alarm clock pops & shakes (`sin(s * 28) * 4°`), thought bubble bounces in (`1.2s`).
 - **Aha & action (`2.4s → 4.5s`)**: Red stamp slams (`scale 1.75 → 1.0`), handwritten note fades in (`3.1s`), and yellow `TIP` card slides up (`4.0s`).
-- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`.
 
 ### Customizable Slots & Invariants
 - **Replaceable**: `tieu_de_nho`/`tieu_de_lon`, `nhan_vat` pose, `dao_cu_1`/`2`, `con_dau` formula, `chu_viet_tay`, and `meo` tip card.

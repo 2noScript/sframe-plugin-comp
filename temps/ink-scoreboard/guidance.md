@@ -10,6 +10,8 @@ narration: false
 blurb: A TV-style scoreboard on rice paper, a splash of India ink bursts into a giant number.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 124 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -125,7 +127,7 @@ Each idea = a round: the scoreboard stays on top, fresh paper slides up, a new i
 - **16:9 Framing (960×540)**: Headline top-left (`6%`), scoreboard across `top: 24%`, giant ink number centered below at `(485, 365)`, stamp bottom-right (`-8°`).
 
 ### Motion & Timing Grammar
-- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Derive all positions, impact shake, and ink stream dash offsets deterministically from `t = timeTicks / ticksPerSecond`.
+- **Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Derive all positions, impact shake, and ink stream dash offsets deterministically from `t = timeTicks / ticksPerSecond`.
 - **Easing**: `easeOutExpo` (`1 - 2^(-10t)`) for TV scoreboard slide-in, ink burst, and red stamp slam; quadratic gravity `p^2` for falling ink drop.
 - **Impact & Stream**: At `t = 2.6s`, apply damped sinusoidal camera/HUD shake (`Math.sin((t - 2.6) * 85) * 7`); at `t = 3.25s`, animate ink stream upward into Score A cell.
 

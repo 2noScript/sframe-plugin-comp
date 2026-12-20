@@ -10,6 +10,8 @@ narration: false
 blurb: A chat pressed into a fired clay tablet: messages sink into the clay and the "seen" line is carved out by a reed stylus.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 119 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -110,9 +112,9 @@ When the tablet runs out of room, it slides up and a new tablet drops in (like s
 - Is there a row of wedge marks at the top and bottom edges of the tablet?
 - Does the end frame have an engraved CTA and channel name, with text complete and not overflowing?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Three.js `PerspectiveCamera(36, 960/540)` frames an orange-red terracotta clay tablet with raised rim, reed stylus carving engraved chat bubbles & cuneiform wedge marks via Canvas2D texture updates, and a DOM title overlay.
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`960x540`), clay tablet & stylus meshes, and Canvas2D bump/albedo texture, returning `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` derives `seconds = timeTicks / ticksPerSecond`, animates the stylus carving sequential message bubbles and `"Seen"` line, and updates camera angle deterministically.
-  - `dispose()` traverses the scene to dispose geometries, materials, textures, and renderer. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`960x540`), clay tablet & stylus meshes, and Canvas2D bump/albedo texture, returning instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` derives `seconds = timeTicks / ticksPerSecond`, animates the stylus carving sequential message bubbles and `"Seen"` line, and updates camera angle deterministically.
+  - `dispose({ state })` traverses the scene to dispose geometries, materials, textures, and renderer. No `requestAnimationFrame` or unseeded randomness.

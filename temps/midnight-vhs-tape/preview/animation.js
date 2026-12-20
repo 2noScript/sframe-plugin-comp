@@ -13,7 +13,7 @@ const LINES = [
   { start: 3.1, end: 4.3, text: "…DON'T look away." },
 ];
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".vhs-shader");
   const shader = mountShader(canvas);
   const house = root.querySelector(".vhs-house");
@@ -64,3 +64,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

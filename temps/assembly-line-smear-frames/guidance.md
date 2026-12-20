@@ -10,6 +10,8 @@ narration: false
 blurb: Animated objects stretched into long multi-eyed smears on a conveyor belt, shooting through 3 dashboard columns then snapping back to the standard shape.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 133 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -134,7 +136,7 @@ Each process step is a station (add a column or slide the dashboard left to reve
 - **16:9 Framing (960×540)**: Title at `9.5%`, 3 columns across `y: 126..280`, conveyor belt at `y: 394`, bottom throughput bar at `bottom: 4.5%`.
 
 ### Motion & Timing Grammar
-- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Conveyor stripe offset, column bezier bulge, smear stretch, and snap-back derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Conveyor stripe offset, column bezier bulge, smear stretch, and snap-back derive deterministically from `t = timeTicks / ticksPerSecond`.
 - **Easing**: `easeOut` for throughput progress bar; `easeOutBack` (`c = 1.70158`) when the stretched smear snaps back into a crisp rounded square on the belt at `t = 3.4s`.
 
 ### Customizable Slots & Invariants

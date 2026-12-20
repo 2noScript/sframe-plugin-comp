@@ -49,7 +49,7 @@ function drawDashboardCol(ctx, x, y, w, h, head, val, chip, chipColor, bulge) {
   ctx.restore();
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".comp-canvas");
   const barFill = root.querySelector(".bar-fill");
   if (!canvas || !barFill) throw new Error("Missing Smear Line elements");
@@ -168,3 +168,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

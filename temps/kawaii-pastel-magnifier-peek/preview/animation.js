@@ -11,7 +11,7 @@ const LINES = [
   { start: 4.1, end: 6.1, words: ["and", "it", "even", "helps", "them", "heal!"] },
 ];
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const cat = root.querySelector(".kawaii-cat");
   const eyesOpen = root.querySelector(".eyes-open");
   const eyesHappy = root.querySelector(".eyes-happy");
@@ -66,3 +66,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

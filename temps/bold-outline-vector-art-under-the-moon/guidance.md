@@ -9,6 +9,8 @@ duration_s: 8
 narration: true
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 086 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 # 086 · Bold-Outline Vector Art Under the Moon
 
 ## 1. Visual Style & Art Direction
@@ -39,7 +41,7 @@ narration: true
   - **16:9 (960×540)**: Full moon at upper-left (`x=24%, y=26%`); sleeping town across lower-midground (`y=56–80%`); foreground windowsill & alebrije on right (`x=72%, y=68%`), flying smoothly over the town (`1.8–3.8s`); lullaby caption centered at bottom (`y=86%`).
 
 ## 4. Motion & Timing Grammar
-- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. Color burst, wing flap, flight arc, and marigold petal drift derive strictly from `seconds = timeTicks / ticksPerSecond`.
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Color burst, wing flap, flight arc, and marigold petal drift derive strictly from `seconds = timeTicks / ticksPerSecond`.
 - **Beat Pacing (6s Preview / 8s Full)**:
   - `0.0–1.0s`: Quiet moonlit town; dull-wood alebrije sleeps peacefully on the windowsill.
   - `1.0–1.8s`: Eyes snap open; vivid magenta, cyan, and gold folk patterns burst across its wings.

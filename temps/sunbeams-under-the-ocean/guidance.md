@@ -9,6 +9,8 @@ duration_s: 8
 narration: true
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 002 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -101,7 +103,7 @@ Keep the water background, sunbeams, bottom wave strip and subtitle style throug
 
 ## 12. Self-check
 - Run `sframe fingerprint preview` and `sframe validate-comp preview --json`.
-- Verify `renderFrame({ timeTicks })` is 100% deterministic across seeks and `dispose()` cleans up WebGL2 buffers and programs.
+- Verify `renderFrame({ state, timeTicks, params })` is 100% deterministic across seeks and `dispose({ state })` cleans up WebGL2 buffers and programs.
 
 ## 13. AI Style & Reproduction Spec
 ### Visual Style & Art Direction
@@ -125,7 +127,7 @@ Keep the water background, sunbeams, bottom wave strip and subtitle style throug
 ### Motion & Timing Grammar
 - **Whale glide**: Smooth horizontal drift (`mix(548, 438, smooth(0, 6, s))`) + gentle vertical sine bobbing (`±9px`) and pitch (`±2.2°`).
 - **Acoustic rings**: 3 staggered rings cycling phase `(s * 0.42 + i / 3) % 1` from `r=18` to `r=143` with sinusoidal fade-in/out; `12 Hz` badge rides the lead ring.
-- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }` with all shader uniforms, SVG transforms, waveform paths, and word opacities derived from `s = timeTicks / ticksPerSecond`.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })` with all shader uniforms, SVG transforms, waveform paths, and word opacities derived from `s = timeTicks / ticksPerSecond`.
 
 ### Customizable Slots & Invariants
 - **Replaceable**: `nhan_vat_chinh` (marine creature), `nhan_vat_phu` (distant silhouettes), `nhan_song` (frequency/metric tag), and `cau_1`..`cau_ket` poetic lines.

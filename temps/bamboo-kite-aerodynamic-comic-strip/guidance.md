@@ -10,6 +10,8 @@ narration: false
 blurb: An orange bamboo-frame kite flies through three vertical comic panels, airflow lines swirl around it and then pull the whole page into a ribbon.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 117 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -104,9 +106,9 @@ Every 3 ideas = one 3-panel page; when the page ends, the kite pulls the page in
 - Does the tilted yellow title box have a solid black shadow and an orange-red line 2?
 - Does the end frame have the CTA and channel name inside the black-outlined block?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Cream halftone-dotted comic paper (`#F4E9CF`) on Canvas2D (`960x540`), 3 black-bordered (`6px #111111`) horizontal comic panels (`WIND`, `PRESSURE`, `LIFT OFF`), an orange bamboo-slat kite (`#F06424`) with flute (`sáo`) flying diagonally across all 3 panels trailed by Canvas2D aerodynamic airflow waves, `"ZOOM!"` starburst (`3.35–3.85s`), `"IT FLIES!"` speech bubble (`4.0–4.55s`), and top header (`"How do kites fly?"`).
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` initializes `.kite-canvas` (`960x540`) and returns `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, interpolates kite coordinates & tilt (`0.25–4.4s`), renders dynamic airflow waves around the kite, pops `"ZOOM!"` and speech bubble, and keeps all motion 100% deterministic.
-  - `dispose()` releases offscreen halftone canvas. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` initializes `.kite-canvas` (`960x540`) and returns instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` derives `t = timeTicks / ticksPerSecond`, interpolates kite coordinates & tilt (`0.25–4.4s`), renders dynamic airflow waves around the kite, pops `"ZOOM!"` and speech bubble, and keeps all motion 100% deterministic.
+  - `dispose({ state })` releases offscreen halftone canvas. No `requestAnimationFrame` or unseeded randomness.

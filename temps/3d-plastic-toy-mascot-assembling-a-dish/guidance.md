@@ -9,6 +9,8 @@ duration_s: 8
 narration: true
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 068 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 # 068 · 3D Plastic Toy Mascot Assembling a Dish
 
 ## 1. Visual Style & Art Direction
@@ -39,7 +41,7 @@ narration: true
   - **16:9 (960×540)**: Mascot positioned at `x=32%, y=62%` tossing pizza up toward center-right (`x=60%, y=44%`), leaving clean room for toppings to fly in from both sides and karaoke title at bottom-center (`y=82–93%`).
 
 ## 4. Motion & Timing Grammar
-- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. All toss arcs, ingredient trajectories, spin angles, and karaoke bounces derive strictly from `seconds = timeTicks / ticksPerSecond`.
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. All toss arcs, ingredient trajectories, spin angles, and karaoke bounces derive strictly from `seconds = timeTicks / ticksPerSecond`.
 - **Beat Pacing (6s Preview / 8s Full)**:
   - `0.0–1.2s`: Mascot bounces playfully in its espresso cups and tosses the pizza dough upward in a crisp arc.
   - `1.2–3.8s`: Dough hovers and spins in mid-air while tomato sauce, cheese, pepperoni, and basil leaves zoom in sequentially (`stagger 0.28s`) and snap onto the crust.

@@ -5,7 +5,7 @@ const easeOutBack = (t) => {
   return 1 + (c + 1) * x * x * x + c * x * x;
 };
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".comp-canvas");
   const stickers = Array.from(root.querySelectorAll(".sticker"));
   const headline = root.querySelector(".headline-card");
@@ -85,3 +85,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

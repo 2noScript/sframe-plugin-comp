@@ -39,7 +39,7 @@ function boilCircle(ctx, cx, cy, r, q, seed) {
   ctx.stroke();
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".doodle-canvas");
   const ctx = canvas.getContext("2d");
   const note = root.querySelector(".doodle-note");
@@ -155,3 +155,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

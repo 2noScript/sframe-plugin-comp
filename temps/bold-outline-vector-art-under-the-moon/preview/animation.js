@@ -76,7 +76,7 @@ function drawAlebrije(ctx, x, y, colorMix, wingFlap, awake) {
   ctx.restore();
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".moon-canvas");
   const ctx = canvas.getContext("2d");
   const words = Array.from(root.querySelectorAll(".moon-caption span"));
@@ -176,3 +176,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 074 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 # 074 · Copper Art Deco Corridor
 
 ## 1. Visual Style & Art Direction
@@ -37,7 +39,7 @@ narration: false
   - **16:9 (960×540)**: Wide symmetrical Neo Deco corridor (`fov 42`) with flanking bottle shelves; coupe glass & pour at center foreground (`0–2.4s`), then camera pulls back smoothly through the arches (`2.4–4.8s`) as the gold fan crest locks in at bottom-center.
 
 ## 4. Motion & Timing Grammar
-- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. Shaker tilt, golden pour stream, and symmetrical camera pullback derive strictly from `seconds = timeTicks / ticksPerSecond`.
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Shaker tilt, golden pour stream, and symmetrical camera pullback derive strictly from `seconds = timeTicks / ticksPerSecond`.
 - **Beat Pacing (6s Preview / 8s Full)**:
   - `0.0–2.2s`: Close-up on the copper shaker pouring a glowing golden cocktail into the coupe glass.
   - `2.2–4.6s`: Camera glides backward down the symmetrical marble-and-brass corridor toward the blazing golden arch.

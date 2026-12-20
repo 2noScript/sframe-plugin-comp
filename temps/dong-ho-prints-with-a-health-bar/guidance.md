@@ -10,6 +10,8 @@ narration: false
 blurb: A Dong Ho woodblock print on diep paper turned into an RPG screen: an HP bar, a dialogue box, a red quest-complete seal.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 127 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -134,7 +136,7 @@ Each quest is 1 scene of 6–8s with a different Dong Ho animal (pig, rooster, c
 - **16:9 Framing (960×540)**: RPG HUD at `top: 5.5%`, centered pig at `(480, 295)`, tilted seal at `(650, 238)`, dialogue box at `bottom: 5.5%`.
 
 ### Motion & Timing Grammar
-- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Derive typewriter dialogue, coin drops, EXP fill, and sheen sweep deterministically from `t = timeTicks / ticksPerSecond`.
+- **Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Derive typewriter dialogue, coin drops, EXP fill, and sheen sweep deterministically from `t = timeTicks / ticksPerSecond`.
 - **Easing**: `easeOut` for EXP bar fill, `easeOutExpo` for the red seal stamp slam (`scale 1.45 → 1`), `Math.abs(Math.sin(t * 4.2))` for cheerful character bounce.
 
 ### Customizable Slots & Invariants

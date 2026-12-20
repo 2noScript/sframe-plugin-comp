@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 090 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 # 090 · Rainbow Neon Chicha Poster
 
 ## 1. Visual Style & Art Direction
@@ -37,7 +39,7 @@ narration: false
   - **16:9 (960×540)**: Main black chicha poster centered-left (`x=10–72%`), secondary angled flyer on right (`x=64–92%`), rainbow neon headline pulsing in center, yellow info band spanning cleanly along bottom (`y=79–93%`).
 
 ## 4. Motion & Timing Grammar
-- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. Poster slam, beat bounce (`abs(sin(s * 7.5))`), rainbow hue shift, and info-band slide derive strictly from `seconds = timeTicks / ticksPerSecond`.
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Poster slam, beat bounce (`abs(sin(s * 7.5))`), rainbow hue shift, and info-band slide derive strictly from `seconds = timeTicks / ticksPerSecond`.
 - **Beat Pacing (6s Preview / 8s Full)**:
   - `0.0–0.8s`: Velvet-black chicha poster slams onto the brick wall (`scale 1.25 → 1.0`).
   - `0.8–2.6s`: Rainbow neon block lettering bounces rhythmically to the beat while fluorescent hues shift across the letters.

@@ -6,7 +6,7 @@ const hash = (n) => {
   return x - Math.floor(x);
 };
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const noiseCanvas = root.querySelector("[data-noise]");
   const nctx = noiseCanvas?.getContext("2d");
   const svg = root.querySelector(".comp-template-scene");
@@ -85,3 +85,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

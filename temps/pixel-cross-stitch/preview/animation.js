@@ -15,7 +15,7 @@ const SPRITE = [
 
 const COLORS = { "1": "#f28aa8", "2": "#8c2f4b", "3": "#2a1a1f" };
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".comp-canvas");
   const stitchTag = root.querySelector(".stitch-tag");
   const rewardPop = root.querySelector(".reward-pop");
@@ -123,3 +123,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

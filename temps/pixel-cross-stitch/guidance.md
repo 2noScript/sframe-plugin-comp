@@ -10,6 +10,8 @@ narration: false
 blurb: A wooden embroidery hoop over cream fabric, a needle pulling thread to stitch cross-stitches one by one into an 8-bit sprite, then the character steps out.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 142 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -132,7 +134,7 @@ Each idea is one piece of embroidery (5–7s): stitch the lettering → stitch t
 - **16:9 Framing (960×540)**: Title at `5%`, hoop centered at `(480, 304)`, STITCH tag bottom-left, reward pop top-right.
 
 ### Motion & Timing Grammar
-- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Stitch count, needle position, pixel freeze, and sprite hop derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Stitch count, needle position, pixel freeze, and sprite hop derive deterministically from `t = timeTicks / ticksPerSecond`.
 - **Easing**: Linear deterministic cell-by-cell stitching (`0.3–3.7s`), `easeOut` pixel freeze (`3.9s`), and `Math.abs(Math.sin(t * 5)) * 18` hop.
 
 ### Customizable Slots & Invariants

@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 067 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 # 067 · Bouncy Wobbling Translucent 3D Jelly
 
 ## 1. Visual Style & Art Direction
@@ -39,7 +41,7 @@ narration: false
   - **16:9 (960×540)**: Wide studio stage (`fov 36`); hero peach ring centered at `x=50%, y=52%`, flanked by bouncing gummy bears (`x=28%, 72%`) and translucent jelly cubes; title & pill anchored cleanly at top-left (`7%, 9%`).
 
 ## 4. Motion & Timing Grammar
-- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. All squash-and-stretch (`scaleY = 1 + amp * sin(w * t)`, `scaleXZ = 1 / sqrt(scaleY)`), parabolic bounces, and camera orbit are pure functions of `seconds = timeTicks / ticksPerSecond`.
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. All squash-and-stretch (`scaleY = 1 + amp * sin(w * t)`, `scaleXZ = 1 / sqrt(scaleY)`), parabolic bounces, and camera orbit are pure functions of `seconds = timeTicks / ticksPerSecond`.
 - **Beat Pacing (6s Preview / 8s Full)**:
   - `0.0–1.5s`: Translucent jelly cubes & gummy bears bounce in place with juicy volume-preserving squash-and-stretch.
   - `1.5–3.2s`: Hero sugar-coated peach gummy ring rolls in from the left, hops in a decaying bounce arc, and lands center stage with damped jelly wobble (`exp(-d * t) * sin(w * t)`).

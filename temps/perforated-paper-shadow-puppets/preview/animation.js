@@ -6,7 +6,7 @@ const hash = (n) => {
   return x - Math.floor(x);
 };
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const hero = root.querySelector("[data-puppet-hero]");
   const heroArm = root.querySelector("[data-hero-arm]");
   const bird = root.querySelector("[data-puppet-bird]");
@@ -110,3 +110,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

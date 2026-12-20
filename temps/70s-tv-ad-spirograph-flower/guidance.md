@@ -9,6 +9,8 @@ duration_s: 8
 narration: true
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 075 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 # 075 · 70s TV Ad Spirograph Flower
 
 ## 1. Visual Style & Art Direction
@@ -40,7 +42,7 @@ narration: true
   - **16:9 (960×540)**: Wide gingham tabletop; drawing sheet & spirograph flower centered (`x=50%, y=48%`); bouncing 70s bubble title above/left (`y=10%`) and slogan centered cleanly at bottom (`y=86%`).
 
 ## 4. Motion & Timing Grammar
-- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. Curve progress `thetaMax`, gear orbit angle, sparkle pulse, and bubble bounce derive strictly from `seconds = timeTicks / ticksPerSecond`.
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Curve progress `thetaMax`, gear orbit angle, sparkle pulse, and bubble bounce derive strictly from `seconds = timeTicks / ticksPerSecond`.
 - **Beat Pacing (6s Preview / 8s Full)**:
   - `0.0–3.2s`: Toothed plastic gear orbits smoothly around the paper ring, drawing multi-colored hypotrochoid flower loops in real time.
   - `3.2–4.2s`: Tablecloth dims into a warm 70s spotlight; the finished spirograph flower radiates with 4-point sparkles.

@@ -10,6 +10,8 @@ narration: false
 blurb: A verdigris bronze drum face spins while an orange bullet storm, bullet-hell style, freezes into a bronze star.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 126 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -129,7 +131,7 @@ Each 6–8s "round" is a level: change `vong`, change the firing pattern (spiral
 - **16:9 Framing (960×540)**: Drum centered at `(480, 286)`, top HUD at `4.5%`, milestone banner at `56%`, bottom progress bar at `4.5%` from bottom.
 
 ### Motion & Timing Grammar
-- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. All ring angles, bullet positions, and star bursts derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. All ring angles, bullet positions, and star bursts derive deterministically from `t = timeTicks / ticksPerSecond`.
 - **Easing**: `easeOut` for bullet inward pull and shockwave ring; `easeOutBack` (`c = 1.70158`) for the 14-point star and milestone banner pop.
 - **Counter-Rotation**: Alternate drum ring angular velocities (`+0.35`, `-0.28`, `+0.18` rad/s) until `freezeT`, then freeze and implode into the central star.
 

@@ -9,6 +9,8 @@ duration_s: 3
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 147 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. Intent
@@ -60,11 +62,31 @@ Adapt these files to the requested content, size, and duration. Run `sframe fing
 
 ```html
 <!doctype html>
-<template data-clip-kind="comp" data-clip-name="Paper Lighthouse" data-clip-duration-ms="3000">
-  <link rel="stylesheet" href="./style.css">
+<html><head>
+  <meta charset="utf-8">
+  <script data-sframe-player src="https://cdn.jsdelivr.net/gh/2noScript/sframe-sdk@v0.1.0-dev.0/dist/sframe-sdk.min.js" integrity="sha256-URzZo1HO/yQEeZaZLYuQ+mGCB9T2BTDNCNFHZEKFgPk=" crossorigin="anonymous"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.min.js",
+        "paperkit-3d": "https://cdn.jsdelivr.net/gh/2noScript/papercraft@30e9aaff8aa244e2237f3ea8921952dcd2e8cda8/skills/papercraft/assets/lib/paperkit-3d.js"
+      },
+      "integrity": {
+        "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.min.js": "sha256-hrzuJItk9EvPwjwzGudGGQYZV9WcqwQBcdy2+1kAvrY=",
+        "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.core.min.js": "sha256-Dp3SeT4B0NnrTyqwC0/83USIJ16+vuXDH6jTR7wp8L8=",
+        "https://cdn.jsdelivr.net/gh/2noScript/papercraft@30e9aaff8aa244e2237f3ea8921952dcd2e8cda8/skills/papercraft/assets/lib/paperkit-2d.js": "sha256-h331FaoKKE0K+Mi3s/Eb93g0NzLgDZIbX33rb93Zi/E=",
+        "https://cdn.jsdelivr.net/gh/2noScript/papercraft@30e9aaff8aa244e2237f3ea8921952dcd2e8cda8/skills/papercraft/assets/lib/paperkit-3d.js": "sha256-YsTWOgU7iIz1ssNDAHs+sTYU6XbacZ/3/KdONNJD6aA=",
+        "https://cdn.jsdelivr.net/gh/2noScript/papercraft@30e9aaff8aa244e2237f3ea8921952dcd2e8cda8/skills/papercraft/assets/lib/paper-motion.js": "sha256-hPGLuuI6RxI/gj12/m9Y3huD/Y3OzmR3AV+gPJWg5sY="
+      }
+    }
+  </script>
+  <link rel="stylesheet" data-clip-style href="./style.css">
+  <script type="module" data-clip-entry src="./animation.js"></script>
+</head><body>
+<main data-clip-api="1" data-clip-fingerprint="sha256:a4351c62f3b831dea28dc8b261a48db43bc0eb420f77426e7ea2483500eca3ea" data-clip-kind="comp" data-clip-name="Paper Lighthouse" data-clip-duration-ms="3000" data-clip-width="960" data-clip-height="540">
   <canvas class="paper-stage" width="640" height="360" aria-hidden="true"></canvas>
-  <script type="module" src="./animation.js"></script>
-</template>
+</main>
+</body></html>
 ```
 
 **style.css**
@@ -89,7 +111,7 @@ function ease(time, start, duration) {
   return progress * progress * (3 - 2 * progress);
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".paper-stage");
   if (!canvas) throw new Error("Missing Papercraft canvas");
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
@@ -147,6 +169,13 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});
 ```
 
 </details>
@@ -224,7 +253,7 @@ Capture before the first fold, midway through each reveal, and at the hold. Chec
 - **9:16 & 16:9 Framing**: Three.js `PerspectiveCamera` framed 3/4 above the pop-up crease so both the base fold and vertical hero silhouette read clearly.
 
 ### Motion & Timing Grammar
-- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. All hinge fold angles (`0° → 90°`) and camera moves derive deterministically from `timeTicks / ticksPerSecond` and dispose Three.js resources on `dispose()`.
+- **Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. All hinge fold angles (`0° → 90°`) and camera moves derive deterministically from `timeTicks / ticksPerSecond` and dispose Three.js resources on `dispose({ state })`.
 - **Sequencing**: Base hills unfold first (`0–1.2s`), followed by the hero tower unfolding from its crease (`1.0–2.4s`) with smooth ease-out damping.
 
 ### Customizable Slots & Invariants

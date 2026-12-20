@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 040 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -119,4 +121,4 @@ Mẫu **040 · Tranh khắc lino ba màu** dài 6 giây (`960×540`, 16:9). Bả
 
 - **Tỷ lệ 9:16 (1080×1920)**: Nhân vật ở nửa dưới, bao cát treo từ mép trên, dấu chữ slab đỏ ở 15–26%, băng giấy thử thách ở 74–84%, tia áp phích tỏa từ tâm cửa sổ.
 - **Tỷ lệ 16:9 (960×540)**: Đặt võ sĩ bên trái và bao cát bên phải trên nền tường gạch khắc nét ngang, dấu chữ slab đỏ neo phía trên và băng thử thách ở đáy khung.
-- **Tính tất định (`timeTicks`)**: Cú đấm, góc lắc bao cát, chớp đảo màu CSS custom property `--bg`/`--ink`, rung khung và góc xoay tia áp phích tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.
+- **Tính tất định (`timeTicks`)**: Cú đấm, góc lắc bao cát, chớp đảo màu CSS custom property `--bg`/`--ink`, rung khung và góc xoay tia áp phích tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose({ state })`.

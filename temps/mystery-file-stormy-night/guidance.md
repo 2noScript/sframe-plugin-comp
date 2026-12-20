@@ -9,6 +9,8 @@ duration_s: 8
 narration: true
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 004 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -101,7 +103,7 @@ Keep the file label, the year + coordinates at the top and the rain/mist layer t
 
 ## 12. Self-check
 - Run `sframe fingerprint preview` and `sframe validate-comp preview --json`.
-- Verify lightning flash, ship pitch, clue leader lines, typewriter cursor, and red stamp slam are deterministic from `timeTicks` and `dispose()` cleans up WebGL2.
+- Verify lightning flash, ship pitch, clue leader lines, typewriter cursor, and red stamp slam are deterministic from `timeTicks` and `dispose({ state })` cleans up WebGL2.
 
 ## 13. AI Style & Reproduction Spec
 ### Visual Style & Art Direction
@@ -122,7 +124,7 @@ Keep the file label, the year + coordinates at the top and the rain/mist layer t
 ### Motion & Timing Grammar
 - **Ship & waves**: Continuous sine pitch (`±2.8°`) and heave (`±6px`) synchronized with horizontal wave drift.
 - **Investigative beats**: Typewriter characters (`0.24s/char`) → Clue 1 (`1.6s`) → Clue 2 (`2.8s`) → Lightning flash (`4.1s`, Gaussian `σ=0.11s`) → Stamp slam (`4.35s`, `scale 1.85 → 1.0`).
-- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`.
 
 ### Customizable Slots & Invariants
 - **Replaceable**: `nhan_ho_so`, `moc_nam`, `toa_do`, `vat_the` silhouette, `manh_moi` callouts, `con_dau`, and `loi_doc`.

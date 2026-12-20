@@ -3,7 +3,7 @@ function reveal(seconds, start, duration) {
   return 1 - (1 - progress) ** 3;
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const glow = root.querySelector(".motion-title__glow");
   const eyebrow = root.querySelector(".motion-title__eyebrow");
   const rule = root.querySelector(".motion-title__rule");
@@ -32,3 +32,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

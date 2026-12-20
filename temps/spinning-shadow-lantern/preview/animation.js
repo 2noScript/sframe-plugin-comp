@@ -47,7 +47,7 @@ function drawSilhouette(ctx, kind, x, y, scale, alpha, blurPx) {
   ctx.restore();
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".comp-canvas");
   const pills = Array.from(root.querySelectorAll(".ms-pill"));
   if (!canvas || pills.length === 0) throw new Error("Missing Lantern elements");
@@ -154,3 +154,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

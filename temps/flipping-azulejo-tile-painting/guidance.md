@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 031 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -113,4 +115,4 @@ Mẫu **031 · Tường gạch men lật** dài 6 giây (`960×540`, 16:9). Các
 
 - **Tỷ lệ 9:16 (1080×1920)**: Khung viền hoa văn dây leo chiếm 9% hai bên, cartouche ở 6–19% trên cùng, tranh cửa sổ vòm ở 20–78%, băng định nghĩa ở 80–90%.
 - **Tỷ lệ 16:9 (960×540)**: Lưới gạch 12×7 phủ toàn khung, viền ngoài đứng yên, 10×5 ô giữa lật theo sóng cột; cartouche neo mép trên và băng định nghĩa neo mép dưới không che nhân vật.
-- **Tính tất định (`timeTicks`)**: Toàn bộ góc lật `rotation.y`, chữ gõ dần, vệt sáng men và vị trí camera tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`; không dùng `requestAnimationFrame`, timer hay random không seed, và giải phóng tài nguyên trong `dispose()`.
+- **Tính tất định (`timeTicks`)**: Toàn bộ góc lật `rotation.y`, chữ gõ dần, vệt sáng men và vị trí camera tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`; không dùng `requestAnimationFrame`, timer hay random không seed, và giải phóng tài nguyên trong `dispose({ state })`.

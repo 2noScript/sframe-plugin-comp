@@ -10,6 +10,8 @@ narration: false
 blurb: A silver pin surface in relief under a sonar ring; each hit target adds orange points, then the pins build up into a number.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 115 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -102,9 +104,9 @@ Keep the pinscreen, frame, sonar and HUD strip throughout; HUD points accumulate
 - Does the 6.9s frame have a giant raised-pin number at the center?
 - Does the bottom HUD strip show orange score and teal targets; is the title complete and not overflowing?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Silver-gray pinscreen grid (`#CFD4D8`, pin heads `#E3E7EA` / `#AEB5BA` with `#14191D` relief shadows) rendered on Canvas2D (`960x540`), overlaid by a WebGL2 rotating teal sonar sweep beam (`#0D7F78`) inside concentric sonar rings, 5 orange hit targets (`#FF6A1A`), raised-pin `"7"` relief (`3.8–4.7s`), top arcade HUD (`SCORE` / `TARGETS`), and bottom title pill (`"Your wallet has how many leaks?"`).
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` initializes `.pin-canvas` (Canvas2D `960x540`) and `.sonar-shader` (WebGL2 `960x540`), returning `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, rotates the sonar beam (`2.2 rad/s`), reveals orange targets sequentially, raises the `"7"` pin relief (`3.8–4.7s`), and updates HUD counters.
-  - `dispose()` frees WebGL buffer and program. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` initializes `.pin-canvas` (Canvas2D `960x540`) and `.sonar-shader` (WebGL2 `960x540`), returning instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` derives `t = timeTicks / ticksPerSecond`, rotates the sonar beam (`2.2 rad/s`), reveals orange targets sequentially, raises the `"7"` pin relief (`3.8–4.7s`), and updates HUD counters.
+  - `dispose({ state })` frees WebGL buffer and program. No `requestAnimationFrame` or unseeded randomness.

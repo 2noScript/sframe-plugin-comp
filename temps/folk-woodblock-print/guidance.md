@@ -9,6 +9,8 @@ duration_s: 8
 narration: true
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 025 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -131,7 +133,7 @@ Keep the vertical title card, the caption card, the sea and the paper grain thro
 ### Motion & Timing Grammar
 - **Wave-to-dragon morph (`0.1s → 3.4s`)**: Great wave swells (`0.1s–2.0s`), then fades as the sea dragon rises from the foam (`2.1s–3.1s`) and lifts the boat before diving (`4.7s–5.7s`).
 - **Sunset shift (`3.4s → 5.4s`)**: Sky warms into peach-gold as the crimson sun rises behind the mountain.
-- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`.
 
 ### Customizable Slots & Invariants
 - **Replaceable**: `tieu_de_dung`, `nhan_phu_dung`, `con_dau`, `nhan_vat`, `sinh_vat`, and `cau_1`/`cau_2`.

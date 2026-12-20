@@ -580,7 +580,7 @@ function makeWoodTexture(base = "#8c572e", seam = "#5c3416") {
   return tex;
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".village-story__stage");
   if (!canvas) throw new Error("Missing stage canvas");
   const captionEl = root.querySelector(".village-story__caption");
@@ -891,3 +891,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

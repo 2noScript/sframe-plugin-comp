@@ -6,7 +6,7 @@ const smooth = (a, b, t) => {
   return p * p * (3 - 2 * p);
 };
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const srcCanvas = root.querySelector(".lacquer-canvas");
   const paint = mountCanvas(srcCanvas);
   const shader = mountShader(root.querySelector(".lacquer-shader"), srcCanvas);
@@ -32,3 +32,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

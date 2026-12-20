@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 062 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 # 062 · 3-Color Risograph Poster
 
 ## 1. Visual Style & Art Direction
@@ -38,7 +40,7 @@ narration: false
   - **16:9 (960×540)**: Split widescreen poster — misregistered title & yellow slab on left (`6–42%` X), turntable & twin speakers on right (`46–94%` X).
 
 ## 4. Motion & Timing Grammar
-- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. All transforms, platter rotation, tonearm angle, and note positions derive strictly from `seconds = timeTicks / ticksPerSecond`.
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. All transforms, platter rotation, tonearm angle, and note positions derive strictly from `seconds = timeTicks / ticksPerSecond`.
 - **Beat Pacing (6s Preview / 8s Full)**:
   - `0.0–1.4s`: Vinyl record slides smoothly (`easeOutCubic`) out of the `"A"` sleeve onto the platter spindle.
   - `1.4–2.2s`: Tonearm swings inward (`26°` arc) and drops onto the outer groove.

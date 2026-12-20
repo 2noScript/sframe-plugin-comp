@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 022 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -135,7 +137,7 @@ Keep the OSD, the continuously running clock, the VHS layer and the subtitle sty
 ### Motion & Timing Grammar
 - **Digital zoom (`0.4s → 4.3s`)**: House scales `1.0 → 1.38` as the attic light snaps on (`1.6s`) and reveals the silhouette (`2.0s`).
 - **Glitch & cut (`3.7s → 4.4s`)**: Tracking tear + snow spikes (`3.7s–4.35s`), followed by a hard cut to the Emergency Alert screen (`4.4s`).
-- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`.
 
 ### Customizable Slots & Invariants
 - **Replaceable**: `so_bang`, `gio_bat_dau`, `ngay`, `dia_diem` silhouette, `phu_de_1..3`, `canh_bao_*`, and `am_thanh_ket`.

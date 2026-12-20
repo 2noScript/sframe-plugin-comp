@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 021 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -138,7 +140,7 @@ Keep the sky-hills-flowers background, brand tag and chart card throughout. Each
 ### Motion & Timing Grammar
 - **Growth & morph (`0.1s → 3.0s`)**: Tree grows (`0.1s–2.0s`), shrinks as house pops (`2.3s–3.0s`), doorway glows, and key arcs to the couple (`3.2s–4.3s`).
 - **Rate step-down (`0.3s → 3.4s`)**: 7 bars scale up sequentially as rate interpolates `9.5% → 8.0%`.
-- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`.
 
 ### Customizable Slots & Invariants
 - **Replaceable**: `ten_thuong_hieu`, `tieu_de_1`/`2`, `nhan_bieu_do`, `chi_so_dau`/`cuoi`, `khoan_tra_cu`/`moi`, `chenh_lech`, and `cta`.

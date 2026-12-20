@@ -26,7 +26,7 @@ function dab(ctx, x, y, w, h, rot, color) {
   ctx.restore();
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".imp-canvas");
   const ctx = canvas.getContext("2d");
   const sign = root.querySelector(".imp-sign");
@@ -122,3 +122,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

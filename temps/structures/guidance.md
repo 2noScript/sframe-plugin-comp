@@ -9,6 +9,8 @@ duration_s: 5
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 148 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. Intent
@@ -69,11 +71,31 @@ Adapt these files to the requested content, size, and duration. Run `sframe fing
 
 ```html
 <!doctype html>
-<template data-clip-kind="comp" data-clip-name="Folded Forms" data-clip-duration-ms="5000">
-  <link rel="stylesheet" href="./style.css">
+<html><head>
+  <meta charset="utf-8">
+  <script data-sframe-player src="https://cdn.jsdelivr.net/gh/2noScript/sframe-sdk@v0.1.0-dev.0/dist/sframe-sdk.min.js" integrity="sha256-URzZo1HO/yQEeZaZLYuQ+mGCB9T2BTDNCNFHZEKFgPk=" crossorigin="anonymous"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.min.js",
+        "paperkit-3d": "https://cdn.jsdelivr.net/gh/2noScript/papercraft@30e9aaff8aa244e2237f3ea8921952dcd2e8cda8/skills/papercraft/assets/lib/paperkit-3d.js"
+      },
+      "integrity": {
+        "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.min.js": "sha256-hrzuJItk9EvPwjwzGudGGQYZV9WcqwQBcdy2+1kAvrY=",
+        "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.core.min.js": "sha256-Dp3SeT4B0NnrTyqwC0/83USIJ16+vuXDH6jTR7wp8L8=",
+        "https://cdn.jsdelivr.net/gh/2noScript/papercraft@30e9aaff8aa244e2237f3ea8921952dcd2e8cda8/skills/papercraft/assets/lib/paperkit-2d.js": "sha256-h331FaoKKE0K+Mi3s/Eb93g0NzLgDZIbX33rb93Zi/E=",
+        "https://cdn.jsdelivr.net/gh/2noScript/papercraft@30e9aaff8aa244e2237f3ea8921952dcd2e8cda8/skills/papercraft/assets/lib/paperkit-3d.js": "sha256-YsTWOgU7iIz1ssNDAHs+sTYU6XbacZ/3/KdONNJD6aA=",
+        "https://cdn.jsdelivr.net/gh/2noScript/papercraft@30e9aaff8aa244e2237f3ea8921952dcd2e8cda8/skills/papercraft/assets/lib/paper-motion.js": "sha256-hPGLuuI6RxI/gj12/m9Y3huD/Y3OzmR3AV+gPJWg5sY="
+      }
+    }
+  </script>
+  <link rel="stylesheet" data-clip-style href="./style.css">
+  <script type="module" data-clip-entry src="./animation.js"></script>
+</head><body>
+<main data-clip-api="1" data-clip-fingerprint="sha256:02b2f163ce23637f39feaa03092b2817b88e2c0aedb190a9e75100ed2ac76c24" data-clip-kind="comp" data-clip-name="Folded Forms" data-clip-duration-ms="5000" data-clip-width="960" data-clip-height="540">
   <canvas class="paper-stage" width="960" height="540" aria-hidden="true"></canvas>
-  <script type="module" src="./animation.js"></script>
-</template>
+</main>
+</body></html>
 ```
 
 **style.css**
@@ -153,7 +175,7 @@ function disposeScene(scene, textures) {
   for (const asset of textures) asset.dispose();
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".paper-stage");
   if (!canvas) throw new Error("Missing papercraft canvas");
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
@@ -212,6 +234,13 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});
 ```
 
 </details>
@@ -250,7 +279,7 @@ Capture each hinge during travel, the open arrangement, and a closer frame with 
 - **9:16 & 16:9 Framing**: Three.js `PerspectiveCamera` at 3/4 isometric-like elevation showing both roof pitches and slotted tree intersections.
 
 ### Motion & Timing Grammar
-- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Staggered prop pop-ups and camera orbit derive deterministically from `timeTicks / ticksPerSecond`.
+- **Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Staggered prop pop-ups and camera orbit derive deterministically from `timeTicks / ticksPerSecond`.
 - **Sequencing**: Plinth settles first, followed by sequential rise/unfold of slotted trees and folded box buildings.
 
 ### Customizable Slots & Invariants

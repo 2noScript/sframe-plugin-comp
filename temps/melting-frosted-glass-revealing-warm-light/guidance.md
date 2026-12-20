@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 066 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 # 066 · Melting Frosted Glass Revealing Warm Light
 
 ## 1. Visual Style & Art Direction
@@ -38,7 +40,7 @@ narration: false
   - **16:9 (960×540)**: Melted window aperture centered (`x=50%, y=50%`, expanding to `r=240px`), coffee cup centered on wooden table, warm bokeh flanking both sides, invitation copy stacked cleanly on left (`x=7%, y=34%`).
 
 ## 4. Motion & Timing Grammar
-- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. Crystal growth, melt radius, steam curl, bokeh pulse, and water drips are pure functions of `seconds = timeTicks / ticksPerSecond`.
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Crystal growth, melt radius, steam curl, bokeh pulse, and water drips are pure functions of `seconds = timeTicks / ticksPerSecond`.
 - **Beat Pacing (6s Preview / 8s Full)**:
   - `0.0–1.4s`: Frost crystallization — branching ice feathers grow inward across the cold glass pane.
   - `1.4–4.2s`: Warm melt — central circular aperture expands smoothly (`easeOutCubic`), revealing the glowing café table, bokeh, and steaming cup while droplets slide down the wet rim.

@@ -36,7 +36,7 @@ function drawTricycle(ctx, x, y, alpha) {
   ctx.restore();
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".fut-canvas");
   const ctx = canvas.getContext("2d");
   const copy = root.querySelector(".fut-copy");
@@ -140,3 +140,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

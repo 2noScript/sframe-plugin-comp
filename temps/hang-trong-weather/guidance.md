@@ -10,6 +10,8 @@ narration: false
 blurb: Hang Trong folk-print clouds curl into forecast cards, a pink silk ribbon flips the cards, a raindrop spreads into a map.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 107 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -109,9 +111,9 @@ Keep the paper, double border, clouds and isobar lines throughout. Each 6–8s s
 - Does the 5.2–5.8s frame show a map ripple spreading from where the raindrop hit?
 - Is the red seal at the bottom-right corner, with text complete and not overflowing the print frame?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Warm dó paper (`#EFE0C2`) with Canvas2D paper fibers & vignette (`960x540`), double print border (`#2A1C12` + `#C8324A`), 3 Hang Trong clouds (`#EDB4C2`, `#A8CDA4`, `#B8D0E8`), blue isobar contour loops (`#2F6AA3`) revealed by a circular raindrop ripple (`clipPath`), undulating pink silk ribbon (`#E86A8A`), 4 fanned forecast cards (`MON 29°`..`THU 30°`), and vermilion seal (`"WET 3.8S"`) at bottom-right.
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` initializes `.do-paper` (`960x540`) and returns `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, glides clouds in (`0–0.7s`) with continuous drift, flips the 4 forecast cards (`1.0–2.5s`), drops the raindrop (`3.3–3.8s`) to expand the isobar ripple (`3.8–4.7s`), and slams `.ht-seal` (`4.5–4.85s`).
-  - `dispose()` releases offscreen paper canvas. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` initializes `.do-paper` (`960x540`) and returns instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` derives `t = timeTicks / ticksPerSecond`, glides clouds in (`0–0.7s`) with continuous drift, flips the 4 forecast cards (`1.0–2.5s`), drops the raindrop (`3.3–3.8s`) to expand the isobar ripple (`3.8–4.7s`), and slams `.ht-seal` (`4.5–4.85s`).
+  - `dispose({ state })` releases offscreen paper canvas. No `requestAnimationFrame` or unseeded randomness.

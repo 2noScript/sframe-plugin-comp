@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 045 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -124,4 +126,4 @@ Mẫu **045 · Trang manga tram chấm đen trắng** dài 6 giây (`960×540`, 
 
 - **Tỷ lệ 9:16 (1080×1920)**: Khung trang manga xếp dọc với rãnh trắng giữa các panel, chữ tượng thanh nghiêng viền đen dày và băng rôn đỏ ở dải cuối.
 - **Tỷ lệ 16:9 (960×540)**: Bố cục panel ngang 960×540 (panel đơn toàn khung hoặc chia đôi 440+440px), giữ tram chấm halftone và rãnh khung đen 8px.
-- **Tính tất định (`timeTicks`)**: Chuyển cảnh 3 panel (0–1,6s / 1,6–3,8s / 3,8–6,0s), rung va chạm và góc xoay tia sunburst tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.
+- **Tính tất định (`timeTicks`)**: Chuyển cảnh 3 panel (0–1,6s / 1,6–3,8s / 3,8–6,0s), rung va chạm và góc xoay tia sunburst tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose({ state })`.

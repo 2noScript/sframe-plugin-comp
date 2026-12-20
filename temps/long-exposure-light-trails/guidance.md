@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 103 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -109,9 +111,9 @@ Each song/class is a 3–4s "dance phrase" with a different main LED color (pink
 - Is the neon text drawn gradually from left to right by the glowing head?
 - Does the end frame have faint neon text behind, 2 glowing balls at the hands and a white name + a turquoise schedule line?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Near-black studio backdrop (`#0E121C`) with glass balcony frames (`#1A2030`), seeded city bokeh (`#E04A8A`, `#8A5AD8`, `#4AC8C0`, `#E8C86A`), blurry dancer silhouette (`#4A5490`), dual 3-layer neon LED trails (`#FF3AA0` pink & `#3AE8F0` turquoise with white cores), single-stroke neon `"DANCE"` polylines across the center, and bottom-center DOM studio card (`"LUMINA STUDIO / THURSDAY EVENING CLASS"`).
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` initializes `.light-canvas` (`960x540`) and returns `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, samples a deterministic 32-point trail window `[t - 1s .. t]` for pink/cyan LEDs, draws `"DANCE"` polylines (`2.1–4.1s`), dims trails (`4.3–5.2s`), and fades in `.studio-end` (`4.4–5.1s`).
-  - `dispose()` cleans up canvas state. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` initializes `.light-canvas` (`960x540`) and returns instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` derives `t = timeTicks / ticksPerSecond`, samples a deterministic 32-point trail window `[t - 1s .. t]` for pink/cyan LEDs, draws `"DANCE"` polylines (`2.1–4.1s`), dims trails (`4.3–5.2s`), and fades in `.studio-end` (`4.4–5.1s`).
+  - `dispose({ state })` cleans up canvas state. No `requestAnimationFrame` or unseeded randomness.

@@ -10,6 +10,8 @@ narration: false
 blurb: A bamboo-slat cage spins into a zoetrope, a neon-green scan beam freezes it on one frame and that figure jumps out of the cage.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 114 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -106,9 +108,9 @@ Keep the cream background, bamboo cylinder, film strip and scan beam throughout.
 - Does the 12-cell black film strip have 1 green-lit cell matching the stopped pose?
 - Does the black serif title have the red phrase, all letters intact, nothing overflowing?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Three.js `PerspectiveCamera(36, 960/540)` frames a spinning slotted bamboo zoetrope drum with Canvas2D sequential running-pose frames printed inside, a glowing green scanner beam rising across the slits, and a DOM title overlay.
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`960x540`), bamboo slat ring + inner Canvas2D strip texture, returning `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` derives `seconds = timeTicks / ticksPerSecond` and deterministically rotates the zoetrope, sweeps the green scan beam, and positions the camera from `seconds`.
-  - `dispose()` traverses the scene to dispose geometries, materials, textures, and renderer. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`960x540`), bamboo slat ring + inner Canvas2D strip texture, returning instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` derives `seconds = timeTicks / ticksPerSecond` and deterministically rotates the zoetrope, sweeps the green scan beam, and positions the camera from `seconds`.
+  - `dispose({ state })` traverses the scene to dispose geometries, materials, textures, and renderer. No `requestAnimationFrame` or unseeded randomness.

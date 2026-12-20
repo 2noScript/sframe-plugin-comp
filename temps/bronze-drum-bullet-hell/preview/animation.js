@@ -62,7 +62,7 @@ function drawReliefRing(ctx, cx, cy, rot, drawFn) {
   }
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".comp-canvas");
   const scoreVal = root.querySelector(".score-val");
   const streakVal = root.querySelector(".streak-val");
@@ -242,3 +242,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

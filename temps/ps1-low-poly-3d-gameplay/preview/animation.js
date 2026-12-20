@@ -11,7 +11,7 @@ const random = (i) => {
   return v - Math.floor(v);
 };
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector("[data-stage]");
   const scoreEl = root.querySelector("[data-score]");
   const clockEl = root.querySelector("[data-clock]");
@@ -134,3 +134,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

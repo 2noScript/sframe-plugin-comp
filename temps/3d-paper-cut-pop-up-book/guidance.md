@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 044 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -124,4 +126,4 @@ Mẫu **044 · Sách pop-up giấy cắt 3D** dài 6 giây (`960×540`, 16:9). Q
 
 - **Tỷ lệ 9:16 (1080×1920)**: Quyển sách mở ở phần dưới-giữa, nhãn viết tay nghiêng ở góc trên trái, thẻ ưu đãi bo góc viền bạc hà ở vùng an toàn đáy.
 - **Tỷ lệ 16:9 (960×540)**: Bày rộng hai trang sách trên mặt bàn gỗ 960×540, camera lướt nhẹ từ trái sang phải để lộ độ dày mép giấy và bóng đổ.
-- **Tính tất định (`timeTicks`)**: Góc gập bản lề `oldHinge.rotation.x`, nảy `easeOutBack` của `newHinge`, quỹ đạo camera và độ hiện nhãn tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.
+- **Tính tất định (`timeTicks`)**: Góc gập bản lề `oldHinge.rotation.x`, nảy `easeOutBack` của `newHinge`, quỹ đạo camera và độ hiện nhãn tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose({ state })`.

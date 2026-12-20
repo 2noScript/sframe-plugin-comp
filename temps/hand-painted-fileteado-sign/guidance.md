@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 087 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 # 087 · Hand-Painted Fileteado Sign
 
 ## 1. Visual Style & Art Direction
@@ -39,7 +41,7 @@ narration: false
   - **16:9 (960×540)**: Centered landscape fileteado plaque (`x=14–86%, y=10–90%`) on brick wall; top blue ribbon, central laurel & pastry flanked by symmetrical gold scrolls, bottom parchment scroll.
 
 ## 4. Motion & Timing Grammar
-- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. Scroll stroke reveal, ribbon unfurl, laurel bloom, and diagonal gloss sweep derive strictly from `seconds = timeTicks / ticksPerSecond`.
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Scroll stroke reveal, ribbon unfurl, laurel bloom, and diagonal gloss sweep derive strictly from `seconds = timeTicks / ticksPerSecond`.
 - **Beat Pacing (6s Preview / 8s Full)**:
   - `0.0–1.8s`: Glossy black sign hangs on the brick wall as symmetrical gold acanthus vines curl outward stroke-by-stroke.
   - `1.8–3.2s`: Sky-blue ribbon banner unfurls with drop-shadowed lettering; laurel wreath and golden pastry bloom at center.

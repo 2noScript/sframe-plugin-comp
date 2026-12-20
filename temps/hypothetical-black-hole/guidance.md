@@ -9,6 +9,8 @@ duration_s: 8
 narration: true
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 001 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -99,7 +101,7 @@ Keep the channel label, episode number, clock card and central object throughout
 
 ## 12. Self-check
 - Run `sframe fingerprint preview` and `sframe validate-comp preview --json`.
-- Verify `renderFrame({ timeTicks })` is 100% deterministic (seeking forward/backward yields identical shader, astronaut, clock card, and karaoke word states) and `dispose()` frees the WebGL2 buffer and program.
+- Verify `renderFrame({ state, timeTicks, params })` is 100% deterministic (seeking forward/backward yields identical shader, astronaut, clock card, and karaoke word states) and `dispose({ state })` frees the WebGL2 buffer and program.
 
 ## 13. AI Style & Reproduction Spec
 ### Visual Style & Art Direction
@@ -122,7 +124,7 @@ Keep the channel label, episode number, clock card and central object throughout
 ### Motion & Timing Grammar
 - **Continuous accretion spin & camera push-in**: Disc rotates continuously via `seconds` uniform; camera zooms smoothly (`0.92 → 1.48`) using blended `easeIn` + `smoothstep`.
 - **Astronaut trajectory**: Smoothly drifts along a curve toward the event horizon (`scale 0.96 → 0.72`, `rotate -8° → -36°`) with sinusoidal micro-sway; legs stretch (`scaleY 1 → 2.45`) in the final third.
-- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. All uniforms, transforms, numeric readouts, and word highlights are pure functions of `s = timeTicks / ticksPerSecond`.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. All uniforms, transforms, numeric readouts, and word highlights are pure functions of `s = timeTicks / ticksPerSecond`.
 
 ### Customizable Slots & Invariants
 - **Replaceable**: `nhan_kenh`, `so_tap`, `the_nhan`, `the_dai_luong` (label & numeric range), `nhan_vat` vector silhouette, and `loi_doc` karaoke beats.

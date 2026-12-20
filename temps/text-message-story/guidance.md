@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 007 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -121,7 +123,7 @@ Keep the background, title and phone throughout the video. Add messages at a pac
 ### Motion & Timing Grammar
 - **Bubble cadence**: Bubbles enter sequentially (`0.1s`, `0.9s`, `1.7s`, `2.4s`, `3.2s`) with `translateY(12px → 0)` + `scale(0.92 → 1)`.
 - **Hesitation beat (`3.8s → 5.25s`)**: Types excuse (`3.8s–4.35s`), backspaces (`4.35s–4.7s`), types warm reply (`4.7s–5.25s`), sends final bubble (`5.25s`), and triggers rising hearts.
-- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`.
 
 ### Customizable Slots & Invariants
 - **Replaceable**: `nhan_series`, `tieu_de`, `ten_lien_he`, `avatar`, `tin_nhan`, `ban_nhap_xoa`, and `tin_ket`.

@@ -10,6 +10,8 @@ narration: false
 blurb: A cut-out paper doll on a cream catalog page, each outfit folding its paper tabs onto her on the beat of the music.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 137 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -130,7 +132,7 @@ Each "catalog page" holds 3 outfit-change beats (~5s). Move to a new page with a
 - **16:9 Framing (960×540)**: Header at `5%`, title at `12%`, centered doll at `(480, 290)` flanked by waiting outfits at `x: 200` and `x: 760`.
 
 ### Motion & Timing Grammar
-- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Outfit flight paths, tab-fold compression, and beat counter derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Outfit flight paths, tab-fold compression, and beat counter derive deterministically from `t = timeTicks / ticksPerSecond`.
 - **Easing**: `easeOutBack` (`c = 1.70158`) for outfits snapping onto the doll on musical beats (`t = 1.0s`, `t = 3.2s`), followed by shoulder-tab fold-down.
 
 ### Customizable Slots & Invariants

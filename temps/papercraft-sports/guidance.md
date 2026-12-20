@@ -9,6 +9,8 @@ duration_s: 8
 narration: true
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 149 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. Intent
@@ -77,7 +79,7 @@ Capture setup, contact and follow-through, then play neighboring shots together.
 - **9:16 & 16:9 Framing**: Three-quarter side angle so the athlete's planted foot, kicking leg, ball trajectory, and goal net are simultaneously legible.
 
 ### Motion & Timing Grammar
-- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Limb rotations, ball arc, goal net ripple, and scoreboard flip derive deterministically from `timeTicks / ticksPerSecond`.
+- **Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Limb rotations, ball arc, goal net ripple, and scoreboard flip derive deterministically from `timeTicks / ticksPerSecond`.
 - **Action Beats**: Anticipation wind-up → planted-foot contact (`2.5s`) → ball flight arc → goal net ripple & scoreboard update (`4.35s`).
 
 ### Customizable Slots & Invariants

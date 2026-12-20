@@ -48,7 +48,7 @@ function drawBalloon(ctx, x, y, w, h, text, scale, tailX, tailY) {
   ctx.restore();
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".comp-canvas");
   const timePill = root.querySelector(".time-pill");
   if (!canvas || !timePill) throw new Error("Missing Spectrogram elements");
@@ -132,3 +132,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

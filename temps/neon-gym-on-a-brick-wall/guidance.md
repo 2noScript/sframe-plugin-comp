@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 019 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -125,7 +127,7 @@ Keep the brick wall, grid floor, neon sign and counter throughout; the counter k
 ### Motion & Timing Grammar
 - **Kettlebell swing (`1.5s` cycle)**: `swing = 0.5 - 0.5 * cos(phase)` drives hip, spine, arm, ponytail, and kettlebell along a smooth arc; rep counter increments at each lockout.
 - **Flicker & pulse**: Deterministic dual-sine sign flicker and `150 BPM` ECG vertical pulse.
-- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`.
 
 ### Customizable Slots & Invariants
 - **Replaceable**: `ten_thuong_hieu`, `bien_dong_1`/`2`, `dong_tac` exercise pose, `so_bat_dau`/`ket_thuc`, `nhan_nhip_tim`, and `uu_dai_dong_1`/`2`.

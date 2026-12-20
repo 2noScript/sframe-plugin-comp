@@ -10,6 +10,8 @@ narration: false
 blurb: A red-paper revolving lantern spins, shadows of a vendor, a bicycle and a money bag circle on the wall and change scene on the beat.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 129 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -126,7 +128,7 @@ Each "lantern turn" is a 6–8s scene with a new set of shadows (week 1, week 2.
 - **16:9 Framing (960×540)**: Top label & title at `4.5–15%`, orbiting shadow ring around `y: 210`, lantern centered at `(480, 375)`, milestone pills at `bottom: 5.5%`.
 
 ### Motion & Timing Grammar
-- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Shadow orbit angles, depth-based blur/squish, and lantern sway derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Shadow orbit angles, depth-based blur/squish, and lantern sway derive deterministically from `t = timeTicks / ticksPerSecond`.
 - **Oscillation & Beat**: Lantern sways gently (`Math.sin(t * 1.6) * 0.04` rad); milestone pills light up sequentially every `1.45s`.
 
 ### Customizable Slots & Invariants

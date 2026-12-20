@@ -303,7 +303,7 @@ function market() {
     </g>`;
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const svg = root.querySelector(".storybook-stage");
   const caption = root.querySelector(".storybook-caption");
   const { gsap } = globalThis;
@@ -391,3 +391,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

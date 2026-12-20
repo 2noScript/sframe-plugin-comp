@@ -9,6 +9,8 @@ duration_s: 8
 narration: true
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 060 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -120,4 +122,4 @@ Mẫu **060 · Phòng ngủ 3D đổi ánh sáng** dài 6 giây (`960×540`, 16:
 
 - **Tỷ lệ 9:16 (1080×1920)**: Nhãn kênh góc trên trái, cửa sổ trăng ở 20–45%, giường và hộp đồ chơi ở nửa dưới, phụ đề serif kem ở đáy khung.
 - **Tỷ lệ 16:9 (960×540)**: Bố trí giường bên trái, cửa sổ trăng + dây sao ở giữa, hộp đồ chơi bên phải và phụ đề từng từ ở đáy khung.
-- **Tính tất định (`timeTicks`)**: Quỹ đạo bay của đom đóm, cường độ `fireflyLight`, nội suy màu phòng `shift`, độ mờ bóng quái vật và số từ phụ đề tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.
+- **Tính tất định (`timeTicks`)**: Quỹ đạo bay của đom đóm, cường độ `fireflyLight`, nội suy màu phòng `shift`, độ mờ bóng quái vật và số từ phụ đề tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose({ state })`.

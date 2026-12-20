@@ -9,6 +9,8 @@ duration_s: 8
 narration: true
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 072 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 # 072 · 3D Macro Clay with Blurred Foreground
 
 ## 1. Visual Style & Art Direction
@@ -39,7 +41,7 @@ narration: true
   - **16:9 (960×540)**: Snail crawls left-to-center (`x=-2.2 → -0.35`), mushroom cottage on right (`x=1.65`), rising heart above chimney (`y=2.2 → 3.1`), caption centered cleanly at bottom (`y=84%`).
 
 ## 4. Motion & Timing Grammar
-- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. Quantize `seconds` to `12fps` (`Math.floor(s * 12) / 12`) for tactile claymation motion.
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Quantize `seconds` to `12fps` (`Math.floor(s * 12) / 12`) for tactile claymation motion.
 - **Beat Pacing (6s Preview / 8s Full)**:
   - `0.0–2.4s`: Snail postman inches across the clay meadow toward the mushroom cottage, eyestalks bobbing gently.
   - `2.4–3.6s`: Snail pauses by the airmail envelope as the red heart wax seal stamps down cleanly.

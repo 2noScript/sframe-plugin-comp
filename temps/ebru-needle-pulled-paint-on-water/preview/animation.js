@@ -10,7 +10,7 @@ function smoothstep(a, b, x) {
   return t * t * (3 - 2 * t);
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".ebru-canvas");
   const ctx = canvas.getContext("2d");
   const lockup = root.querySelector(".ebru-lockup");
@@ -130,3 +130,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

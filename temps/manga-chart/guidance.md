@@ -10,6 +10,8 @@ narration: false
 blurb: A black-and-white screentone comic page, a green candlestick punches through the panel border with a BOOM sound word.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 109 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -108,9 +110,9 @@ Each 6–8s scene is a new manga page with a different panel division (3–5 pan
 - Is green the only color besides black and white?
 - Do the speech bubble and the panel 3 label have no text overflowing the panel?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Ivory manga page (`#F6F2E8`) with Canvas2D 45° screentone dots & radial burst speed lines (`960x540`), 4 black-bordered (`6px #111111`) angled panels: top-left title (`"MONEY SAVED SKYROCKETS / 2X!"`), bottom-left `"HOLD ×12"`, main right panel with 6 B&W candlesticks and a giant green candlestick (`#19C46A`) punching through the top border with white shards & `"BOOM!"` star, and bottom-right speech bubble (`"Again next month?"`).
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` initializes `.screentone-canvas` (`960x540`) and returns `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, reveals B&W candles (`0.2–2.2s`), launches the green rocket candle (`2.4–2.95s`), triggers shards + `"BOOM!"` + speed lines (`2.75–3.15s`), and reveals the speech bubble (`3.8–4.4s`).
-  - `dispose()` releases offscreen screentone canvas. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` initializes `.screentone-canvas` (`960x540`) and returns instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` derives `t = timeTicks / ticksPerSecond`, reveals B&W candles (`0.2–2.2s`), launches the green rocket candle (`2.4–2.95s`), triggers shards + `"BOOM!"` + speed lines (`2.75–3.15s`), and reveals the speech bubble (`3.8–4.4s`).
+  - `dispose({ state })` releases offscreen screentone canvas. No `requestAnimationFrame` or unseeded randomness.

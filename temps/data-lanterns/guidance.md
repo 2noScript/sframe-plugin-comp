@@ -10,6 +10,8 @@ narration: false
 blurb: On a Mid-Autumn night, golden-orange data columns rise and red lanterns with numbers float on the column tops, swaying.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 144 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -130,7 +132,7 @@ Each group of 3–6 columns is 1 scene (6–8s). Transition: the camera pans up 
 - **16:9 Framing (960×540)**: Three.js `PerspectiveCamera(36, 16/9)` framing the 5 data columns, glowing moon, and rooftops; DOM title top-left.
 
 ### Motion & Timing Grammar
-- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Column growth, lantern sway (`0.18 * Math.sin(t * 3 + i * 0.65)`), and camera pan derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Column growth, lantern sway (`0.18 * Math.sin(t * 3 + i * 0.65)`), and camera pan derive deterministically from `t = timeTicks / ticksPerSecond`.
 - **Easing**: Smoothstep `p*p*(3-2*p)` for staggered column growth (`0.20 + i * 0.35s`) and final highlight lantern float (`4.31–5.93s`).
 
 ### Customizable Slots & Invariants

@@ -1,6 +1,6 @@
 const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const halftone = root.querySelector("[data-halftone]");
   const hctx = halftone?.getContext("2d");
   const p1 = root.querySelector("[data-panel-1]");
@@ -73,3 +73,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

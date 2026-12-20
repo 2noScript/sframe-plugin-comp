@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 064 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 # 064 · Flat Striped Circus Poster with Rays
 
 ## 1. Visual Style & Art Direction
@@ -38,7 +40,7 @@ narration: false
   - **16:9 (960×540)**: Wide tent stage (`x=14–86%`), ball-start on left (`x=28%`), flaming hoop centered (`x=50%, y=44%`), pedestal on right (`x=72%`), signboard centered at bottom (`y=76–93%`).
 
 ## 4. Motion & Timing Grammar
-- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. All rotations, parabolic leap coordinates, flame flicker, and pennant drops derive strictly from `seconds = timeTicks / ticksPerSecond`.
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. All rotations, parabolic leap coordinates, flame flicker, and pennant drops derive strictly from `seconds = timeTicks / ticksPerSecond`.
 - **Beat Pacing (6s Preview / 8s Full)**:
   - `0.0–1.3s`: Sunburst rotates (`0.12 rad/s`); poodle balances on rolling striped ball on the left.
   - `1.3–2.1s`: Central hoop ignites with animated flat-vector flame tongues.

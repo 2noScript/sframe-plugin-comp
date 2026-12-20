@@ -10,6 +10,8 @@ duration_s: 6
 narration: optional
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 253 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 # 253 · Ngôi làng cổ tích màu nước
 
 Dùng cho đoạn mở đầu truyện thiếu nhi, giới thiệu một địa điểm, hoặc kể về thế giới trong đó cây cối, đồ vật và con vật có tính cách. Minh họa 2D trên nền giấy kem, với từng mảng màu nước có độ đậm khác nhau, nét bút chì tả chất liệu và chuyển động ít biên độ. Hướng dẫn dùng ngôi làng bên dòng nước, cú con và nhạc công làm ví dụ.

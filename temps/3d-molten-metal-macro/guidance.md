@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 096 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -116,9 +118,9 @@ Each step is a 2–3s macro scene: heat → pour → cast → quench → grind �
 - Does the end ring have sharp white-and-black reflections, a reflection below and gold particles around it?
 - Is the brand name a cream-gold serif, with a thin rule and a sans sub-line beneath?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Two-act `960x540` Three.js stage: Act 1 (`0–3.85s`) macro workshop (`#1A0A04` / `#5A2A12`) with copper ladle pouring custom-shader molten gold (`#FFF4C8` → `#FF7A18`) into a dark crucible with 24 sparks; warm radial flash (`3.65–4.15s`); Act 2 (`3.85–6.0s`) pitch-black `#080604` showcase with mirror-polished `MeshPhysicalMaterial` gold ring (`#E8B84A`) spinning above serif brand card `"AURELIA / rings cast just for you"`.
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`960x540`, `PCFSoftShadowMap`), molten shader material, and returns `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` computes `t = timeTicks / ticksPerSecond`, updates `shaderMat.uniforms.seconds`, switches between workshop and showcase at `t = 3.85s`, and drives deterministic sparks, flash veil, and end-card opacity.
-  - `dispose()` disposes all scene geometries, materials, and renderer. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`960x540`, `PCFSoftShadowMap`), molten shader material, and returns instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` computes `t = timeTicks / ticksPerSecond`, updates `shaderMat.uniforms.seconds`, switches between workshop and showcase at `t = 3.85s`, and drives deterministic sparks, flash veil, and end-card opacity.
+  - `dispose({ state })` disposes all scene geometries, materials, and renderer. No `requestAnimationFrame` or unseeded randomness.

@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 050 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -123,4 +125,4 @@ Mẫu **050 · Bóng bay xoắn 3D** dài 6 giây (`960×540`, 16:9). Trong phò
 
 - **Tỷ lệ 9:16 (1080×1920)**: Bóng thoại ở trên, khủng long và ghế biểu đồ đối diện nhau ở phần giữa, con số vàng nổi ở trên phải và câu chơi chữ + CTA ở đáy.
 - **Tỷ lệ 16:9 (960×540)**: Mở rộng sàn hồng pastel và bố trí khủng long bên trái, ghế biểu đồ bên phải, ngôi nhà bóng bay phồng ở tiền cảnh giữa.
-- **Tính tất định (`timeTicks`)**: Nhịp nhún khủng long, chuyển động vươn tay, quỹ đạo ngôi sao, độ phồng nhà bóng bay và hạt rơi tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.
+- **Tính tất định (`timeTicks`)**: Nhịp nhún khủng long, chuyển động vươn tay, quỹ đạo ngôi sao, độ phồng nhà bóng bay và hạt rơi tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose({ state })`.

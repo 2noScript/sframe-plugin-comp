@@ -12,7 +12,7 @@ function compoundValue(years) {
   return 100 * ((Math.pow(1 + r, n) - 1) / r);
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const cursor = root.querySelector(".term-cursor");
   const yearEl = root.querySelector(".term-year");
   const kpiVal = root.querySelector(".term-kpi-val");
@@ -62,3 +62,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

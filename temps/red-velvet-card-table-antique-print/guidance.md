@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 098 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -114,9 +116,9 @@ Add an explanation beat: after the middle card enlarges (0.9–1.5s), hold the b
 - Does the candle flame sway in every frame?
 - Does the end card have "Today:" in black + the card name in red + line 2 in black in bold serif, plus the channel ribbon?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Wine-red velvet table (`#5A0E10` → `#120406`) rendered on Canvas2D (`960x540`), concentric bronze-gold astrological circles (`#B08A44`), flickering ivory candle (`#F4EAD0` + `#FFB060` halo) at top-left, 3 antique tarot cards (`IV · THE SUN`, `VII · THE STAR`, `IX · THE MOON`) fanned across the center, bottom bronze tassel strip, and cream paper oracle card (`"Today: The Star. / Just begin."`) sliding up bottom-center.
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` initializes `.velvet-canvas` (`960x540`) and returns `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond` and deterministically drives candle flicker, sparkle shimmer, center card flip + zoom (`0.4–2.9s`), side cards flip (`2.6–3.8s`), and oracle card reveal (`3.9–4.5s`).
-  - `dispose()` releases offscreen velvet canvas. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` initializes `.velvet-canvas` (`960x540`) and returns instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` derives `t = timeTicks / ticksPerSecond` and deterministically drives candle flicker, sparkle shimmer, center card flip + zoom (`0.4–2.9s`), side cards flip (`2.6–3.8s`), and oracle card reveal (`3.9–4.5s`).
+  - `dispose({ state })` releases offscreen velvet canvas. No `requestAnimationFrame` or unseeded randomness.

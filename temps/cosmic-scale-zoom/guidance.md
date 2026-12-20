@@ -9,6 +9,8 @@ duration_s: 8
 narration: true
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 005 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -117,7 +119,7 @@ Keep the channel label, scale counter and YOU pin throughout. Add levels and sen
 ### Motion & Timing Grammar
 - **Powers-of-10 pull-back (`0.2s → 4.7s`)**: `exp = smoothstep(0.2, 4.7, s) * 24` drives `scale = 10^(-exp * 0.42)` continuously.
 - **Comedic whip-zoom (`4.85s → 5.25s`)**: `exp` snaps back to `0` (`mix(zoomOut, 0, smoothstep(4.85, 5.25, s))`) for the closing punchline.
-- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`.
 
 ### Customizable Slots & Invariants
 - **Replaceable**: `nhan_kenh`, `cac_tang` (scale milestones), `nhan_vat`, `ghim`, `cau_theo_tang`, and `cau_dua_ket`.

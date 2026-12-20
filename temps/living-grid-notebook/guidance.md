@@ -10,6 +10,8 @@ narration: false
 blurb: A grid-lined notebook page in purple ink writes itself, a red 10-point stamp slams down and a scribbled doodle jumps off the page.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 120 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -108,9 +110,9 @@ Each idea = a new notebook page (page flip). Keep the grid, red margin, purple i
 - Are there a red teacher's comment and a red tick?
 - Does the end frame have the CTA and channel name, all letters intact, nothing overflowing?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Ivory Vietnamese grid notebook (`#FCFAF4`, `48px` `#B6A5E3` / `#DDD3F2` grid pattern, double `#E2433F` red margin at `x: 126, 133`, curled corner `#D8D0BE`), purple-ink handwritten title (`#3D1F9A`) & 3 numbered steps revealed left-to-right via `<clipPath>` masks, red `"Well done!"` tick, slamming `"10 POINTS"` stamp (`#E0262E`) at `(745, 215)`, and a scribbled lightbulb doodle (`#FFFBE6` / `#F7A8B8` / `#F2B632`) popping off the page at `(705, 405)` leaving a dashed `#B8AADF` outline.
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` binds `.page-shake`, `<clipPath>` reveal rects, `.score-stamp`, `.doodle-body`, and `.doodle-shadow`, returning `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` derives `t = timeTicks / ticksPerSecond`, sweeps handwriting reveals (`0.3–3.2s`, `4.0–4.6s`), slams `"10 POINTS"` (`3.4–3.75s`) with a brief page shake (`3.7–3.92s`), and pops the doodle (`4.1–4.6s`) with continuous sine bobbing.
-  - `dispose()` is a clean no-op. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` binds `.page-shake`, `<clipPath>` reveal rects, `.score-stamp`, `.doodle-body`, and `.doodle-shadow`, returning instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` derives `t = timeTicks / ticksPerSecond`, sweeps handwriting reveals (`0.3–3.2s`, `4.0–4.6s`), slams `"10 POINTS"` (`3.4–3.75s`) with a brief page shake (`3.7–3.92s`), and pops the doodle (`4.1–4.6s`) with continuous sine bobbing.
+  - `dispose({ state })` is a clean no-op. No `requestAnimationFrame` or unseeded randomness.

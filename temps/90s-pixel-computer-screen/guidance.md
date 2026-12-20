@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 056 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -127,4 +129,4 @@ Mẫu **056 · Màn hình máy tính 90s pixel** dài 6 giây (`960×540`, 16:9)
 
 - **Tỷ lệ 9:16 (1080×1920)**: Khung CRT bao quanh desktop dọc, icon xếp cột trái, các cửa sổ pop-up xếp tầng ở giữa và nút CTA cam `[ ]` ở đáy cửa sổ kết.
 - **Tỷ lệ 16:9 (960×540)**: Desktop ngang 960×540 với cột icon bên trái và các cửa sổ 90s xếp tầng lệch tâm, giữ scanline và vignette tĩnh.
-- **Tính tất định (`timeTicks`)**: Số ký tự gõ dần, % thanh tiến độ, trạng thái đóng/mở 3 cửa sổ và tọa độ con trỏ pixel tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.
+- **Tính tất định (`timeTicks`)**: Số ký tự gõ dần, % thanh tiến độ, trạng thái đóng/mở 3 cửa sổ và tọa độ con trỏ pixel tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose({ state })`.

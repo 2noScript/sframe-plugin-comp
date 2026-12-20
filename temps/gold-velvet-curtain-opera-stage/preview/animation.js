@@ -75,7 +75,7 @@ function drawGoldMask(ctx, x, y, scale, alpha) {
   ctx.restore();
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".opera-canvas");
   const ctx = canvas.getContext("2d");
   const copy = root.querySelector(".opera-copy");
@@ -168,3 +168,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

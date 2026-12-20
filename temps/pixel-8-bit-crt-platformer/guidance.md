@@ -9,6 +9,8 @@ duration_s: 8
 narration: true
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 010 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -125,7 +127,7 @@ Keep the HUD, the CRT layer and the Top N title throughout. Each rank is a 6–1
 ### Motion & Timing Grammar
 - **Platformer loop**: Hero runs continuously across `x: 24 → 206`, jumping at `0.8s–2.2s` and `3.1s–4.1s` to collect 5 coins (`1.1s`..`3.9s`) and bonk the `?` block (`3.55s`).
 - **UI beats**: `#7 ???` ranking card pops (`3.65s → 4.05s`), `GAMES` alternates `#FFE34D`/`#3FA9F5` at `2Hz`, and `PRESS START` blinks at `2.5Hz`.
-- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`.
+- **Deterministic contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`.
 
 ### Customizable Slots & Invariants
 - **Replaceable**: `nhan_kenh`, `xu`/`diem` targets, `tieu_de_1`/`2`, `hang` (`#7 ???`), `cta`, and `canh_nen` biome.

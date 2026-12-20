@@ -10,6 +10,8 @@ narration: false
 blurb: Four cream comic panels stacked vertically, linked by a red seismograph line that shakes harder and harder, then folds itself into the punchline.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 143 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -131,7 +133,7 @@ Each "page" has 4 panels (about 7s). At the end of a page: the seismograph line 
 - **16:9 Framing (960×540)**: Title & sub-line at `4–10%`, 2×2 comic panel grid across `(56, 92)` to `(904, 476)`.
 
 ### Motion & Timing Grammar
-- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Panel entrances, sinusoidal seismograph waves, and panel-level shake amplitudes derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Panel entrances, sinusoidal seismograph waves, and panel-level shake amplitudes derive deterministically from `t = timeTicks / ticksPerSecond`.
 - **Escalation**: Wave amplitude & panel shake scale progressively across the 4 beats (`amp: 3 → 10 → 20 → 34`).
 
 ### Customizable Slots & Invariants

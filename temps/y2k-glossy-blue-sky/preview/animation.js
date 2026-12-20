@@ -395,7 +395,7 @@ function drawFishBubble(ctx, cx, cy, r, seconds, alpha) {
   ctx.restore();
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".y2k-canvas");
   const ctx = canvas.getContext("2d");
   const cta = root.querySelector(".y2k-cta");
@@ -535,3 +535,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

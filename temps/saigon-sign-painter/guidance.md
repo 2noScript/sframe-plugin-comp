@@ -10,6 +10,8 @@ narration: false
 blurb: A hand-painted Saigon-style blue tin sign, yellow letters with a double outline and a 3-layer drop shadow appearing stroke by stroke, paint dripping.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 140 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -133,7 +135,7 @@ Each idea is 1 sign (5–7s). Transition: the old sign flips up like a rotating 
 - **16:9 Framing (960×540)**: Sign centered `(86, 56, 788×358)`, scalloped awning along `y: 428..526`.
 
 ### Motion & Timing Grammar
-- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Left-to-right brush reveal, brush bobbing (`Math.sin(t * 14) * 5`), and paint drips derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Left-to-right brush reveal, brush bobbing (`Math.sin(t * 14) * 5`), and paint drips derive deterministically from `t = timeTicks / ticksPerSecond`.
 - **Easing**: `easeOut` (`1 - (1 - t)^3`) for sequential stroke reveals across script (`0.4s`), slab (`1.4s`), and poster (`2.8s`) lines.
 
 ### Customizable Slots & Invariants

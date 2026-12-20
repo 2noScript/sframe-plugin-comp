@@ -6,7 +6,7 @@ const smooth = (a, b, t) => {
   return p * p * (3 - 2 * p);
 };
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const grid = mountCanvas(root.querySelector(".grid-canvas"));
   const parcels = [1, 2, 3].map((n) => root.querySelector(`.parcel-${n}`));
   const layerBlack = root.querySelector(".layer-black");
@@ -35,3 +35,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

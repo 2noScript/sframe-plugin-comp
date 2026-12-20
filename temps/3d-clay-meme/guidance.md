@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 034 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -118,4 +120,4 @@ Mẫu **034 · Đất sét meme 3D** dài 6 giây (`960×540`, 16:9). Chậu câ
 
 - **Tỷ lệ 9:16 (1080×1920)**: Chữ meme hai dòng trắng viền đen ở 8–18%, lịch treo tường bên trái 14–28%, mặt trời ngoài cửa sổ bên phải, nhân vật chậu cây ở trung tâm 25–75%, lan can sọc tím-kem ở 86–100%.
 - **Tỷ lệ 16:9 (960×540)**: Mở rộng khung tường kem và cửa sổ oải hương sang hai bên, giữ lịch bên trái và chậu cây ở trục giữa để cận cảnh 2,7–3,6 giây không cắt mất chữ meme.
-- **Tính tất định (`timeTicks`)**: Lượng tử hóa `t = Math.floor((timeTicks / ticksPerSecond) * 12) / 12` cho nhịp stop-motion 12fps; màu cây, biểu cảm CanvasTexture, lịch và góc camera tính hoàn toàn từ `timeTicks`, có `dispose()` giải phóng texture và WebGLRenderer.
+- **Tính tất định (`timeTicks`)**: Lượng tử hóa `t = Math.floor((timeTicks / ticksPerSecond) * 12) / 12` cho nhịp stop-motion 12fps; màu cây, biểu cảm CanvasTexture, lịch và góc camera tính hoàn toàn từ `timeTicks`, có `dispose({ state })` giải phóng texture và WebGLRenderer.

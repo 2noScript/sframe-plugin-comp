@@ -10,6 +10,8 @@ narration: false
 blurb: An illusion chalk drawing on concrete; the camera glides to the correct angle and the flat chart pops into 3D.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 132 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -129,7 +131,7 @@ Each idea is a different chalk drawing on the same sidewalk (a pit, a staircase,
 - **16:9 Framing (960×540)**: Three.js `PerspectiveCamera(36, 16/9)` gliding from `(7.22, 4.1, 9.95)` to `(2.28, 6.87, 9.95)` so the 4 chalk bars align and rise out of the pit.
 
 ### Motion & Timing Grammar
-- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. Camera glide, bar heights, and HUD states derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Camera glide, bar heights, and HUD states derive deterministically from `t = timeTicks / ticksPerSecond`.
 - **Easing**: Smoothstep `p*p*(3-2*p)` for staggered bar growth (`0.72 + index * 0.42s`) and continuous camera perspective sweep (`0.31–5.66s`).
 
 ### Customizable Slots & Invariants

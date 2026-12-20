@@ -15,7 +15,7 @@ const seeded = (i) => {
   return v - Math.floor(v);
 };
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const bg = mountCanvas(root.querySelector(".bg-canvas"));
   const cameraRig = root.querySelector(".camera-rig");
   const lampHalo = root.querySelector(".lamp-halo");
@@ -137,3 +137,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

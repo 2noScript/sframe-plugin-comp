@@ -3,7 +3,7 @@ import * as THREE from "three";
 const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
 const easeInOut = (t) => t * t * (3 - 2 * t);
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector("[data-stage]");
   const pillBefore = root.querySelector("[data-pill-before]");
   const pillMid = root.querySelector("[data-pill-mid]");
@@ -199,3 +199,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

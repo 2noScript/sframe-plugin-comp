@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 080 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 # 080 · Animated Minhwa Folk Scroll Painting
 
 ## 1. Visual Style & Art Direction
@@ -38,7 +40,7 @@ narration: false
   - **16:9 (960×540)**: Horizontal scroll framing; pine & sun on left (`x=20%`), tiger & magpie action centered (`x=48–68%`), shop banner & vermilion seal anchored cleanly at bottom-center (`y=82%`).
 
 ## 4. Motion & Timing Grammar
-- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. Pounce arc, sprawl squash, grill sizzle, and seal stamp derive strictly from `seconds = timeTicks / ticksPerSecond`.
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. Pounce arc, sprawl squash, grill sizzle, and seal stamp derive strictly from `seconds = timeTicks / ticksPerSecond`.
 - **Beat Pacing (6s Preview / 8s Full)**:
   - `0.0–1.0s`: Calm folk scroll — tiger grins beneath the pine tree while magpie perches nearby.
   - `1.0–2.4s`: Tiger leaps in a comic arc at the magpie, misses, and sprawls flat on the hanji paper.

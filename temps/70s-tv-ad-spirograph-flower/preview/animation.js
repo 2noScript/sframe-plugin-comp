@@ -30,7 +30,7 @@ function drawSpiroRing(ctx, cx, cy, R, r, d, color, progress, lineWidth) {
   ctx.restore();
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".tv70-canvas");
   const ctx = canvas.getContext("2d");
   const copy = root.querySelector(".tv70-copy");
@@ -139,3 +139,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

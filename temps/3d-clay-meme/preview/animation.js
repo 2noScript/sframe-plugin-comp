@@ -111,7 +111,7 @@ function drawCalendar(ctx, dayStr, urgent) {
   }
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector("[data-stage]");
   if (!canvas) throw new Error("Missing Three.js Comp canvas");
   const meme1 = root.querySelector("[data-meme-1]");
@@ -402,3 +402,10 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});

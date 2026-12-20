@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 055 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -131,4 +133,4 @@ Mẫu **055 · Thế giới kẹo 3D lông xù** dài 6 giây (`960×540`, 16:9)
 
 - **Tỷ lệ 9:16 (1080×1920)**: 3 nhãn viên thuốc ở mép trên, xe tải và nhân vật ở giữa khung, từ cảm thán nghiêng ở 25–35% và thanh tiến độ + nút CTA ở đáy.
 - **Tỷ lệ 16:9 (960×540)**: Mở rộng đồi kẹo pastel và quỹ đạo bong bóng xà phòng sang hai bên; 3 nhãn viên thuốc xếp ngang trên cùng.
-- **Tính tất định (`timeTicks`)**: Quỹ đạo nhân vật, giá trị `uClean` của 14 lớp shader lông, độ rung xe tải, bong bóng Fresnel `uTime` và thanh tiến độ tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.
+- **Tính tất định (`timeTicks`)**: Quỹ đạo nhân vật, giá trị `uClean` của 14 lớp shader lông, độ rung xe tải, bong bóng Fresnel `uTime` và thanh tiến độ tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose({ state })`.

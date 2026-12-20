@@ -10,6 +10,8 @@ narration: false
 blurb: A carved wooden mold presses into a baked mooncake, lifts to reveal two golden raised words, flour dust drifting down.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 123 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -122,7 +124,7 @@ Each idea = one cake with a different word, lined up on the table; the camera sl
 - **16:9 Framing (960×540)**: Three.js `PerspectiveCamera(36, 16/9)` at 3/4 tabletop angle `(3.45, 4.64, 8.17)`, DOM title top-left (`left: 7%; top: 9%`).
 
 ### Motion & Timing Grammar
-- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. All transforms and particle positions are pure functions of `t = timeTicks / ticksPerSecond`.
+- **Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. All transforms and particle positions are pure functions of `t = timeTicks / ticksPerSecond`.
 - **Easing**: Heavy ease-in slam for mold press, sharp tap beats, smoothstep `p*p*(3-2*p)` for mold lift (`1.10–4.80s`).
 - **Particles**: Deterministic cyclic gravity `p = (t * 0.55 + random(i)) % 1` for ivory flour grains falling from the lifted mold.
 

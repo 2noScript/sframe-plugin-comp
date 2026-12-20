@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 070 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 # 070 · Low-Poly Tilt-Shift Street Model
 
 ## 1. Visual Style & Art Direction
@@ -40,7 +42,7 @@ narration: false
   - **16:9 (960×540)**: Wide low-poly district filling entire frame; roundabout centered (`x=50%, y=50%`), camera swooping smoothly from `3/4` angle to high overhead (`1.6–4.5s`); cream tourism card anchored at lower-left (`6%, 10%`).
 
 ## 4. Motion & Timing Grammar
-- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns `{ renderFrame({ timeTicks }), dispose() }`. All vehicle orbits, fountain spray, and camera swoop derive strictly from `seconds = timeTicks / ticksPerSecond`.
+- **Deterministic Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. All vehicle orbits, fountain spray, and camera swoop derive strictly from `seconds = timeTicks / ticksPerSecond`.
 - **Beat Pacing (6s Preview / 8s Full)**:
   - `0.0–1.5s`: 3/4 isometric view of the bustling miniature district; tiny cars zip around the central fountain.
   - `1.5–4.4s`: Camera swoops smoothly upward into a crisp top-down miniature angle (`smoothstep`).

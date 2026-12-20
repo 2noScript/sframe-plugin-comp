@@ -10,6 +10,8 @@ narration: false
 blurb: A cobalt-glaze brushstroke touches a white porcelain plate, bleeds like ink in water into words, then the plate turns to reveal a new pattern.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 125 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -126,7 +128,7 @@ Each idea = a different ceramic piece (a plate, a bowl seen from above, a vase s
 - **16:9 Framing (960×540)**: Centered plate (`r = 192px`) at `(480, 270)`, top label at `5.5%`, bottom italic subtitle at `4.5%` from bottom.
 
 ### Motion & Timing Grammar
-- **Contract**: Export `mount(root, { ticksPerSecond })` returning `{ renderFrame({ timeTicks }), dispose() }`. All brush sweeps, rim rotation, and bleed breathing derive deterministically from `t = timeTicks / ticksPerSecond`.
+- **Contract**: `mount(root, { ticksPerSecond })` returns instance state for `renderFrame({ state, timeTicks, params })`. All brush sweeps, rim rotation, and bleed breathing derive deterministically from `t = timeTicks / ticksPerSecond`.
 - **Easing**: `easeOut` (`1 - (1 - t)^3`) for initial camera descent (`1.12 → 1.0`) and calligraphy sweep; `easeInOut` (`t*t*(3-2*t)`) for the signature 360° plate spin (`3.4–4.55s`).
 - **Invariance During Spin**: Only the rim and its cobalt motifs rotate (`spinAngle`) with curved drag streaks; the center calligraphy remains stationary and readable.
 

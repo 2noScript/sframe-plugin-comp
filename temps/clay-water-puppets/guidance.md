@@ -10,6 +10,8 @@ narration: false
 blurb: A curved-roof water pavilion modeled in 3D clay, Teu the puppet shoots out of the pond and the water bursts up in a column.
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 110 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -108,9 +110,9 @@ Keep the pavilion, pond, afternoon sky and the main puppet throughout. Each 6–
 - Is the cream Baloo title thick with brown depth, the last phrase yellow, all letters intact?
 - Are the wooden signs y_1/y_2 and kenh_cta clearly readable and not covering the puppet's face?
 
-## 13. 16:9 Preview & Deterministic `renderFrame({ timeTicks })` Contract
+## 13. 16:9 Preview & Deterministic `renderFrame({ state, timeTicks, params })` Contract
 - **16:9 Framing (`960x540`)**: Three.js `PerspectiveCamera(36, 960/540)` frames the clay water puppet (Chú Tễu) emerging from a jade-green lotus pond in front of a curved-roof Vietnamese water-pavilion backdrop, with Canvas2D animated water ripples and DOM title.
 - **Module Contract**:
-  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`960x540`), clay puppet & pavilion meshes, and Canvas2D pond-ripple texture, returning `{ renderFrame({ timeTicks }), dispose() }`.
-  - `renderFrame({ timeTicks })` derives `seconds = timeTicks / ticksPerSecond` and deterministically animates puppet emergence, water ripples, and camera framing from `seconds`.
-  - `dispose()` traverses the scene to dispose geometries, materials, textures, and renderer. No `requestAnimationFrame` or unseeded randomness.
+  - `mount(root, { ticksPerSecond })` initializes WebGLRenderer (`960x540`), clay puppet & pavilion meshes, and Canvas2D pond-ripple texture, returning instance state for `renderFrame({ state, timeTicks, params })`.
+  - `renderFrame({ state, timeTicks, params })` derives `seconds = timeTicks / ticksPerSecond` and deterministically animates puppet emergence, water ripples, and camera framing from `seconds`.
+  - `dispose({ state })` traverses the scene to dispose geometries, materials, textures, and renderer. No `requestAnimationFrame` or unseeded randomness.

@@ -9,6 +9,8 @@ duration_s: 8
 narration: false
 ---
 
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 054 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+
 [Use this guide in an SFrame Comp](https://github.com/2noScript/sframe/blob/main/skills/sframe-comp/references/comp-style-guides.md)
 
 ## 1. One line
@@ -130,4 +132,4 @@ Mẫu **054 · Tranh khắc thực vật cổ** dài 6 giây (`960×540`, 16:9).
 
 - **Tỷ lệ 9:16 (1080×1920)**: Khung viền đôi, tiêu đề Herbarium ở trên, cụm hoa khắc trung tâm, tên Latin nghiêng ở 68–76% và nút xanh rêu ở đáy.
 - **Tỷ lệ 16:9 (960×540)**: Mở rộng khung viền đôi 920×504 cân đối quanh cành hoa trung tâm, giữ tên Latin và thanh dịch vụ ở đáy khung.
-- **Tính tất định (`timeTicks`)**: `stroke-dashoffset` nét mực, bán kính loang màu nước, 4 vòng sóng đồng tâm, quỹ đạo cánh hoa bay và độ hiện tên Latin tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose()`.
+- **Tính tất định (`timeTicks`)**: `stroke-dashoffset` nét mực, bán kính loang màu nước, 4 vòng sóng đồng tâm, quỹ đạo cánh hoa bay và độ hiện tên Latin tính trực tiếp từ `seconds = timeTicks / ticksPerSecond`, có `dispose({ state })`.

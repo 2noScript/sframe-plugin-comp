@@ -42,7 +42,7 @@ function drawLedText(ctx, text, x, y, color, size = 34) {
   ctx.restore();
 }
 
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const canvas = root.querySelector(".comp-canvas");
   const ledClock = root.querySelector(".led-clock");
   const rhymeBadge = root.querySelector(".rhyme-badge");
@@ -119,3 +119,10 @@ export function mount(root, { ticksPerSecond }) {
     dispose() {},
   };
 }
+
+export default SFrame.defineClip({
+  type: "comp",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+  dispose({ state }) { return state.dispose(); },
+});
