@@ -73,7 +73,7 @@ Adapt these files to the requested content, size, and duration. Run `sframe fing
 <!doctype html>
 <html><head>
   <meta charset="utf-8">
-  <script data-sframe-player src="https://cdn.jsdelivr.net/gh/2noScript/sframe-sdk@v0.1.0-dev.0/dist/sframe-sdk.min.js" integrity="sha256-URzZo1HO/yQEeZaZLYuQ+mGCB9T2BTDNCNFHZEKFgPk=" crossorigin="anonymous"></script>
+  <script data-sframe-sdk src="https://cdn.jsdelivr.net/gh/2noScript/sframe-sdk@v0.1.0-dev.0/dist/sframe-sdk.min.js" integrity="sha256-URzZo1HO/yQEeZaZLYuQ+mGCB9T2BTDNCNFHZEKFgPk=" crossorigin="anonymous"></script>
   <script type="importmap">
     {
       "imports": {
