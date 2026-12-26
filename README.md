@@ -4,7 +4,11 @@ Editable HTML, CSS and JavaScript compositions for SFrame.
 
 ## Install
 
-In **Settings → Plugins**, add [this repository](https://github.com/Script-Frame/sframe-plugin-comp) and select **Download**.
+```text
+https://github.com/Script-Frame/sframe-plugin-comp
+```
+
+Paste this URL into **Settings → Plugins → Add plugin**, then select **Download**.
 
 ## Usage
 
