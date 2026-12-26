@@ -15,7 +15,7 @@ segment='[a-z0-9]([a-z0-9-]*[a-z0-9])?'
 [[ "$id" =~ ^$segment(\.$segment)+$ ]]
 [[ "$kind" == comp_pack || "$kind" == captions_pack ]]
 [[ "$(jq -er '.repository' plugin.json)" == "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" ]]
-jq -e '.manifest_version == 1 and .api_version == 1 and .catalog == "catalog.json" and (has("clips") | not)' plugin.json >/dev/null
+jq -e '.manifest_version == 2 and .api_version == 1 and (.items | type == "array" and length > 0) and (.requires | type == "array")' plugin.json >/dev/null
 
 if [[ "$GITHUB_REF_TYPE" == tag ]]; then
   [[ "$GITHUB_REF_NAME" == "$tag" ]]
@@ -30,24 +30,24 @@ elif [[ "$BEFORE_SHA" != 0000000000000000000000000000000000000000 ]]; then
   fi
 fi
 
-entries=$(jq -er 'select(type == "object" and length > 0) | to_entries[] | [.key, .value.directory, (.value.category // "-")] | @tsv' catalog.json)
-while IFS=$'\t' read -r template_id directory category; do
-  [[ "$template_id" =~ ^[0-9]{3}$ && "$directory" =~ ^temps/[a-z0-9]+(-[a-z0-9]+)*$ ]]
+entries=$(jq -er '.items[] | [.id, (.entry | sub("/guidance.md$"; "")), .kind] | @tsv' plugin.json)
+while IFS=$'\t' read -r template_id directory item_kind; do
+  [[ "$template_id" =~ ^[0-9]{3}$ && "$directory" =~ ^plugins/[a-z0-9]+(-[a-z0-9]+)*$ ]]
   grep -Fxq "id: \"$template_id\"" "$directory/guidance.md"
   test -s "$directory/thumb.webp"
   if [[ "$kind" == comp_pack ]]; then
-    [[ "$category" != captions ]]
+    [[ "$item_kind" == comp_template ]]
     for file in index.html style.css animation.js; do
       test -s "$directory/preview/$file"
     done
   else
-    [[ "$category" == captions ]]
+    [[ "$item_kind" == caption_template ]]
   fi
 done <<< "$entries"
 
-git ls-tree -r "$GITHUB_SHA" -- plugin.json catalog.json LICENSE temps | awk '$1 !~ /^100(644|755)$/ {exit 1}'
+git ls-tree -r "$GITHUB_SHA" -- plugin.json LICENSE plugins | awk '$1 !~ /^100(644|755)$/ {exit 1}'
 asset="$RUNNER_TEMP/$id-$version.zip"
-git archive --format=zip --output="$asset" "$GITHUB_SHA" -- plugin.json catalog.json LICENSE temps
+git archive --format=zip --output="$asset" "$GITHUB_SHA" -- plugin.json LICENSE plugins
 unzip -tq "$asset"
 
 if git show-ref --verify --quiet "$tag_ref"; then

@@ -1,0 +1,58 @@
+---
+id: "097"
+title: Anime cel sunset showdown
+category: ads
+genre: "martial arts school / sports class"
+technique: [svg, dom, canvas2d]
+difficulty: 4
+duration_s: 6
+narration: false
+name_vi: "Anime cel đối kháng hoàng hôn"
+description: "Hoạt hình 2D cel kiểu anime đối kháng: đòn đánh lao vào camera, tia tốc độ, sóng xung kích, hoàng hôn."
+---
+
+# 097 · Anime cel sunset showdown
+
+Sell the force of a training combination against a sunset. Reserve the center for foreshortening and the lower strip for landing dust.
+
+[Library image](thumb.webp) · [Preview document](preview/index.html) · [Layout](preview/style.css) · [Frame logic](preview/animation.js) · [Graphics helpers](preview/graphics.js)
+
+## Prepare the scene
+
+The supplied scene **Đấu trường anime hoàng hôn** runs for 6 seconds at 960 × 540. This is a reference size and duration. Compose for the requested frame and let recorded dialogue determine the final cut when present.
+
+- Replace the sample copy before delivery. Text to locate in the document includes “IRON FIST DOJO Evening class starts Monday”. Check dynamic labels in `animation.js` as well.
+- Locate the scene elements via `.speed-canvas`, `.anime-hero`, `.hero-shadow`, `.punch-arm`, `.kick-leg`, `.impact-star`, `.shockwave`, `.dust-puffs`. Keep their selectors in sync with the module when editing markup.
+- Reference swatches in the package include `#1E2440`, `#FFF6D8`, `#4AA8E8`, `#F6C860`, `#F28A2A`, `#FDFAF2`, `#F2E6D0`. Check contrast against the actual composited background before substituting a new palette.
+
+## Motion and sound direction
+
+Drive a fist toward the lens, release the shock ring at extension, then travel through a high kick. Let weight return to the feet before the class name enters.
+
+Verify that the dust starts at the floor. Separate the air cut, strike and landing into three cues. Sound cues are production suggestions. Check the media track separately.
+
+### Timing anchors in the supplied JavaScript
+
+| Source interval | Binding | Progress expression |
+| --- | --- | --- |
+| 0.8–1.45 s | `hitP` | `(t - 0.8) / 0.65` |
+| 1.8–3.7 s | `hx` | `smooth(1.8, 3.7, t)` |
+| 4.1–4.65 s | `plateP` | `smooth(4.1, 4.65, t)` |
+
+For a longer sequence, extend the anticipation or the reading hold around the main event. Retime the linked channels together and add a new consequence before repeating a motion. For portrait framing, place the secondary text outside the main travel path and recheck both extremes.
+
+## Build in SFrame
+
+- **svg** · Preserve the SVG viewBox and the local origin of each animated group. Scope masks and paint references to the current instance.
+- **dom** · Measure live HTML after the font loads. Fit the longest localized line inside its container at the delivery ratio.
+- **canvas2d** · Scale the 2D backing store to the design resolution. Restore transforms and clipping after each pass so a repeated tick draws the same pixels.
+
+For a sample copy, run `sframe comp init --template 097 --json`. For an animated film, start a fresh Comp without `--template`. Rebuild the visual technique around the approved shots using the Film SDK. Keep a single `main[data-clip-api="1"][data-clip-kind="comp"]` and use the clip's source tick in `renderFrame`.
+
+### Pinned scripts and integrity
+
+- [sframe-sdk.min.js](https://cdn.jsdelivr.net/gh/2noScript/sframe-sdk@v0.1.0-dev.0/dist/sframe-sdk.min.js) · `sha256-URzZo1HO/yQEeZaZLYuQ+mGCB9T2BTDNCNFHZEKFgPk=`
+
+## Review
+
+Compare the opening, the midpoint and the last visible frame with the intended visual progression. Seek back to the midpoint and check registration against the first pass. Inspect the final crop at Library size. After editing, run `sframe fingerprint <directory> --json` followed by `sframe validate-comp <directory> --json`.

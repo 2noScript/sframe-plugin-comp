@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 
 
 PACK_ROOT = Path(__file__).resolve().parents[1]
-CATALOG = PACK_ROOT / "catalog.json"
+MANIFEST = PACK_ROOT / "plugin.json"
 FPS = 30
 TICKS_PER_SECOND = 120_000
 TICKS_PER_FRAME = TICKS_PER_SECOND // FPS
@@ -95,11 +95,11 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True, help="New directory for review frames")
     args = parser.parse_args()
 
-    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
-    entry = catalog.get(args.id)
-    if entry is None or entry.get("category") == "captions":
+    items = json.loads(MANIFEST.read_text(encoding="utf-8"))["items"]
+    entry = next((item for item in items if item["id"] == args.id), None)
+    if entry is None or entry["kind"] != "comp_template":
         parser.error(f"Unknown Comp template {args.id}")
-    preview = PACK_ROOT / entry["directory"] / "preview"
+    preview = (PACK_ROOT / entry["entry"]).parent / "preview"
     for filename in ("index.html", "style.css", "animation.js"):
         if not (preview / filename).is_file():
             parser.error(f"Comp {args.id} needs an authored preview at {preview / filename}")

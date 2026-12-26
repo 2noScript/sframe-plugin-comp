@@ -1,17 +1,23 @@
 # SFrame Comp Templates
 
+Use SFrame manifest v2 (`manifest_version: 2`). Declare each item in `plugin.json` with `id`, `kind` and `entry`. Set `preview` to `{"thumbnail":"thumb.webp","entry":"preview/index.html"}`. The ZIP contains only `plugin.json`, `LICENSE` and `plugins/`.
+
 This release targets [SFrame Clip API 1](https://github.com/2noScript/sframe-sdk/releases/tag/v0.1.0-dev.0). Use an SFrame build that recognizes the new `data-sframe-sdk` marker. Earlier builds should stay on pack 2.0.0. Each clip uses a complete HTML document, style.css and an animation.js module with a default SFrame.defineClip export. Run `sframe validate-clip <directory> --json` before testing the rendered result.
 
 Source for the `sframe.comp` plugin. The public repository is `2noScript/sframe-plugin-comp`. The manifest uses the `comp_pack` contract. A template bundles one guide, a 640 × 360 WebP thumbnail and a validated Comp preview of up to six seconds.
 
 Browse all 150 templates in the [gallery](GALLERY.md). Use the three-digit ID from the gallery or SFrame Library.
 
-The root `catalog.json` maps each ID to a directory under `temps/`.
+The root `plugin.json` declares each ID in `items`. Each entry points to `plugins/<slug>/guidance.md`, whose YAML header contains the template metadata.
 
 Validate a preview with `sframe validate-comp <directory>/preview --json` after updating its fingerprint with `sframe fingerprint <directory>/preview`.
 
 The release workflow packages this repo when its manifest version changes or the matching tag is pushed. The first release tag is `v1.0.0` and the asset is `sframe.comp-1.0.0.zip`.
 
+
+## Maintaining a guide
+
+Write the direction from the SFrame scene in the same folder. Check the scene duration, layer anchors and timing against its source. Keep the template ID and image stable when editing guidance. Suggested sound design is optional. Set the production duration from the approved cut and recorded performances.
 
 ## HTML contract
 

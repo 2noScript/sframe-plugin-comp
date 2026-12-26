@@ -1,9 +1,9 @@
 {
-  "manifest_version": 1,
+  "manifest_version": 2,
   "id": "sframe.comp",
   "name": "SFrame Comp Templates",
   "description": "Reusable Comp guides and editable HTML, CSS, and JavaScript previews.",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "kind": "comp_pack",
   "api_version": 1,
   "repository": "https://github.com/2noScript/sframe-plugin-comp",
@@ -13,5 +13,1357 @@
     "github": "2noScript",
     "avatar_url": "https://github.com/2noScript.png"
   },
-  "catalog": "catalog.json"
+  "requires": [],
+  "items": [
+    {
+      "id": "001",
+      "kind": "comp_template",
+      "entry": "plugins/hypothetical-black-hole/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "002",
+      "kind": "comp_template",
+      "entry": "plugins/sunbeams-under-the-ocean/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "003",
+      "kind": "comp_template",
+      "entry": "plugins/bold-outline-flat-animation-time-slipping-by/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "004",
+      "kind": "comp_template",
+      "entry": "plugins/mystery-file-stormy-night/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "005",
+      "kind": "comp_template",
+      "entry": "plugins/cosmic-scale-zoom/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "006",
+      "kind": "comp_template",
+      "entry": "plugins/parchment-map-chibi-showdown/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "007",
+      "kind": "comp_template",
+      "entry": "plugins/text-message-story/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "008",
+      "kind": "comp_template",
+      "entry": "plugins/kawaii-pastel-magnifier-peek/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "009",
+      "kind": "comp_template",
+      "entry": "plugins/green-terminal-board-compound-interest/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "010",
+      "kind": "comp_template",
+      "entry": "plugins/pixel-8-bit-crt-platformer/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "011",
+      "kind": "comp_template",
+      "entry": "plugins/paper-cutout-explainer/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "012",
+      "kind": "comp_template",
+      "entry": "plugins/ink-wash-quote/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "014",
+      "kind": "comp_template",
+      "entry": "plugins/low-poly-3d-night-city-drone/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "015",
+      "kind": "comp_template",
+      "entry": "plugins/3d-construction-time-lapse-diorama/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "016",
+      "kind": "comp_template",
+      "entry": "plugins/glossy-3d-color-swap-toy/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "017",
+      "kind": "comp_template",
+      "entry": "plugins/comic-book-superhero/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "018",
+      "kind": "comp_template",
+      "entry": "plugins/pink-liquid-marble-with-gold-veins/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "019",
+      "kind": "comp_template",
+      "entry": "plugins/neon-gym-on-a-brick-wall/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "020",
+      "kind": "comp_template",
+      "entry": "plugins/top-down-wooden-table-with-milk-foam-art/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "021",
+      "kind": "comp_template",
+      "entry": "plugins/seeds-become-a-home/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "022",
+      "kind": "comp_template",
+      "entry": "plugins/midnight-vhs-tape/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "023",
+      "kind": "comp_template",
+      "entry": "plugins/storytelling-clay-vase/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "024",
+      "kind": "comp_template",
+      "entry": "plugins/cave-wall-by-torchlight/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "025",
+      "kind": "comp_template",
+      "entry": "plugins/folk-woodblock-print/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "026",
+      "kind": "comp_template",
+      "entry": "plugins/felt-bedtime-story/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "027",
+      "kind": "comp_template",
+      "entry": "plugins/3d-mechanical-teardown/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "028",
+      "kind": "comp_template",
+      "entry": "plugins/medieval-manuscript/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "029",
+      "kind": "comp_template",
+      "entry": "plugins/silent-horror-film/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "030",
+      "kind": "comp_template",
+      "entry": "plugins/3d-kinetic-sand-cutting/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "031",
+      "kind": "comp_template",
+      "entry": "plugins/flipping-azulejo-tile-painting/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "032",
+      "kind": "comp_template",
+      "entry": "plugins/perforated-paper-shadow-puppets/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "033",
+      "kind": "comp_template",
+      "entry": "plugins/vintage-travel-poster/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "034",
+      "kind": "comp_template",
+      "entry": "plugins/3d-clay-meme/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "035",
+      "kind": "comp_template",
+      "entry": "plugins/3d-little-shop-on-a-rainy-night/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "036",
+      "kind": "comp_template",
+      "entry": "plugins/3d-busy-night-street/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "037",
+      "kind": "comp_template",
+      "entry": "plugins/ten-materials-one-composition/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "038",
+      "kind": "comp_template",
+      "entry": "plugins/eight-materials-one-leap/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "039",
+      "kind": "comp_template",
+      "entry": "plugins/parody-action-trailer/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "040",
+      "kind": "comp_template",
+      "entry": "plugins/three-color-linocut-print/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "041",
+      "kind": "comp_template",
+      "entry": "plugins/tilt-shift-miniature-model/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "042",
+      "kind": "comp_template",
+      "entry": "plugins/bauhaus-myth-busting-poster/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "043",
+      "kind": "comp_template",
+      "entry": "plugins/ironbow-thermal-camera-hud/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "044",
+      "kind": "comp_template",
+      "entry": "plugins/3d-paper-cut-pop-up-book/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "045",
+      "kind": "comp_template",
+      "entry": "plugins/black-and-white-halftone-manga-page/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "046",
+      "kind": "comp_template",
+      "entry": "plugins/watercolor-sketch/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "047",
+      "kind": "comp_template",
+      "entry": "plugins/origami-that-folds-itself-under-a-desk-lamp/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "048",
+      "kind": "comp_template",
+      "entry": "plugins/cut-and-paste-photocopy-zine/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "049",
+      "kind": "comp_template",
+      "entry": "plugins/floating-isometric-voxel-island/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "050",
+      "kind": "comp_template",
+      "entry": "plugins/3d-twisted-balloon-animal/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "051",
+      "kind": "comp_template",
+      "entry": "plugins/gold-art-deco-poster/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "052",
+      "kind": "comp_template",
+      "entry": "plugins/old-film-rubber-hose-cartoon/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "053",
+      "kind": "comp_template",
+      "entry": "plugins/sparkling-anime-food/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "054",
+      "kind": "comp_template",
+      "entry": "plugins/antique-botanical-engraving/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "055",
+      "kind": "comp_template",
+      "entry": "plugins/fluffy-3d-candy-world/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "056",
+      "kind": "comp_template",
+      "entry": "plugins/90s-pixel-computer-screen/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "057",
+      "kind": "comp_template",
+      "entry": "plugins/children-s-crayon-drawing/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "058",
+      "kind": "comp_template",
+      "entry": "plugins/3d-glass-object-slicing/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "059",
+      "kind": "comp_template",
+      "entry": "plugins/windswept-anime-backdrop/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "060",
+      "kind": "comp_template",
+      "entry": "plugins/3d-bedroom-light-shift/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "061",
+      "kind": "comp_template",
+      "entry": "plugins/y2k-glossy-blue-sky/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "062",
+      "kind": "comp_template",
+      "entry": "plugins/3-color-risograph-poster/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "063",
+      "kind": "comp_template",
+      "entry": "plugins/60s-color-horror-movie-poster/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "064",
+      "kind": "comp_template",
+      "entry": "plugins/flat-striped-circus-poster-with-rays/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "065",
+      "kind": "comp_template",
+      "entry": "plugins/stop-motion-knitted-fabric/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "066",
+      "kind": "comp_template",
+      "entry": "plugins/melting-frosted-glass-revealing-warm-light/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "067",
+      "kind": "comp_template",
+      "entry": "plugins/bouncy-wobbling-translucent-3d-jelly/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "068",
+      "kind": "comp_template",
+      "entry": "plugins/3d-plastic-toy-mascot-assembling-a-dish/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "069",
+      "kind": "comp_template",
+      "entry": "plugins/mother-of-pearl-desert-with-serif-captions/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "070",
+      "kind": "comp_template",
+      "entry": "plugins/low-poly-tilt-shift-street-model/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "071",
+      "kind": "comp_template",
+      "entry": "plugins/gold-velvet-curtain-opera-stage/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "072",
+      "kind": "comp_template",
+      "entry": "plugins/3d-macro-clay-with-blurred-foreground/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "073",
+      "kind": "comp_template",
+      "entry": "plugins/focus-pulled-beaded-scale-macro/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "074",
+      "kind": "comp_template",
+      "entry": "plugins/copper-art-deco-corridor/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "075",
+      "kind": "comp_template",
+      "entry": "plugins/70s-tv-ad-spirograph-flower/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "076",
+      "kind": "comp_template",
+      "entry": "plugins/pencil-sketch-slides-away-to-reveal-the-real-dish/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "077",
+      "kind": "comp_template",
+      "entry": "plugins/boiling-ballpoint-doodle/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "078",
+      "kind": "comp_template",
+      "entry": "plugins/indigo-dyed-cloth-with-spreading-color-change/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "079",
+      "kind": "comp_template",
+      "entry": "plugins/mirror-lacquer-3d-puppet-stage/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "080",
+      "kind": "comp_template",
+      "entry": "plugins/animated-minhwa-folk-scroll-painting/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "081",
+      "kind": "comp_template",
+      "entry": "plugins/shattered-ceramic-reassembling-with-3d-kintsugi-gold/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "082",
+      "kind": "comp_template",
+      "entry": "plugins/self-painting-madhubani-folk-art/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "083",
+      "kind": "comp_template",
+      "entry": "plugins/ebru-needle-pulled-paint-on-water/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "084",
+      "kind": "comp_template",
+      "entry": "plugins/egyptian-wall-painting-by-torchlight/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "085",
+      "kind": "comp_template",
+      "entry": "plugins/loom-weaving-fabric-stitch-by-stitch/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "086",
+      "kind": "comp_template",
+      "entry": "plugins/bold-outline-vector-art-under-the-moon/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "087",
+      "kind": "comp_template",
+      "entry": "plugins/hand-painted-fileteado-sign/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "088",
+      "kind": "comp_template",
+      "entry": "plugins/diagonal-crayon-futurist-poster/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "089",
+      "kind": "comp_template",
+      "entry": "plugins/living-brushstroke-impressionist-painting/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "090",
+      "kind": "comp_template",
+      "entry": "plugins/rainbow-neon-chicha-poster/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "091",
+      "kind": "comp_template",
+      "entry": "plugins/tattoo-flash-sheet-popping-into-stickers/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "092",
+      "kind": "comp_template",
+      "entry": "plugins/cyanotype-print-with-brushed-edges/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "093",
+      "kind": "comp_template",
+      "entry": "plugins/3d-stop-motion-plastic-bricks/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "094",
+      "kind": "comp_template",
+      "entry": "plugins/ps1-low-poly-3d-gameplay/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "095",
+      "kind": "comp_template",
+      "entry": "plugins/pulp-halftone-magazine-cover/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "096",
+      "kind": "comp_template",
+      "entry": "plugins/3d-molten-metal-macro/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "097",
+      "kind": "comp_template",
+      "entry": "plugins/anime-cel-sunset-showdown/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "098",
+      "kind": "comp_template",
+      "entry": "plugins/red-velvet-card-table-antique-print/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "099",
+      "kind": "comp_template",
+      "entry": "plugins/glowing-3d-circuit-board-macro/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "100",
+      "kind": "comp_template",
+      "entry": "plugins/lidar-scan-point-cloud/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "101",
+      "kind": "comp_template",
+      "entry": "plugins/art-nouveau-lithograph-poster/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "102",
+      "kind": "comp_template",
+      "entry": "plugins/melting-psychedelic-poster/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "103",
+      "kind": "comp_template",
+      "entry": "plugins/long-exposure-light-trails/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "104",
+      "kind": "comp_template",
+      "entry": "plugins/transit-map-glyph-drawing/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "105",
+      "kind": "comp_template",
+      "entry": "plugins/corner-street-3d-illusion-led-billboard/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "106",
+      "kind": "comp_template",
+      "entry": "plugins/fishing-line-vector-field/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "107",
+      "kind": "comp_template",
+      "entry": "plugins/hang-trong-weather/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "108",
+      "kind": "comp_template",
+      "entry": "plugins/postage-stamp-unboxing/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "109",
+      "kind": "comp_template",
+      "entry": "plugins/manga-chart/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "110",
+      "kind": "comp_template",
+      "entry": "plugins/clay-water-puppets/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "111",
+      "kind": "comp_template",
+      "entry": "plugins/kaleidoscope-of-likes/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "112",
+      "kind": "comp_template",
+      "entry": "plugins/glitch-lacquer/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "113",
+      "kind": "comp_template",
+      "entry": "plugins/logistics-stamp/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "114",
+      "kind": "comp_template",
+      "entry": "plugins/bamboo-zoetrope-scanner/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "115",
+      "kind": "comp_template",
+      "entry": "plugins/sonar-pin-screen/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "116",
+      "kind": "comp_template",
+      "entry": "plugins/do-paper-ecg/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "117",
+      "kind": "comp_template",
+      "entry": "plugins/bamboo-kite-aerodynamic-comic-strip/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "118",
+      "kind": "comp_template",
+      "entry": "plugins/spreadsheet-aquarium/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "119",
+      "kind": "comp_template",
+      "entry": "plugins/clay-tablet-messages/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "120",
+      "kind": "comp_template",
+      "entry": "plugins/living-grid-notebook/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "121",
+      "kind": "comp_template",
+      "entry": "plugins/cloisonne-forecast/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "122",
+      "kind": "comp_template",
+      "entry": "plugins/denim-patch/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "123",
+      "kind": "comp_template",
+      "entry": "plugins/mooncake-mold-stamping-words/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "124",
+      "kind": "comp_template",
+      "entry": "plugins/ink-scoreboard/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "125",
+      "kind": "comp_template",
+      "entry": "plugins/liquid-bat-trang-blue-ceramic/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "126",
+      "kind": "comp_template",
+      "entry": "plugins/bronze-drum-bullet-hell/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "127",
+      "kind": "comp_template",
+      "entry": "plugins/dong-ho-prints-with-a-health-bar/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "128",
+      "kind": "comp_template",
+      "entry": "plugins/poetry-stock-ticker-board/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "129",
+      "kind": "comp_template",
+      "entry": "plugins/spinning-shadow-lantern/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "130",
+      "kind": "comp_template",
+      "entry": "plugins/rear-projection-chase/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "131",
+      "kind": "comp_template",
+      "entry": "plugins/gold-mosaic-emoji/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "132",
+      "kind": "comp_template",
+      "entry": "plugins/3d-sidewalk-chalk/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "133",
+      "kind": "comp_template",
+      "entry": "plugins/assembly-line-smear-frames/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "134",
+      "kind": "comp_template",
+      "entry": "plugins/3d-to-he-dough-figurine/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "135",
+      "kind": "comp_template",
+      "entry": "plugins/ferrofluid-maze-ink/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "136",
+      "kind": "comp_template",
+      "entry": "plugins/sticker-bomb-breaking-news/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "137",
+      "kind": "comp_template",
+      "entry": "plugins/paper-doll-outfit-change/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "138",
+      "kind": "comp_template",
+      "entry": "plugins/spectrogram-speech-balloons/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "139",
+      "kind": "comp_template",
+      "entry": "plugins/molecular-bubble-wrap/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "140",
+      "kind": "comp_template",
+      "entry": "plugins/saigon-sign-painter/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "141",
+      "kind": "comp_template",
+      "entry": "plugins/stained-glass-cross-section/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "142",
+      "kind": "comp_template",
+      "entry": "plugins/pixel-cross-stitch/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "143",
+      "kind": "comp_template",
+      "entry": "plugins/four-seismic-panels/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "144",
+      "kind": "comp_template",
+      "entry": "plugins/data-lanterns/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "145",
+      "kind": "comp_template",
+      "entry": "plugins/motion-title/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "146",
+      "kind": "comp_template",
+      "entry": "plugins/popup-2d/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "147",
+      "kind": "comp_template",
+      "entry": "plugins/popup-3d/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "148",
+      "kind": "comp_template",
+      "entry": "plugins/structures/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "149",
+      "kind": "comp_template",
+      "entry": "plugins/papercraft-sports/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "150",
+      "kind": "comp_template",
+      "entry": "plugins/vietnamese-chibi-village-story/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    },
+    {
+      "id": "253",
+      "kind": "comp_template",
+      "entry": "plugins/watercolor-storybook-village/guidance.md",
+      "preview": {
+        "thumbnail": "thumb.webp",
+        "entry": "preview/index.html"
+      }
+    }
+  ]
 }
