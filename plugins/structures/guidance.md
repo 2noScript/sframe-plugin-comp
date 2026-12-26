@@ -12,7 +12,7 @@ description: "A Three.js starter for combining flat cards, slotted crosses, and 
 
 **SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 148 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
 
-[Use this guide in an SFrame Comp](https://github.com/2noScript/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/comp-style-guides.md)
+[Use this guide in an SFrame Comp](https://github.com/Script-Frame/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/comp-style-guides.md)
 
 ## 1. Intent
 
@@ -53,7 +53,7 @@ Place hinge pivots where pieces meet the page. Stagger the reveals and move the 
 
 ## 8. Implementation
 
-Drive the hinge angles and camera from source ticks. Release owned materials, geometry and textures when done. Use the [shared joint rules](https://github.com/2noScript/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/papercraft.md#build-the-joints) to prevent intersections and keep objects on the page.
+Drive the hinge angles and camera from source ticks. Release owned materials, geometry and textures when done. Use the [shared joint rules](https://github.com/Script-Frame/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/papercraft.md#build-the-joints) to prevent intersections and keep objects on the page.
 
 | Form | Build |
 | --- | --- |
@@ -74,7 +74,7 @@ Adapt these files to the requested content, size, and duration. Run `sframe fing
 <!doctype html>
 <html><head>
   <meta charset="utf-8">
-  <script data-sframe-sdk src="https://cdn.jsdelivr.net/gh/2noScript/sframe-sdk@v0.1.0-dev.0/dist/sframe-sdk.min.js" integrity="sha256-URzZo1HO/yQEeZaZLYuQ+mGCB9T2BTDNCNFHZEKFgPk=" crossorigin="anonymous"></script>
+  <script data-sframe-sdk src="https://cdn.jsdelivr.net/gh/Script-Frame/sframe-sdk@v1.0.0/dist/sframe-sdk.min.js" integrity="sha256-Y3ZAcDDpY5a3QvedjMJJXDHrQSIBHLa2yDeiZbj7gvw=" crossorigin="anonymous"></script>
   <script type="importmap">
     {
       "imports": {

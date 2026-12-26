@@ -3,10 +3,10 @@
   "id": "sframe.comp",
   "name": "SFrame Comp Templates",
   "description": "Reusable Comp guides and editable HTML, CSS, and JavaScript previews.",
-  "version": "2.0.2",
+  "version": "1.0.0",
   "kind": "comp_pack",
   "api_version": 1,
-  "repository": "https://github.com/2noScript/sframe-plugin-comp",
+  "repository": "https://github.com/Script-Frame/sframe-plugin-comp",
   "license": "LicenseRef-SFrame",
   "author": {
     "name": "2noScript",
@@ -17,6 +17,7 @@
   "items": [
     {
       "id": "001",
+      "name": "Hypothetical black hole",
       "kind": "comp_template",
       "entry": "plugins/hypothetical-black-hole/guidance.md",
       "preview": {
@@ -26,6 +27,7 @@
     },
     {
       "id": "002",
+      "name": "Sunbeams under the ocean",
       "kind": "comp_template",
       "entry": "plugins/sunbeams-under-the-ocean/guidance.md",
       "preview": {
@@ -35,6 +37,7 @@
     },
     {
       "id": "003",
+      "name": "Bold-outline flat animation, time slipping by",
       "kind": "comp_template",
       "entry": "plugins/bold-outline-flat-animation-time-slipping-by/guidance.md",
       "preview": {
@@ -44,6 +47,7 @@
     },
     {
       "id": "004",
+      "name": "Mystery file, stormy night",
       "kind": "comp_template",
       "entry": "plugins/mystery-file-stormy-night/guidance.md",
       "preview": {
@@ -53,6 +57,7 @@
     },
     {
       "id": "005",
+      "name": "Cosmic scale zoom",
       "kind": "comp_template",
       "entry": "plugins/cosmic-scale-zoom/guidance.md",
       "preview": {
@@ -62,6 +67,7 @@
     },
     {
       "id": "006",
+      "name": "Parchment map, chibi showdown",
       "kind": "comp_template",
       "entry": "plugins/parchment-map-chibi-showdown/guidance.md",
       "preview": {
@@ -71,6 +77,7 @@
     },
     {
       "id": "007",
+      "name": "Text-message story",
       "kind": "comp_template",
       "entry": "plugins/text-message-story/guidance.md",
       "preview": {
@@ -80,6 +87,7 @@
     },
     {
       "id": "008",
+      "name": "Kawaii pastel magnifier peek",
       "kind": "comp_template",
       "entry": "plugins/kawaii-pastel-magnifier-peek/guidance.md",
       "preview": {
@@ -89,6 +97,7 @@
     },
     {
       "id": "009",
+      "name": "Green terminal board, compound interest",
       "kind": "comp_template",
       "entry": "plugins/green-terminal-board-compound-interest/guidance.md",
       "preview": {
@@ -98,6 +107,7 @@
     },
     {
       "id": "010",
+      "name": "Pixel 8-bit CRT platformer",
       "kind": "comp_template",
       "entry": "plugins/pixel-8-bit-crt-platformer/guidance.md",
       "preview": {
@@ -107,6 +117,7 @@
     },
     {
       "id": "011",
+      "name": "Paper cutout explainer",
       "kind": "comp_template",
       "entry": "plugins/paper-cutout-explainer/guidance.md",
       "preview": {
@@ -116,6 +127,7 @@
     },
     {
       "id": "012",
+      "name": "Ink-wash quote",
       "kind": "comp_template",
       "entry": "plugins/ink-wash-quote/guidance.md",
       "preview": {
@@ -125,6 +137,7 @@
     },
     {
       "id": "014",
+      "name": "Low-poly 3D night-city drone",
       "kind": "comp_template",
       "entry": "plugins/low-poly-3d-night-city-drone/guidance.md",
       "preview": {
@@ -134,6 +147,7 @@
     },
     {
       "id": "015",
+      "name": "3D construction time-lapse diorama",
       "kind": "comp_template",
       "entry": "plugins/3d-construction-time-lapse-diorama/guidance.md",
       "preview": {
@@ -143,6 +157,7 @@
     },
     {
       "id": "016",
+      "name": "Glossy 3D color-swap toy",
       "kind": "comp_template",
       "entry": "plugins/glossy-3d-color-swap-toy/guidance.md",
       "preview": {
@@ -152,6 +167,7 @@
     },
     {
       "id": "017",
+      "name": "Comic-book superhero",
       "kind": "comp_template",
       "entry": "plugins/comic-book-superhero/guidance.md",
       "preview": {
@@ -161,6 +177,7 @@
     },
     {
       "id": "018",
+      "name": "Pink liquid marble with gold veins",
       "kind": "comp_template",
       "entry": "plugins/pink-liquid-marble-with-gold-veins/guidance.md",
       "preview": {
@@ -170,6 +187,7 @@
     },
     {
       "id": "019",
+      "name": "Neon gym on a brick wall",
       "kind": "comp_template",
       "entry": "plugins/neon-gym-on-a-brick-wall/guidance.md",
       "preview": {
@@ -179,6 +197,7 @@
     },
     {
       "id": "020",
+      "name": "Top-down wooden table with milk-foam art",
       "kind": "comp_template",
       "entry": "plugins/top-down-wooden-table-with-milk-foam-art/guidance.md",
       "preview": {
@@ -188,6 +207,7 @@
     },
     {
       "id": "021",
+      "name": "Seeds become a home",
       "kind": "comp_template",
       "entry": "plugins/seeds-become-a-home/guidance.md",
       "preview": {
@@ -197,6 +217,7 @@
     },
     {
       "id": "022",
+      "name": "Midnight VHS tape",
       "kind": "comp_template",
       "entry": "plugins/midnight-vhs-tape/guidance.md",
       "preview": {
@@ -206,6 +227,7 @@
     },
     {
       "id": "023",
+      "name": "Storytelling clay vase",
       "kind": "comp_template",
       "entry": "plugins/storytelling-clay-vase/guidance.md",
       "preview": {
@@ -215,6 +237,7 @@
     },
     {
       "id": "024",
+      "name": "Cave wall by torchlight",
       "kind": "comp_template",
       "entry": "plugins/cave-wall-by-torchlight/guidance.md",
       "preview": {
@@ -224,6 +247,7 @@
     },
     {
       "id": "025",
+      "name": "Folk woodblock print",
       "kind": "comp_template",
       "entry": "plugins/folk-woodblock-print/guidance.md",
       "preview": {
@@ -233,6 +257,7 @@
     },
     {
       "id": "026",
+      "name": "Felt bedtime story",
       "kind": "comp_template",
       "entry": "plugins/felt-bedtime-story/guidance.md",
       "preview": {
@@ -242,6 +267,7 @@
     },
     {
       "id": "027",
+      "name": "3D mechanical teardown",
       "kind": "comp_template",
       "entry": "plugins/3d-mechanical-teardown/guidance.md",
       "preview": {
@@ -251,6 +277,7 @@
     },
     {
       "id": "028",
+      "name": "Medieval manuscript",
       "kind": "comp_template",
       "entry": "plugins/medieval-manuscript/guidance.md",
       "preview": {
@@ -260,6 +287,7 @@
     },
     {
       "id": "029",
+      "name": "Silent horror film",
       "kind": "comp_template",
       "entry": "plugins/silent-horror-film/guidance.md",
       "preview": {
@@ -269,6 +297,7 @@
     },
     {
       "id": "030",
+      "name": "3D kinetic sand cutting",
       "kind": "comp_template",
       "entry": "plugins/3d-kinetic-sand-cutting/guidance.md",
       "preview": {
@@ -278,6 +307,7 @@
     },
     {
       "id": "031",
+      "name": "Flipping azulejo tile painting",
       "kind": "comp_template",
       "entry": "plugins/flipping-azulejo-tile-painting/guidance.md",
       "preview": {
@@ -287,6 +317,7 @@
     },
     {
       "id": "032",
+      "name": "Perforated paper shadow puppets",
       "kind": "comp_template",
       "entry": "plugins/perforated-paper-shadow-puppets/guidance.md",
       "preview": {
@@ -296,6 +327,7 @@
     },
     {
       "id": "033",
+      "name": "Vintage travel poster",
       "kind": "comp_template",
       "entry": "plugins/vintage-travel-poster/guidance.md",
       "preview": {
@@ -305,6 +337,7 @@
     },
     {
       "id": "034",
+      "name": "3D clay meme",
       "kind": "comp_template",
       "entry": "plugins/3d-clay-meme/guidance.md",
       "preview": {
@@ -314,6 +347,7 @@
     },
     {
       "id": "035",
+      "name": "3D little shop on a rainy night",
       "kind": "comp_template",
       "entry": "plugins/3d-little-shop-on-a-rainy-night/guidance.md",
       "preview": {
@@ -323,6 +357,7 @@
     },
     {
       "id": "036",
+      "name": "3D busy night street",
       "kind": "comp_template",
       "entry": "plugins/3d-busy-night-street/guidance.md",
       "preview": {
@@ -332,6 +367,7 @@
     },
     {
       "id": "037",
+      "name": "Ten materials, one composition",
       "kind": "comp_template",
       "entry": "plugins/ten-materials-one-composition/guidance.md",
       "preview": {
@@ -341,6 +377,7 @@
     },
     {
       "id": "038",
+      "name": "Eight materials, one leap",
       "kind": "comp_template",
       "entry": "plugins/eight-materials-one-leap/guidance.md",
       "preview": {
@@ -350,6 +387,7 @@
     },
     {
       "id": "039",
+      "name": "Parody action trailer",
       "kind": "comp_template",
       "entry": "plugins/parody-action-trailer/guidance.md",
       "preview": {
@@ -359,6 +397,7 @@
     },
     {
       "id": "040",
+      "name": "Three-color linocut print",
       "kind": "comp_template",
       "entry": "plugins/three-color-linocut-print/guidance.md",
       "preview": {
@@ -368,6 +407,7 @@
     },
     {
       "id": "041",
+      "name": "Tilt-shift miniature model",
       "kind": "comp_template",
       "entry": "plugins/tilt-shift-miniature-model/guidance.md",
       "preview": {
@@ -377,6 +417,7 @@
     },
     {
       "id": "042",
+      "name": "Bauhaus myth-busting poster",
       "kind": "comp_template",
       "entry": "plugins/bauhaus-myth-busting-poster/guidance.md",
       "preview": {
@@ -386,6 +427,7 @@
     },
     {
       "id": "043",
+      "name": "Ironbow thermal-camera HUD",
       "kind": "comp_template",
       "entry": "plugins/ironbow-thermal-camera-hud/guidance.md",
       "preview": {
@@ -395,6 +437,7 @@
     },
     {
       "id": "044",
+      "name": "3D paper-cut pop-up book",
       "kind": "comp_template",
       "entry": "plugins/3d-paper-cut-pop-up-book/guidance.md",
       "preview": {
@@ -404,6 +447,7 @@
     },
     {
       "id": "045",
+      "name": "Black-and-white halftone manga page",
       "kind": "comp_template",
       "entry": "plugins/black-and-white-halftone-manga-page/guidance.md",
       "preview": {
@@ -413,6 +457,7 @@
     },
     {
       "id": "046",
+      "name": "Watercolor sketch",
       "kind": "comp_template",
       "entry": "plugins/watercolor-sketch/guidance.md",
       "preview": {
@@ -422,6 +467,7 @@
     },
     {
       "id": "047",
+      "name": "Origami that folds itself under a desk lamp",
       "kind": "comp_template",
       "entry": "plugins/origami-that-folds-itself-under-a-desk-lamp/guidance.md",
       "preview": {
@@ -431,6 +477,7 @@
     },
     {
       "id": "048",
+      "name": "Cut-and-paste photocopy zine",
       "kind": "comp_template",
       "entry": "plugins/cut-and-paste-photocopy-zine/guidance.md",
       "preview": {
@@ -440,6 +487,7 @@
     },
     {
       "id": "049",
+      "name": "Floating isometric voxel island",
       "kind": "comp_template",
       "entry": "plugins/floating-isometric-voxel-island/guidance.md",
       "preview": {
@@ -449,6 +497,7 @@
     },
     {
       "id": "050",
+      "name": "3D twisted balloon animal",
       "kind": "comp_template",
       "entry": "plugins/3d-twisted-balloon-animal/guidance.md",
       "preview": {
@@ -458,6 +507,7 @@
     },
     {
       "id": "051",
+      "name": "Gold Art Deco poster",
       "kind": "comp_template",
       "entry": "plugins/gold-art-deco-poster/guidance.md",
       "preview": {
@@ -467,6 +517,7 @@
     },
     {
       "id": "052",
+      "name": "Old-film rubber-hose cartoon",
       "kind": "comp_template",
       "entry": "plugins/old-film-rubber-hose-cartoon/guidance.md",
       "preview": {
@@ -476,6 +527,7 @@
     },
     {
       "id": "053",
+      "name": "Sparkling anime food",
       "kind": "comp_template",
       "entry": "plugins/sparkling-anime-food/guidance.md",
       "preview": {
@@ -485,6 +537,7 @@
     },
     {
       "id": "054",
+      "name": "Antique botanical engraving",
       "kind": "comp_template",
       "entry": "plugins/antique-botanical-engraving/guidance.md",
       "preview": {
@@ -494,6 +547,7 @@
     },
     {
       "id": "055",
+      "name": "Fluffy 3D candy world",
       "kind": "comp_template",
       "entry": "plugins/fluffy-3d-candy-world/guidance.md",
       "preview": {
@@ -503,6 +557,7 @@
     },
     {
       "id": "056",
+      "name": "90s pixel computer screen",
       "kind": "comp_template",
       "entry": "plugins/90s-pixel-computer-screen/guidance.md",
       "preview": {
@@ -512,6 +567,7 @@
     },
     {
       "id": "057",
+      "name": "Children's crayon drawing",
       "kind": "comp_template",
       "entry": "plugins/children-s-crayon-drawing/guidance.md",
       "preview": {
@@ -521,6 +577,7 @@
     },
     {
       "id": "058",
+      "name": "3D glass object slicing",
       "kind": "comp_template",
       "entry": "plugins/3d-glass-object-slicing/guidance.md",
       "preview": {
@@ -530,6 +587,7 @@
     },
     {
       "id": "059",
+      "name": "Windswept anime backdrop",
       "kind": "comp_template",
       "entry": "plugins/windswept-anime-backdrop/guidance.md",
       "preview": {
@@ -539,6 +597,7 @@
     },
     {
       "id": "060",
+      "name": "3D bedroom light shift",
       "kind": "comp_template",
       "entry": "plugins/3d-bedroom-light-shift/guidance.md",
       "preview": {
@@ -548,6 +607,7 @@
     },
     {
       "id": "061",
+      "name": "Y2K glossy blue sky",
       "kind": "comp_template",
       "entry": "plugins/y2k-glossy-blue-sky/guidance.md",
       "preview": {
@@ -557,6 +617,7 @@
     },
     {
       "id": "062",
+      "name": "3-color risograph poster",
       "kind": "comp_template",
       "entry": "plugins/3-color-risograph-poster/guidance.md",
       "preview": {
@@ -566,6 +627,7 @@
     },
     {
       "id": "063",
+      "name": "60s color horror movie poster",
       "kind": "comp_template",
       "entry": "plugins/60s-color-horror-movie-poster/guidance.md",
       "preview": {
@@ -575,6 +637,7 @@
     },
     {
       "id": "064",
+      "name": "Flat striped circus poster with rays",
       "kind": "comp_template",
       "entry": "plugins/flat-striped-circus-poster-with-rays/guidance.md",
       "preview": {
@@ -584,6 +647,7 @@
     },
     {
       "id": "065",
+      "name": "Stop-motion knitted fabric",
       "kind": "comp_template",
       "entry": "plugins/stop-motion-knitted-fabric/guidance.md",
       "preview": {
@@ -593,6 +657,7 @@
     },
     {
       "id": "066",
+      "name": "Melting frosted glass revealing warm light",
       "kind": "comp_template",
       "entry": "plugins/melting-frosted-glass-revealing-warm-light/guidance.md",
       "preview": {
@@ -602,6 +667,7 @@
     },
     {
       "id": "067",
+      "name": "Bouncy wobbling translucent 3D jelly",
       "kind": "comp_template",
       "entry": "plugins/bouncy-wobbling-translucent-3d-jelly/guidance.md",
       "preview": {
@@ -611,6 +677,7 @@
     },
     {
       "id": "068",
+      "name": "3D plastic toy mascot assembling a dish",
       "kind": "comp_template",
       "entry": "plugins/3d-plastic-toy-mascot-assembling-a-dish/guidance.md",
       "preview": {
@@ -620,6 +687,7 @@
     },
     {
       "id": "069",
+      "name": "Mother-of-pearl desert with serif captions",
       "kind": "comp_template",
       "entry": "plugins/mother-of-pearl-desert-with-serif-captions/guidance.md",
       "preview": {
@@ -629,6 +697,7 @@
     },
     {
       "id": "070",
+      "name": "Low-poly tilt-shift street model",
       "kind": "comp_template",
       "entry": "plugins/low-poly-tilt-shift-street-model/guidance.md",
       "preview": {
@@ -638,6 +707,7 @@
     },
     {
       "id": "071",
+      "name": "Gold velvet-curtain opera stage",
       "kind": "comp_template",
       "entry": "plugins/gold-velvet-curtain-opera-stage/guidance.md",
       "preview": {
@@ -647,6 +717,7 @@
     },
     {
       "id": "072",
+      "name": "3D macro clay with blurred foreground",
       "kind": "comp_template",
       "entry": "plugins/3d-macro-clay-with-blurred-foreground/guidance.md",
       "preview": {
@@ -656,6 +727,7 @@
     },
     {
       "id": "073",
+      "name": "Focus-pulled beaded-scale macro",
       "kind": "comp_template",
       "entry": "plugins/focus-pulled-beaded-scale-macro/guidance.md",
       "preview": {
@@ -665,6 +737,7 @@
     },
     {
       "id": "074",
+      "name": "Copper Art Deco corridor",
       "kind": "comp_template",
       "entry": "plugins/copper-art-deco-corridor/guidance.md",
       "preview": {
@@ -674,6 +747,7 @@
     },
     {
       "id": "075",
+      "name": "70s TV ad spirograph flower",
       "kind": "comp_template",
       "entry": "plugins/70s-tv-ad-spirograph-flower/guidance.md",
       "preview": {
@@ -683,6 +757,7 @@
     },
     {
       "id": "076",
+      "name": "Pencil sketch slides away to reveal the real dish",
       "kind": "comp_template",
       "entry": "plugins/pencil-sketch-slides-away-to-reveal-the-real-dish/guidance.md",
       "preview": {
@@ -692,6 +767,7 @@
     },
     {
       "id": "077",
+      "name": "Boiling ballpoint doodle",
       "kind": "comp_template",
       "entry": "plugins/boiling-ballpoint-doodle/guidance.md",
       "preview": {
@@ -701,6 +777,7 @@
     },
     {
       "id": "078",
+      "name": "Indigo-dyed cloth with spreading color change",
       "kind": "comp_template",
       "entry": "plugins/indigo-dyed-cloth-with-spreading-color-change/guidance.md",
       "preview": {
@@ -710,6 +787,7 @@
     },
     {
       "id": "079",
+      "name": "Mirror-lacquer 3D puppet stage",
       "kind": "comp_template",
       "entry": "plugins/mirror-lacquer-3d-puppet-stage/guidance.md",
       "preview": {
@@ -719,6 +797,7 @@
     },
     {
       "id": "080",
+      "name": "Animated minhwa folk scroll painting",
       "kind": "comp_template",
       "entry": "plugins/animated-minhwa-folk-scroll-painting/guidance.md",
       "preview": {
@@ -728,6 +807,7 @@
     },
     {
       "id": "081",
+      "name": "Shattered ceramic reassembling with 3D kintsugi gold",
       "kind": "comp_template",
       "entry": "plugins/shattered-ceramic-reassembling-with-3d-kintsugi-gold/guidance.md",
       "preview": {
@@ -737,6 +817,7 @@
     },
     {
       "id": "082",
+      "name": "Self-painting Madhubani folk art",
       "kind": "comp_template",
       "entry": "plugins/self-painting-madhubani-folk-art/guidance.md",
       "preview": {
@@ -746,6 +827,7 @@
     },
     {
       "id": "083",
+      "name": "Ebru needle-pulled paint on water",
       "kind": "comp_template",
       "entry": "plugins/ebru-needle-pulled-paint-on-water/guidance.md",
       "preview": {
@@ -755,6 +837,7 @@
     },
     {
       "id": "084",
+      "name": "Egyptian wall painting by torchlight",
       "kind": "comp_template",
       "entry": "plugins/egyptian-wall-painting-by-torchlight/guidance.md",
       "preview": {
@@ -764,6 +847,7 @@
     },
     {
       "id": "085",
+      "name": "Loom weaving fabric stitch by stitch",
       "kind": "comp_template",
       "entry": "plugins/loom-weaving-fabric-stitch-by-stitch/guidance.md",
       "preview": {
@@ -773,6 +857,7 @@
     },
     {
       "id": "086",
+      "name": "Bold-outline vector art under the moon",
       "kind": "comp_template",
       "entry": "plugins/bold-outline-vector-art-under-the-moon/guidance.md",
       "preview": {
@@ -782,6 +867,7 @@
     },
     {
       "id": "087",
+      "name": "Hand-painted fileteado sign",
       "kind": "comp_template",
       "entry": "plugins/hand-painted-fileteado-sign/guidance.md",
       "preview": {
@@ -791,6 +877,7 @@
     },
     {
       "id": "088",
+      "name": "Diagonal crayon Futurist poster",
       "kind": "comp_template",
       "entry": "plugins/diagonal-crayon-futurist-poster/guidance.md",
       "preview": {
@@ -800,6 +887,7 @@
     },
     {
       "id": "089",
+      "name": "Living brushstroke impressionist painting",
       "kind": "comp_template",
       "entry": "plugins/living-brushstroke-impressionist-painting/guidance.md",
       "preview": {
@@ -809,6 +897,7 @@
     },
     {
       "id": "090",
+      "name": "Rainbow neon chicha poster",
       "kind": "comp_template",
       "entry": "plugins/rainbow-neon-chicha-poster/guidance.md",
       "preview": {
@@ -818,6 +907,7 @@
     },
     {
       "id": "091",
+      "name": "Tattoo flash sheet popping into stickers",
       "kind": "comp_template",
       "entry": "plugins/tattoo-flash-sheet-popping-into-stickers/guidance.md",
       "preview": {
@@ -827,6 +917,7 @@
     },
     {
       "id": "092",
+      "name": "Cyanotype print with brushed edges",
       "kind": "comp_template",
       "entry": "plugins/cyanotype-print-with-brushed-edges/guidance.md",
       "preview": {
@@ -836,6 +927,7 @@
     },
     {
       "id": "093",
+      "name": "3D stop-motion plastic bricks",
       "kind": "comp_template",
       "entry": "plugins/3d-stop-motion-plastic-bricks/guidance.md",
       "preview": {
@@ -845,6 +937,7 @@
     },
     {
       "id": "094",
+      "name": "PS1 low-poly 3D gameplay",
       "kind": "comp_template",
       "entry": "plugins/ps1-low-poly-3d-gameplay/guidance.md",
       "preview": {
@@ -854,6 +947,7 @@
     },
     {
       "id": "095",
+      "name": "Pulp halftone magazine cover",
       "kind": "comp_template",
       "entry": "plugins/pulp-halftone-magazine-cover/guidance.md",
       "preview": {
@@ -863,6 +957,7 @@
     },
     {
       "id": "096",
+      "name": "3D molten metal macro",
       "kind": "comp_template",
       "entry": "plugins/3d-molten-metal-macro/guidance.md",
       "preview": {
@@ -872,6 +967,7 @@
     },
     {
       "id": "097",
+      "name": "Anime cel sunset showdown",
       "kind": "comp_template",
       "entry": "plugins/anime-cel-sunset-showdown/guidance.md",
       "preview": {
@@ -881,6 +977,7 @@
     },
     {
       "id": "098",
+      "name": "Red velvet card table, antique print",
       "kind": "comp_template",
       "entry": "plugins/red-velvet-card-table-antique-print/guidance.md",
       "preview": {
@@ -890,6 +987,7 @@
     },
     {
       "id": "099",
+      "name": "Glowing 3D circuit board macro",
       "kind": "comp_template",
       "entry": "plugins/glowing-3d-circuit-board-macro/guidance.md",
       "preview": {
@@ -899,6 +997,7 @@
     },
     {
       "id": "100",
+      "name": "LiDAR scan point cloud",
       "kind": "comp_template",
       "entry": "plugins/lidar-scan-point-cloud/guidance.md",
       "preview": {
@@ -908,6 +1007,7 @@
     },
     {
       "id": "101",
+      "name": "Art Nouveau lithograph poster",
       "kind": "comp_template",
       "entry": "plugins/art-nouveau-lithograph-poster/guidance.md",
       "preview": {
@@ -917,6 +1017,7 @@
     },
     {
       "id": "102",
+      "name": "Melting psychedelic poster",
       "kind": "comp_template",
       "entry": "plugins/melting-psychedelic-poster/guidance.md",
       "preview": {
@@ -926,6 +1027,7 @@
     },
     {
       "id": "103",
+      "name": "Long-exposure light trails",
       "kind": "comp_template",
       "entry": "plugins/long-exposure-light-trails/guidance.md",
       "preview": {
@@ -935,6 +1037,7 @@
     },
     {
       "id": "104",
+      "name": "Transit map glyph drawing",
       "kind": "comp_template",
       "entry": "plugins/transit-map-glyph-drawing/guidance.md",
       "preview": {
@@ -944,6 +1047,7 @@
     },
     {
       "id": "105",
+      "name": "Corner-street 3D illusion LED billboard",
       "kind": "comp_template",
       "entry": "plugins/corner-street-3d-illusion-led-billboard/guidance.md",
       "preview": {
@@ -953,6 +1057,7 @@
     },
     {
       "id": "106",
+      "name": "Fishing-line vector field",
       "kind": "comp_template",
       "entry": "plugins/fishing-line-vector-field/guidance.md",
       "preview": {
@@ -962,6 +1067,7 @@
     },
     {
       "id": "107",
+      "name": "Hang Trong weather",
       "kind": "comp_template",
       "entry": "plugins/hang-trong-weather/guidance.md",
       "preview": {
@@ -971,6 +1077,7 @@
     },
     {
       "id": "108",
+      "name": "Postage stamp unboxing",
       "kind": "comp_template",
       "entry": "plugins/postage-stamp-unboxing/guidance.md",
       "preview": {
@@ -980,6 +1087,7 @@
     },
     {
       "id": "109",
+      "name": "Manga chart",
       "kind": "comp_template",
       "entry": "plugins/manga-chart/guidance.md",
       "preview": {
@@ -989,6 +1097,7 @@
     },
     {
       "id": "110",
+      "name": "Clay water puppets",
       "kind": "comp_template",
       "entry": "plugins/clay-water-puppets/guidance.md",
       "preview": {
@@ -998,6 +1107,7 @@
     },
     {
       "id": "111",
+      "name": "Kaleidoscope of likes",
       "kind": "comp_template",
       "entry": "plugins/kaleidoscope-of-likes/guidance.md",
       "preview": {
@@ -1007,6 +1117,7 @@
     },
     {
       "id": "112",
+      "name": "Glitch lacquer",
       "kind": "comp_template",
       "entry": "plugins/glitch-lacquer/guidance.md",
       "preview": {
@@ -1016,6 +1127,7 @@
     },
     {
       "id": "113",
+      "name": "Logistics stamp",
       "kind": "comp_template",
       "entry": "plugins/logistics-stamp/guidance.md",
       "preview": {
@@ -1025,6 +1137,7 @@
     },
     {
       "id": "114",
+      "name": "Bamboo zoetrope scanner",
       "kind": "comp_template",
       "entry": "plugins/bamboo-zoetrope-scanner/guidance.md",
       "preview": {
@@ -1034,6 +1147,7 @@
     },
     {
       "id": "115",
+      "name": "Sonar pin screen",
       "kind": "comp_template",
       "entry": "plugins/sonar-pin-screen/guidance.md",
       "preview": {
@@ -1043,6 +1157,7 @@
     },
     {
       "id": "116",
+      "name": "Do paper ECG",
       "kind": "comp_template",
       "entry": "plugins/do-paper-ecg/guidance.md",
       "preview": {
@@ -1052,6 +1167,7 @@
     },
     {
       "id": "117",
+      "name": "Bamboo kite aerodynamic comic strip",
       "kind": "comp_template",
       "entry": "plugins/bamboo-kite-aerodynamic-comic-strip/guidance.md",
       "preview": {
@@ -1061,6 +1177,7 @@
     },
     {
       "id": "118",
+      "name": "Spreadsheet aquarium",
       "kind": "comp_template",
       "entry": "plugins/spreadsheet-aquarium/guidance.md",
       "preview": {
@@ -1070,6 +1187,7 @@
     },
     {
       "id": "119",
+      "name": "Clay tablet messages",
       "kind": "comp_template",
       "entry": "plugins/clay-tablet-messages/guidance.md",
       "preview": {
@@ -1079,6 +1197,7 @@
     },
     {
       "id": "120",
+      "name": "Living grid notebook",
       "kind": "comp_template",
       "entry": "plugins/living-grid-notebook/guidance.md",
       "preview": {
@@ -1088,6 +1207,7 @@
     },
     {
       "id": "121",
+      "name": "Cloisonne forecast",
       "kind": "comp_template",
       "entry": "plugins/cloisonne-forecast/guidance.md",
       "preview": {
@@ -1097,6 +1217,7 @@
     },
     {
       "id": "122",
+      "name": "Denim patch",
       "kind": "comp_template",
       "entry": "plugins/denim-patch/guidance.md",
       "preview": {
@@ -1106,6 +1227,7 @@
     },
     {
       "id": "123",
+      "name": "Mooncake mold stamping words",
       "kind": "comp_template",
       "entry": "plugins/mooncake-mold-stamping-words/guidance.md",
       "preview": {
@@ -1115,6 +1237,7 @@
     },
     {
       "id": "124",
+      "name": "Ink scoreboard",
       "kind": "comp_template",
       "entry": "plugins/ink-scoreboard/guidance.md",
       "preview": {
@@ -1124,6 +1247,7 @@
     },
     {
       "id": "125",
+      "name": "Liquid Bat Trang blue ceramic",
       "kind": "comp_template",
       "entry": "plugins/liquid-bat-trang-blue-ceramic/guidance.md",
       "preview": {
@@ -1133,6 +1257,7 @@
     },
     {
       "id": "126",
+      "name": "Bronze drum bullet hell",
       "kind": "comp_template",
       "entry": "plugins/bronze-drum-bullet-hell/guidance.md",
       "preview": {
@@ -1142,6 +1267,7 @@
     },
     {
       "id": "127",
+      "name": "Dong Ho prints with a health bar",
       "kind": "comp_template",
       "entry": "plugins/dong-ho-prints-with-a-health-bar/guidance.md",
       "preview": {
@@ -1151,6 +1277,7 @@
     },
     {
       "id": "128",
+      "name": "Poetry stock ticker board",
       "kind": "comp_template",
       "entry": "plugins/poetry-stock-ticker-board/guidance.md",
       "preview": {
@@ -1160,6 +1287,7 @@
     },
     {
       "id": "129",
+      "name": "Spinning shadow lantern",
       "kind": "comp_template",
       "entry": "plugins/spinning-shadow-lantern/guidance.md",
       "preview": {
@@ -1169,6 +1297,7 @@
     },
     {
       "id": "130",
+      "name": "Rear-projection chase",
       "kind": "comp_template",
       "entry": "plugins/rear-projection-chase/guidance.md",
       "preview": {
@@ -1178,6 +1307,7 @@
     },
     {
       "id": "131",
+      "name": "Gold mosaic emoji",
       "kind": "comp_template",
       "entry": "plugins/gold-mosaic-emoji/guidance.md",
       "preview": {
@@ -1187,6 +1317,7 @@
     },
     {
       "id": "132",
+      "name": "3D sidewalk chalk",
       "kind": "comp_template",
       "entry": "plugins/3d-sidewalk-chalk/guidance.md",
       "preview": {
@@ -1196,6 +1327,7 @@
     },
     {
       "id": "133",
+      "name": "Assembly-line smear frames",
       "kind": "comp_template",
       "entry": "plugins/assembly-line-smear-frames/guidance.md",
       "preview": {
@@ -1205,6 +1337,7 @@
     },
     {
       "id": "134",
+      "name": "3D to he dough figurine",
       "kind": "comp_template",
       "entry": "plugins/3d-to-he-dough-figurine/guidance.md",
       "preview": {
@@ -1214,6 +1347,7 @@
     },
     {
       "id": "135",
+      "name": "Ferrofluid maze ink",
       "kind": "comp_template",
       "entry": "plugins/ferrofluid-maze-ink/guidance.md",
       "preview": {
@@ -1223,6 +1357,7 @@
     },
     {
       "id": "136",
+      "name": "Sticker-bomb breaking news",
       "kind": "comp_template",
       "entry": "plugins/sticker-bomb-breaking-news/guidance.md",
       "preview": {
@@ -1232,6 +1367,7 @@
     },
     {
       "id": "137",
+      "name": "Paper doll outfit change",
       "kind": "comp_template",
       "entry": "plugins/paper-doll-outfit-change/guidance.md",
       "preview": {
@@ -1241,6 +1377,7 @@
     },
     {
       "id": "138",
+      "name": "Spectrogram speech balloons",
       "kind": "comp_template",
       "entry": "plugins/spectrogram-speech-balloons/guidance.md",
       "preview": {
@@ -1250,6 +1387,7 @@
     },
     {
       "id": "139",
+      "name": "Molecular bubble wrap",
       "kind": "comp_template",
       "entry": "plugins/molecular-bubble-wrap/guidance.md",
       "preview": {
@@ -1259,6 +1397,7 @@
     },
     {
       "id": "140",
+      "name": "Saigon sign painter",
       "kind": "comp_template",
       "entry": "plugins/saigon-sign-painter/guidance.md",
       "preview": {
@@ -1268,6 +1407,7 @@
     },
     {
       "id": "141",
+      "name": "Stained-glass cross-section",
       "kind": "comp_template",
       "entry": "plugins/stained-glass-cross-section/guidance.md",
       "preview": {
@@ -1277,6 +1417,7 @@
     },
     {
       "id": "142",
+      "name": "Pixel cross-stitch",
       "kind": "comp_template",
       "entry": "plugins/pixel-cross-stitch/guidance.md",
       "preview": {
@@ -1286,6 +1427,7 @@
     },
     {
       "id": "143",
+      "name": "Four seismic panels",
       "kind": "comp_template",
       "entry": "plugins/four-seismic-panels/guidance.md",
       "preview": {
@@ -1295,6 +1437,7 @@
     },
     {
       "id": "144",
+      "name": "Data lanterns",
       "kind": "comp_template",
       "entry": "plugins/data-lanterns/guidance.md",
       "preview": {
@@ -1304,6 +1447,7 @@
     },
     {
       "id": "145",
+      "name": "Motion Title",
       "kind": "comp_template",
       "entry": "plugins/motion-title/guidance.md",
       "preview": {
@@ -1313,6 +1457,7 @@
     },
     {
       "id": "146",
+      "name": "Papercraft Popup 2D",
       "kind": "comp_template",
       "entry": "plugins/popup-2d/guidance.md",
       "preview": {
@@ -1322,6 +1467,7 @@
     },
     {
       "id": "147",
+      "name": "Papercraft Popup 3D",
       "kind": "comp_template",
       "entry": "plugins/popup-3d/guidance.md",
       "preview": {
@@ -1331,6 +1477,7 @@
     },
     {
       "id": "148",
+      "name": "Papercraft Structures",
       "kind": "comp_template",
       "entry": "plugins/structures/guidance.md",
       "preview": {
@@ -1340,6 +1487,7 @@
     },
     {
       "id": "149",
+      "name": "Papercraft Sports",
       "kind": "comp_template",
       "entry": "plugins/papercraft-sports/guidance.md",
       "preview": {
@@ -1348,7 +1496,8 @@
       }
     },
     {
-      "id": "150",
+      "id": "289",
+      "name": "Vietnamese chibi village story",
       "kind": "comp_template",
       "entry": "plugins/vietnamese-chibi-village-story/guidance.md",
       "preview": {
@@ -1358,6 +1507,7 @@
     },
     {
       "id": "253",
+      "name": "Watercolor Storybook Village",
       "kind": "comp_template",
       "entry": "plugins/watercolor-storybook-village/guidance.md",
       "preview": {

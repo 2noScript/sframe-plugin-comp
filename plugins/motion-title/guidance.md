@@ -12,7 +12,7 @@ description: "An animated typographic opener or chapter card for a short title a
 
 **SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 145 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
 
-[Use this guide in an SFrame Comp](https://github.com/2noScript/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/comp-style-guides.md)
+[Use this guide in an SFrame Comp](https://github.com/Script-Frame/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/comp-style-guides.md)
 
 ## 1. Intent
 
@@ -65,7 +65,7 @@ Adapt these files to the requested content, size, and duration. Run `sframe fing
 <!doctype html>
 <html><head>
   <meta charset="utf-8">
-  <script data-sframe-sdk src="https://cdn.jsdelivr.net/gh/2noScript/sframe-sdk@v0.1.0-dev.0/dist/sframe-sdk.min.js" integrity="sha256-URzZo1HO/yQEeZaZLYuQ+mGCB9T2BTDNCNFHZEKFgPk=" crossorigin="anonymous"></script>
+  <script data-sframe-sdk src="https://cdn.jsdelivr.net/gh/Script-Frame/sframe-sdk@v1.0.0/dist/sframe-sdk.min.js" integrity="sha256-Y3ZAcDDpY5a3QvedjMJJXDHrQSIBHLa2yDeiZbj7gvw=" crossorigin="anonymous"></script>
 
   <link rel="stylesheet" data-clip-style href="./style.css">
   <script type="module" data-clip-entry src="./animation.js"></script>

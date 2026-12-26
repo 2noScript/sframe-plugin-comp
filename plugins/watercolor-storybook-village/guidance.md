@@ -57,18 +57,18 @@ Chọn một điểm sáng cho mỗi cảnh. Toàn cảnh dùng dòng nước. C
 - **Cảnh mở.** Đẩy khung vào vài phần trăm trong 1–2 giây. Mỗi lớp phản ứng theo độ sâu. Cho chim qua ở hậu cảnh và để vệt bọt đi xuống liên tục ngay trong cảnh tĩnh.
 - **Cảnh gần.** Bắt đầu từ cụm thác và chuông. Lia sang phải để cú nổi lên, với lớp gần dịch khoảng 109 đơn vị trên khung thiết kế rộng 960. Chuông lắc tối đa khoảng 11°, có điểm xoay tại dây treo. Nghiêng đầu, chớp mắt và vỗ cánh ở các nhịp riêng. Giữ một khoảnh khắc đứng yên trước khi chuyển cảnh.
 - **Cảnh chợ.** Dùng mái vòm và dây cờ để định hướng lúc cắt. Một cung kéo đàn, một đứa trẻ lắc người và một đứa trẻ nhún chân. Lệch pha các động tác để người xem đọc được từng nhân vật.
-- **Khi thêm audio.** Lập cue cho lời kể và phụ đề theo nguồn cuối. Có thể phối nước chảy nhỏ, tiếng chuông ngắn và tiếng vĩ cầm tại các cử chỉ tương ứng. Đặt hồ sơ cue theo quy tắc [media của Comp](https://github.com/2noScript/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/comp-clips.md#place-media). Bản mẫu hiện dùng phụ đề và nốt nhạc minh họa bằng hình.
+- **Khi thêm audio.** Lập cue cho lời kể và phụ đề theo nguồn cuối. Có thể phối nước chảy nhỏ, tiếng chuông ngắn và tiếng vĩ cầm tại các cử chỉ tương ứng. Đặt hồ sơ cue theo quy tắc [media của Comp](https://github.com/Script-Frame/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/comp-clips.md#place-media). Bản mẫu hiện dùng phụ đề và nốt nhạc minh họa bằng hình.
 
 ## Chọn thư viện
 
 | Lựa chọn | Khi nên dùng trong biến thể của mẫu |
 | --- | --- |
 | **SVG + DOM + GSAP** | Dùng cho bản mẫu hiện tại. SVG vẽ cảnh, họa tiết và từng bộ phận. DOM giữ phụ đề cố định. Timeline GSAP đang pause điều khiển zoom, lia máy, chuông và độ nghiêng của cú. [GSAP Timeline](https://gsap.com/docs/v3/GSAP/Timeline/) |
-| **PaperKit 2D** | Chọn khi cần mép giấy cắt, nếp gấp hoặc chất giấy làm điểm nhận diện. Dùng Canvas 2D với từng lớp minh họa. [Hướng dẫn Papercraft](https://github.com/2noScript/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/papercraft.md) |
+| **PaperKit 2D** | Chọn khi cần mép giấy cắt, nếp gấp hoặc chất giấy làm điểm nhận diện. Dùng Canvas 2D với từng lớp minh họa. [Hướng dẫn Papercraft](https://github.com/Script-Frame/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/papercraft.md) |
 | **PixiJS** | Cân nhắc khi chợ có nhiều sprite, hoạt ảnh lặp hoặc cần atlas. Kiểm tra blend, mask và texture trong worker trước khi dùng cho bản chính thức. [PixiJS Scene Graph](https://pixijs.com/8.x/guides/basics/scene-graph/) |
-| **Lottie** | Cân nhắc khi đã có animation vector xuất từ After Effects, chẳng hạn một cụm nhân vật hoặc biểu cảm. Tua theo frame đã xuất. [Bảng thư viện SFrame](https://github.com/2noScript/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/comp-graphics.md) |
+| **Lottie** | Cân nhắc khi đã có animation vector xuất từ After Effects, chẳng hạn một cụm nhân vật hoặc biểu cảm. Tua theo frame đã xuất. [Bảng thư viện SFrame](https://github.com/Script-Frame/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/comp-graphics.md) |
 
-Mẫu dùng [GSAP 3.13.0 từ jsDelivr](https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js), khai báo SRI `sha256-lsAbgfRKMpDitFMvVeLJU0sq3EMnOhnzdWsstB8P0LY=` trong `index.html`. Khi viết biến thể, dùng `sequence.totalTime(timeTicks / ticksPerSecond, true)` để tua timeline đang pause. Áp pose ra đúng lớp SVG trong `renderFrame`. Tọa độ hạt giấy tạo từ seed cố định ở `mount`. Xem [bảng so sánh thư viện và mức kiểm thử worker](https://github.com/2noScript/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/comp-graphics.md) để chọn cho scene khác.
+Mẫu dùng [GSAP 3.13.0 từ jsDelivr](https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js), khai báo SRI `sha256-lsAbgfRKMpDitFMvVeLJU0sq3EMnOhnzdWsstB8P0LY=` trong `index.html`. Khi viết biến thể, dùng `sequence.totalTime(timeTicks / ticksPerSecond, true)` để tua timeline đang pause. Áp pose ra đúng lớp SVG trong `renderFrame`. Tọa độ hạt giấy tạo từ seed cố định ở `mount`. Xem [bảng so sánh thư viện và mức kiểm thử worker](https://github.com/Script-Frame/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/comp-graphics.md) để chọn cho scene khác.
 
 ## Preview 6 giây và các mốc kiểm
 
@@ -84,4 +84,4 @@ Nguồn preview gồm [index.html](preview/index.html), [style.css](preview/styl
 
 Tạo Comp bằng `sframe comp init --template 253` sau khi bộ skill của project có mẫu này. Khi mở rộng bản mẫu thành đoạn dài, kéo dài từng nhịp theo cue lời kể và cập nhật cả timestamp lẫn timeline chuyển động trong `animation.js`. Tua trực tiếp tới hai bên điểm cắt và thử A → B → A trước khi xuất.
 
-[Ảnh bìa của mẫu 253](thumb.webp) · [Hợp đồng Comp](https://github.com/2noScript/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/comp-clips.md)
+[Ảnh bìa của mẫu 253](thumb.webp) · [Hợp đồng Comp](https://github.com/Script-Frame/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/comp-clips.md)

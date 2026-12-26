@@ -1,5 +1,5 @@
 ---
-id: "150"
+id: "289"
 title: Vietnamese chibi village story
 category: viet-nam
 genre: "animated Vietnamese village dialogue / short folk story"
@@ -11,11 +11,11 @@ name_vi: "Truyện chibi làng quê Việt Nam"
 description: "Sân khấu diorama 3D có phối cảnh cùng nhân vật chibi cắt giấy viền kem trước chợ làng và bến sông; đối thoại nhanh, mưa đêm, đèn sáng và phụ đề Việt."
 ---
 
-**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 150 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
+**SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 289 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
 
-# 150 · Truyện chibi làng quê Việt Nam
+# 289 · Truyện chibi làng quê Việt Nam
 
-[Chuẩn tạo Comp của SFrame](https://github.com/2noScript/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/SKILL.md) · [Hợp đồng Comp](https://github.com/2noScript/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/comp-clips.md)
+[Chuẩn tạo Comp của SFrame](https://github.com/Script-Frame/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/SKILL.md) · [Hợp đồng Comp](https://github.com/Script-Frame/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/comp-clips.md)
 
 ## Nhận diện mẫu
 
@@ -25,7 +25,7 @@ Mẫu được phân tích từ video tham chiếu **1080 × 1920, 30 fps, 178,4
 
 MP4 chỉ ghi H.264/AAC và encoder `Lavf58.45.100`; nó không cho biết ứng dụng hay thư viện đã dựng các cảnh. Qua các khung 1–5 giây có thể quan sát nhân vật giống sprite cắt giấy đặt trước bối cảnh có phối cảnh, với các cú cắt và thay cỡ khung liên tiếp. Không gán nguồn gốc này cho Three.js, Unity, Blender hoặc bất kỳ thư viện cụ thể nào khi chưa có project gốc.
 
-![Khung mẫu 150](thumb.webp)
+![Khung mẫu 289](thumb.webp)
 
 | Mốc quan sát trong video tham chiếu | Dấu hiệu phong cách và chuyển động |
 | --- | --- |
@@ -116,7 +116,7 @@ Với phim **1 phút**, chia khoảng mười cảnh 5–7 giây. Trong mỗi c�
 
 ## Âm thanh
 
-Comp có thể chứa nhiều `<audio>` cue. Cho mỗi câu thoại một file và một cue với `id`, `data-start`, `data-duration`. Có thể dùng các profile TTS khác nhau cho từng nhân vật, nhưng giọng của người dùng phải nằm trong **project riêng**, không đóng gói vào plugin công khai. Foley có thể gồm tiếng bước chân, nước, gió, mưa, tiếng chợ; ambience đổi theo địa điểm. Video nằm trong Comp chỉ dùng hình và phải `muted` theo [quy tắc media](https://github.com/2noScript/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/comp-clips.md#place-media). Bản preview của plugin không dùng profile giọng riêng của người dùng.
+Comp có thể chứa nhiều `<audio>` cue. Cho mỗi câu thoại một file và một cue với `id`, `data-start`, `data-duration`. Có thể dùng các profile TTS khác nhau cho từng nhân vật, nhưng giọng của người dùng phải nằm trong **project riêng**, không đóng gói vào plugin công khai. Foley có thể gồm tiếng bước chân, nước, gió, mưa, tiếng chợ; ambience đổi theo địa điểm. Video nằm trong Comp chỉ dùng hình và phải `muted` theo [quy tắc media](https://github.com/Script-Frame/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/comp-clips.md#place-media). Bản preview của plugin không dùng profile giọng riêng của người dùng.
 
 ## Công nghệ và file
 

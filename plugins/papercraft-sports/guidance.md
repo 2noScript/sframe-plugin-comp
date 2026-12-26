@@ -13,7 +13,7 @@ description: "Dựng sân và vận động viên bằng giấy 3D, với điể
 
 **SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 149 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
 
-[Use this guide in an SFrame Comp](https://github.com/2noScript/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/comp-style-guides.md)
+[Use this guide in an SFrame Comp](https://github.com/Script-Frame/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/comp-style-guides.md)
 
 ## 1. Intent
 
@@ -21,7 +21,7 @@ Tell a sporting moment through visible preparation, contact and reaction in a la
 
 ## 2. Suitable content
 
-Use for athlete stories, drills, match explainers and sporting milestones. Apply the [Story workflow](https://github.com/2noScript/sframe-plugin-system-skills/blob/main/plugins/sframe-story/SKILL.md) when building a film with several shots.
+Use for athlete stories, drills, match explainers and sporting milestones. Apply the [Story workflow](https://github.com/Script-Frame/sframe-plugin-system-skills/blob/main/plugins/sframe-story/SKILL.md) when building a film with several shots.
 
 ## 3. Content inputs
 
@@ -45,7 +45,7 @@ Build a separate torso, legs, knees, boots, arms and wrists. Keep the supporting
 
 ## 8. Implementation
 
-Use [Popup 3D](../popup-3d/guidance.md) for the Three.js stage and [Structures](../structures/guidance.md) for scenery or rigid props. Build player poses and ball trajectories from the Comp clock, with separate transforms for the limbs and prop. Use the [shared Papercraft techniques](https://github.com/2noScript/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/papercraft.md) for paper silhouettes, joint placement and shot seams.
+Use [Popup 3D](../popup-3d/guidance.md) for the Three.js stage and [Structures](../structures/guidance.md) for scenery or rigid props. Build player poses and ball trajectories from the Comp clock, with separate transforms for the limbs and prop. Use the [shared Papercraft techniques](https://github.com/Script-Frame/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/papercraft.md) for paper silhouettes, joint placement and shot seams.
 
 ## 9. Sound
 

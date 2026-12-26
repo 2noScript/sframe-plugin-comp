@@ -12,7 +12,7 @@ description: "Layered printed paper illustrations with Canvas 2D parallax and cu
 
 **SFrame Clip API 1** · Start from this template’s `preview/` using `sframe comp init --template 146 --json`. Keep the complete HTML document, pinned SDK, `data-clip-style`, `data-clip-entry` and one `main[data-clip-api="1"][data-clip-kind="comp"]`. In `animation.js`, use `export default SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })`. Return per-placement state from `mount`, render by source tick and release resources in `dispose({ state })`. Refresh the fingerprint and run `sframe validate-comp <directory> --json`.
 
-[Use this guide in an SFrame Comp](https://github.com/2noScript/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/comp-style-guides.md)
+[Use this guide in an SFrame Comp](https://github.com/Script-Frame/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/comp-style-guides.md)
 
 ## 1. Intent
 
@@ -52,7 +52,7 @@ Move the near cutouts farther than the background. For a character, choreograph 
 
 ## 8. Implementation
 
-Build the shapes as Canvas paths and scope the canvas lookup to `root`. Decode local images and create the seeded grain once in `mount` with `paperkit-2d.js`. Convert y-up PaperKit shapes to y-down Canvas coordinates at the drawing boundary. Each frame, clear and redraw from back to front using `timeTicks`, wrapping temporary transforms in `save` and `restore`. For a rising cutout, keep the base anchored and change its projected height and shadow from the same tick. Resize the canvas, drawing dimensions, and paths together. See the [shared Papercraft techniques](https://github.com/2noScript/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/papercraft.md).
+Build the shapes as Canvas paths and scope the canvas lookup to `root`. Decode local images and create the seeded grain once in `mount` with `paperkit-2d.js`. Convert y-up PaperKit shapes to y-down Canvas coordinates at the drawing boundary. Each frame, clear and redraw from back to front using `timeTicks`, wrapping temporary transforms in `save` and `restore`. For a rising cutout, keep the base anchored and change its projected height and shadow from the same tick. Resize the canvas, drawing dimensions, and paths together. See the [shared Papercraft techniques](https://github.com/Script-Frame/sframe-plugin-system-skills/blob/main/plugins/sframe-comp/references/papercraft.md).
 
 <details>
 <summary>Example source files</summary>
@@ -65,7 +65,7 @@ Adapt these files to the requested content, size, and duration. Run `sframe fing
 <!doctype html>
 <html><head>
   <meta charset="utf-8">
-  <script data-sframe-sdk src="https://cdn.jsdelivr.net/gh/2noScript/sframe-sdk@v0.1.0-dev.0/dist/sframe-sdk.min.js" integrity="sha256-URzZo1HO/yQEeZaZLYuQ+mGCB9T2BTDNCNFHZEKFgPk=" crossorigin="anonymous"></script>
+  <script data-sframe-sdk src="https://cdn.jsdelivr.net/gh/Script-Frame/sframe-sdk@v1.0.0/dist/sframe-sdk.min.js" integrity="sha256-Y3ZAcDDpY5a3QvedjMJJXDHrQSIBHLa2yDeiZbj7gvw=" crossorigin="anonymous"></script>
   <script type="importmap">
     {
       "imports": {
